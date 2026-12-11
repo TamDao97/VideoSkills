@@ -1,0 +1,17 @@
+# torch bản CPU cài riêng trong CaiDat.bat (--index-url https://download.pytorch.org/whl/cpu)
+edge-tts>=7.4
+pyyaml
+requests
+pillow
+numpy
+diffusers>=0.43
+transformers
+accelerate
+safetensors
+huggingface_hub
+# reup: tải video, nhận dạng giọng, tách nhạc nền, dò phụ đề gốc
+yt-dlp>=2025.1.1
+faster-whisper>=1.1.0
+onnxruntime
+rapidocr>=3.0
+librosa

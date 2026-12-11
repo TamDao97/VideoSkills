@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+node_modules/
+models/
+projects/
+xuat-ban/
+config.local.yaml
+studio/out/
+*.part

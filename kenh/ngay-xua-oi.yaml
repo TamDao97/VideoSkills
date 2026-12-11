@@ -1,0 +1,41 @@
+# Kênh hoài niệm — kỷ niệm ngày xưa, tuổi thơ, làng quê. Chủ yếu reup clip cảnh đẹp/tâm trạng + lời kể Việt.
+name: "Ngày Xưa Ơi"
+platforms: [tiktok, facebook]
+formats: [reup, ke-chuyen]
+niche: "Hoài niệm, kỷ niệm ngày xưa: tuổi thơ, làng quê, đồ vật – trò chơi – món ăn một thời, gia đình"
+audience: "25-45 tuổi, lớn lên ở quê hoặc xa quê, hay nhớ về tuổi thơ"
+tone: "Chậm, ấm, giàu hình ảnh và mùi vị (khói rơm, mùi cơm mới, tiếng ve...). Câu ngắn như lời thủ thỉ, xưng 'ta'/'mình' khi nhớ lại, gọi người xem là 'bạn'. Không sến, không than vãn dài. Kết bằng một câu hỏi gợi ký ức để mọi người bình luận."
+duration: [30, 60]
+
+voice: {name: vi-VN-NamMinhNeural, rate: 0}   # đọc chậm, trầm ấm
+
+visual: {source: ai, style: "nostalgic Vietnamese countryside, warm golden hour, film grain, 1990s photo, soft focus"}
+
+theme:
+  font: "Lora"                # chữ có chân, cảm giác xưa
+  primary: "#F4C27A"          # vàng hổ phách ấm
+  secondary: "#8B5E34"        # nâu đất
+  background: "#1A120B"       # nâu gần đen
+  text: "#FFF8EC"             # trắng ngà
+  captions: karaoke
+  caption_y: 72
+  progress_bar: true
+
+handle: "@ngayxuaoi"
+hashtags: ["#hoainiem", "#ngayxua", "#tuoitho"]
+cta: "Theo dõi kênh để cùng nhớ về ngày xưa nhé!"
+
+reup:
+  frame: fill_blur
+  cover_orig_subs: true
+  sub_on_cover: true
+  remove_vocals: true         # clip có bài hát: bỏ giọng ca, giữ nhạc để lời kể rõ (đổi từng video qua meta.json)
+  bg_volume: 70
+  hook: true
+  part_label: true
+  credit_source: true
+
+notes: |
+  Kênh chủ lực về hoài niệm. Clip nguồn thường là cảnh đẹp/tâm trạng không lời thoại, chỉ có nhạc
+  → dùng mode "narrate" (lời kể Việt tự viết theo cảnh). Clip có người nói → dub hoặc sub như bình thường.
+  Người dùng dự định mở thêm nhiều kênh khác trong tương lai — giữ hồ sơ này riêng cho mảng hoài niệm.

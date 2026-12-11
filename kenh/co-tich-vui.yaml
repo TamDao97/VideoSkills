@@ -1,0 +1,22 @@
+# Kênh MẪU cho video hoạt hình cổ tích — đổi tên, handle, hashtag cho đúng kênh thật của bạn.
+name: "Cổ Tích Vui"
+formats: [hoat-hinh, ke-chuyen]
+niche: "Kể lại truyện cổ tích, ngụ ngôn Việt Nam bằng hoạt hình vui nhộn, nhân vật hài hước"
+audience: "Cả gia đình: trẻ em 5-12 tuổi và bố mẹ xem cùng; người lớn thích hoài niệm tuổi thơ"
+tone: "Kể vui, dí dỏm như bà kể chuyện nhưng nhịp nhanh; giữ đúng cốt truyện gốc, thêm vài câu thoại hài cho nhân vật; kết bằng bài học ngắn và câu hỏi 'muốn nghe truyện nào tiếp?'."
+duration: [75, 150]
+voice: {name: vi-VN-HoaiMyNeural, rate: 10}
+visual: {source: none, style: ""}
+theme:
+  font: "Baloo 2"
+  primary: "#FFD23F"
+  secondary: "#E63946"
+  background: "#1D1A2F"
+  text: "#FFFFFF"
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: "@cotichvui"
+hashtags: ["#cotich", "#truyencotich", "#cotichvietnam", "#hoathinh"]
+cta: "Theo dõi kênh để nghe thêm chuyện cổ tích vui mỗi ngày nha! 🧚"
+notes: "Truyện cổ tích dân gian là tài sản chung — kể lại theo cách riêng, không dùng hình/nhạc của phim hoạt hình có bản quyền."

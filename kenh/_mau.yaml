@@ -1,0 +1,51 @@
+# ===== MẪU HỒ SƠ KÊNH =====
+# Chép file này thành kenh/<ten-ngan>.yaml (không dấu, không cách) rồi sửa.
+# Hoặc nhờ Claude: "tạo hồ sơ kênh mới" — skill tao-kenh sẽ hỏi bạn từng mục.
+# Mục nào bỏ trống sẽ dùng giá trị mặc định.
+
+name: "Tên kênh hiển thị"
+platforms: [tiktok, facebook]
+formats: [ke-chuyen, motion, reup]      # các kiểu video kênh này làm
+niche: "Chủ đề chính của kênh, vd: bí ẩn lịch sử, sự thật khoa học"
+audience: "Người xem mục tiêu, vd: 18-35 tuổi, thích khám phá"
+tone: "Giọng văn: câu ngắn, xưng 'bạn', mở đầu gây tò mò, kết bằng câu hỏi"
+duration: [45, 75]                      # thời lượng mong muốn (giây) cho kể chuyện / motion
+
+voice:
+  name: vi-VN-NamMinhNeural             # hoặc vi-VN-HoaiMyNeural (nữ)
+  rate: 8                               # % nhanh hơn bình thường
+
+visual:
+  source: ai                            # ai (tạo trên máy) | pexels (cần key) | none
+  style: "cinematic lighting, highly detailed, dramatic, film still"   # phong cách ảnh AI (tiếng Anh)
+
+theme:
+  font: "Be Vietnam Pro"                # Be Vietnam Pro | Montserrat | Inter | Lexend | Nunito | Baloo 2 | Oswald | Anton | Bangers | Roboto Condensed | Playfair Display | Lora | Merriweather
+  primary: "#FFD400"                    # màu nhấn
+  secondary: "#7C3AED"                  # màu phụ của nền chuyển động
+  background: "#0B0B14"                 # màu nền cảnh chữ
+  text: "#FFFFFF"
+  captions: karaoke                     # karaoke | pop | box | off
+  caption_y: 72                         # vị trí phụ đề, % từ trên xuống
+  progress_bar: true
+
+handle: "@tenkenh"                      # hiện mờ góc trên video
+logo: ""                                # vd: assets/logo-kenh.png
+music: ""                               # file trong assets/music/ (nhạc không bản quyền), để trống = không nhạc
+music_volume: 0.12
+hashtags: ["#xuhuong"]                  # hashtag cố định, tự thêm vào mọi caption
+cta: "Theo dõi kênh để xem thêm nhé!"   # câu kêu gọi cuối caption
+
+reup:                                   # tùy chọn riêng cho video reup (phụ đề dùng kiểu `captions` + màu/font ở mục theme)
+  frame: fill_blur                      # fill_blur = giữ nguyên hình, nền mờ lấp khung 9:16 | crop = cắt đầy khung
+  cover_orig_subs: true                 # tự tìm + làm mờ phụ đề chữ nước ngoài in sẵn trên hình
+  # cover_band: [74, 12]                # chỉnh tay dải cần làm mờ: [từ % chiều cao, cao %] (khi tự tìm bị sai)
+  sub_on_cover: true                    # đặt phụ đề Việt vào đúng chỗ phụ đề gốc đã làm mờ
+  remove_vocals: true                   # tách bỏ giọng nói gốc, giữ nhạc nền + tiếng động
+  bg_volume: 70                         # % âm lượng nhạc nền gốc
+  hook: true                            # chữ hook to 3 giây đầu
+  part_label: true                      # video chia phần: "(Phần k)" + "Xem tiếp Phần k+1" ở cuối
+  credit_source: true                   # ghi nguồn video gốc trong caption
+
+notes: |
+  Ghi chú riêng cho Claude khi làm video kênh này (chủ đề nên tránh, series đang chạy, ...).

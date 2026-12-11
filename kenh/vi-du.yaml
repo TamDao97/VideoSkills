@@ -1,0 +1,13 @@
+# Kênh VÍ DỤ để chạy thử — sửa hoặc xóa tùy ý.
+name: "Bí Ẩn 60 Giây"
+formats: [ke-chuyen, motion, reup]
+niche: "Bí ẩn lịch sử, khoa học, sự thật thú vị ít người biết"
+audience: "18-35 tuổi, thích khám phá, xem trên điện thoại"
+tone: "Kể như đang kể chuyện cho bạn thân: câu ngắn, nhịp nhanh, mở đầu bằng một câu gây sốc hoặc câu hỏi, kết bằng câu hỏi để mọi người bình luận."
+duration: [40, 70]
+voice: {name: vi-VN-NamMinhNeural, rate: 8}
+visual: {source: ai, style: "cinematic lighting, highly detailed, dramatic atmosphere, film still"}
+theme: {font: "Be Vietnam Pro", primary: "#FFD400", secondary: "#7C3AED", background: "#0B0B14", captions: karaoke}
+handle: "@bian60giay"
+hashtags: ["#bian", "#sựthật", "#khampha"]
+cta: "Theo dõi để xem thêm bí ẩn mỗi ngày!"

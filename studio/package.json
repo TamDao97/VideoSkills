@@ -1,0 +1,20 @@
+{
+  "name": "videoskills-studio",
+  "private": true,
+  "description": "Remotion: dựng video motion / kể chuyện từ props.json",
+  "scripts": {
+    "studio": "remotion studio",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5.9.0"
+  }
+}
