@@ -49,16 +49,22 @@ DEFAULT_OPTS = {
 
 # Giọng có sẵn cho nhân vật (meta.json "voices": {"A": "nu-tre", ...}); "ke" = giọng của kênh
 VOICE_PRESETS = {
-    "nam":           ("vi-VN-NamMinhNeural", 6, 0),
-    "nam-tre":       ("vi-VN-NamMinhNeural", 10, 14),
-    "nam-trung-nien": ("vi-VN-NamMinhNeural", 2, -12),
-    "ong-gia":       ("vi-VN-NamMinhNeural", -6, -26),
-    "be-trai":       ("vi-VN-NamMinhNeural", 12, 48),
-    "nu":            ("vi-VN-HoaiMyNeural", 6, 0),
-    "nu-tre":        ("vi-VN-HoaiMyNeural", 10, 16),
-    "nu-trung-nien": ("vi-VN-HoaiMyNeural", 2, -12),
-    "ba-gia":        ("vi-VN-HoaiMyNeural", -6, -26),
-    "be-gai":        ("vi-VN-HoaiMyNeural", 12, 45),
+    # giọng VieNeu thật (vs voices) — chọn theo cao độ + phong cách đo được; trẻ em: chưa có giọng thật, dùng giọng nữ
+    # trẻ/cao gần nhất
+    "nam":            ("Hải Đăng", 0, 0),
+    "nam-tre":        ("Quốc Tuấn", 0, 0),
+    "nam-trung-nien": ("Phạm Tuyên", 0, 0),
+    "ong-gia":        ("Thiền Tâm Đức", -4, 0),
+    "be-trai":        ("Thanh Bình", 6, 0),
+    "nu":             ("Ngọc Huyền", 0, 0),
+    "nu-tre":         ("Trúc Ly", 0, 0),
+    "nu-trung-nien":  ("Ngọc Linh", 0, 0),
+    "ba-gia":         ("Kim Thanh", 0, 0),
+    "be-gai":         ("Quỳnh Anh", 8, 0),
+    "nam-mien-nam":   ("Minh Triết", 0, 0),
+    "nu-mien-nam":    ("Thục Đoan", 0, 0),
+    "nam-mien-trung": ("Quang Sơn", 0, 0),
+    "nu-mien-trung":  ("Ngọc Trân", 0, 0),
 }
 
 
@@ -435,9 +441,16 @@ def _voices(meta: dict, prof: dict) -> dict:
     out = {"": base, "ke": base}
     for key, v in (meta.get("voices") or {}).items():
         if isinstance(v, str):
-            if v not in VOICE_PRESETS and v != "ke":
-                raise SystemExit(f"meta.json voices: giọng '{v}' không có. Có: ke, {', '.join(VOICE_PRESETS)}")
-            out[key] = base if v == "ke" else dict(zip(("name", "rate", "pitch"), VOICE_PRESETS[v]))
+            if v == "ke":
+                out[key] = base
+            elif v in VOICE_PRESETS:
+                out[key] = dict(zip(("name", "rate", "pitch"), VOICE_PRESETS[v]))
+            else:  # tên giọng VieNeu / Edge
+                try:
+                    out[key] = {"name": tts.check_voice(v), "rate": 0, "pitch": 0}
+                except SystemExit:
+                    raise SystemExit(f"meta.json voices: giọng '{v}' không có. Có: ke, {', '.join(VOICE_PRESETS)}, "
+                                     f"hoặc tên giọng (vs voices)")
         else:
             p = VOICE_PRESETS.get(v.get("preset", ""), (base["name"], base["rate"], 0))
             out[key] = {"name": v.get("name", p[0]), "rate": int(v.get("rate", p[1])), "pitch": int(v.get("pitch", p[2]))}
@@ -447,7 +460,7 @@ def _voices(meta: dict, prof: dict) -> dict:
 
 
 def _speech(f: Path, tempo: float = 1.0) -> tuple[np.ndarray, float]:
-    """Giọng đọc đã cắt khoảng lặng thừa đầu/cuối (Edge TTS để ~0,2s đầu + ~0,8s cuối) → (âm thanh, giây đã cắt ở đầu
+    """Giọng đọc đã cắt khoảng lặng thừa đầu/cuối (Edge TTS để ~0,2s đầu + ~0,8s cuối; VieNeu ít hơn) → (âm thanh, giây đã cắt ở đầu
     tính trên bản gốc chưa tăng tốc)."""
     raw = tts.decode(f)
     nz = np.flatnonzero(np.abs(raw) > 0.01)
@@ -516,7 +529,9 @@ def review(project: Path) -> str:
         voices = _voices(meta, prof)
         used = sorted({v["voice"] for v in vi.values() if v["text"]})
         lines.append("Giọng   : " + ", ".join(
-            f"{k or 'kể'} = {voices[k]['name'].split('-')[2].replace('Neural', '')} {voices[k]['rate']:+d}% {voices[k]['pitch']:+d}Hz"
+            f"{k or 'kể'} = {tts.VOICES.get(voices[k]['name'], voices[k]['name'])}"
+            f"{format(voices[k]['rate'], '+d') + '%' if voices[k]['rate'] else ''}"
+            f"{' ' + format(voices[k]['pitch'], '+d') + 'Hz' if voices[k]['pitch'] and tts.is_edge(voices[k]['name']) else ''}"
             for k in used if k in voices))
         plan = {it["seg"]["id"]: it for it in _plan(project, segs, vi, voices, total, print)}
     lines.append("")

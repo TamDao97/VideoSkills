@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from . import profile as profile_mod
+from .tts import syllables_per_sec
 
 FORMATS = ("ke-chuyen", "motion", "hoat-hinh")
 LAYOUTS = ("image", "video", "text", "title", "list", "stat", "quote", "points", "cartoon")
@@ -21,7 +22,6 @@ FX = ("hearts", "notes", "money", "sparkle", "stars-up", "confetti", "rain", "bu
 MEDIA_LAYOUTS = ("image", "video")
 # Cảnh mà chữ trên màn hình đã là lời đọc → mặc định tắt phụ đề chạy
 NO_CAPTION_LAYOUTS = ("text", "title", "quote")
-SYLLABLES_PER_SEC = 3.25  # đo thực tế Edge TTS tiếng Việt ở tốc độ 0% (gồm cả chỗ ngắt ở dấu câu)
 
 
 def load(project: Path) -> dict:
@@ -60,8 +60,8 @@ def estimate_seconds(script: dict, prof: dict) -> float:
     narrator = {**prof["voice"], **(script.get("voice") or {})}
     total = 0.0
     for sc in script.get("scenes", []):
-        rate = speaker_voice(script, sc, narrator)["rate"]
-        sps = SYLLABLES_PER_SEC * (1 + rate / 100)
+        v = speaker_voice(script, sc, narrator)
+        sps = syllables_per_sec(v["name"]) * (1 + v["rate"] / 100)
         say = (sc.get("say") or "").strip()
         total += syllables(say) / sps + 0.45 if say else float(sc.get("seconds", 2))
     return total

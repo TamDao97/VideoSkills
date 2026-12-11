@@ -23,9 +23,9 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
   "cover_scene": 18, "cover_at": 3.5,          // cảnh làm nền ảnh bìa (đếm từ 1) + giây trong cảnh
   "caption": "…", "hashtags": ["#…"], "sources": ["…"],
   "characters": {
-    "so-dua": {"kind": "coconut", "name": "Sọ Dừa", "voice": {"name": "vi-VN-NamMinhNeural", "rate": 14, "pitch": 40}},
+    "so-dua": {"kind": "coconut", "name": "Sọ Dừa", "voice": {"name": "Thanh Bình", "rate": 10, "pitch": 40}},
     "me": {"kind": "chibi", "name": "Bà mẹ", "gender": "f", "age": "old", "hair_style": "bun", "outfit": "#8A6A4A",
-           "hat": "khan-mo-qua", "cane": true, "voice": {"name": "vi-VN-HoaiMyNeural", "rate": 0, "pitch": -22}},
+           "hat": "khan-mo-qua", "cane": true, "voice": {"name": "Kim Thanh", "rate": 0}},
     "ga-trong": {"kind": "emoji", "name": "Gà trống", "emoji": "🐓", "faces": "left", "size": 220, "voice": {…}}
   },
   "scenes": [
@@ -47,7 +47,7 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
 - `kind`: `chibi` (người, đầu to), `coconut` (quả tròn có mặt — Sọ Dừa, quả bí, viên đá…: đổi màu bằng `skin`), `emoji` (con vật/đồ vật biết nói: `emoji`, `size`, `faces`: hướng emoji vốn quay).
 - chibi: `gender` m/f · `age` kid/young/old · `build` thin/normal/fat · `skin`, `hair` (màu) · `hair_style` short/long/bun/bald/topknot · `outfit` (áo), `outfit2` (quần/yếm), `trim` (viền, thắt lưng) · `hat`: `khan-xep`, `khan-mo-qua`, `non-la`, `mu-canh-chuon` (quan), `vo-dua`, `khan-vanh` + `hat_color` · `beard` mustache/goatee/full · `flower` (màu hoa cài tóc) · `cane` (gậy) · `scale`.
 - Một nhân vật có nhiều "hình dạng" (Sọ Dừa → chàng trai → quan trạng): khai báo mỗi dạng một id, dùng `morph` để biến hình có khói "bụp".
-- **Giọng** (`voice`): chỉ có 2 giọng Việt — Nam Minh (nam), Hoài My (nữ) — nên phân biệt nhân vật bằng `pitch` (Hz) và `rate` (%): trẻ con/con vật nhỏ +35…+55Hz, nhanh; ông già/kẻ hách dịch −15…−22Hz, chậm; bà già Hoài My −20Hz; cô gái chanh chua Hoài My +25…+35Hz nhanh. Giữ trong ±50Hz. Nghe thử: `vs say "câu" --voice vi-VN-NamMinhNeural --rate 14 --pitch 40`.
+- **Giọng** (`voice`): 25 giọng VieNeu thật (`vs voices`: giới, vùng Bắc/Trung/Nam, phong cách, cao độ, tốc độ) → **mỗi nhân vật một giọng khác nhau**, ưu tiên khác giọng thay vì kéo cao độ. Gợi ý: ông già/quan — Thiền Tâm Đức, Đức Trí, Phạm Tuyên; bà già — Kim Thanh, Mỹ Duyên; chàng trai — Quốc Tuấn, Hải Đăng; cô gái — Trúc Ly, Ngọc Huyền, Đoan Trang; nhân vật hài — Adam bựa. Chưa có giọng trẻ em thật: dùng Thanh Bình / Trúc Ly / Quỳnh Anh + `pitch` (Hz, +30…+50) và `rate` nhanh; con vật nhỏ +40…+60Hz. `pitch` kéo cả giọng (kiểu hoạt hình), chỉ dùng cho trẻ con/con vật. Nghe thử: `vs say "câu" --voice "Thanh Bình" --rate 10 --pitch 40`.
 
 ### Cảnh
 - `set` (phông): `lang-que` (nhà tranh, lũy tre), `dong-co` (đồng cỏ, ruộng, cây đa), `rung`, `nha-giau` (nhà gỗ mái ngói, đèn lồng), `cuoi` (đám cưới đỏ, chữ hỷ), `cung-dinh` (cung vua, cờ), `thuyen` (trên thuyền giữa biển, tự lắc lư), `bung-ca` (trong bụng cá), `dao` (đảo hoang, cây dừa), `bien` (bãi biển). `time`: `day` | `sunset` | `night`.
@@ -70,7 +70,7 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
 
 ## Kiểm tra nhanh một khung hình
 ```bash
-cd /e/TamDC/VideoSkills/studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts Short out.png \
+cd studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts Short out.png \
   --props=../projects/<dự án>/props.json --public-dir=../projects/<dự án> --frame=<giây×30> --log=error
 ```
 (`vs props <dự án>` tạo lại props.json mà không render.)

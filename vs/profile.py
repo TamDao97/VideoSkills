@@ -15,7 +15,7 @@ DEFAULTS = {
     "audience": "",
     "tone": "Gần gũi, câu ngắn, xưng 'bạn', mở đầu bằng một câu gây tò mò.",
     "duration": [40, 75],          # giây (min, max) cho video kể chuyện / motion
-    "voice": {"name": "vi-VN-NamMinhNeural", "rate": 8},
+    "voice": {"name": "Thiện Minh", "rate": 0},   # giọng VieNeu (vs voices) hoặc vi-VN-...Neural (Edge)
     "visual": {"source": "ai", "style": "cinematic lighting, highly detailed, dramatic, film still"},
     "theme": {
         "font": "Be Vietnam Pro",

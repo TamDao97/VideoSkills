@@ -1,0 +1,49 @@
+=====================================================
+   VIDEOSKILLS - XƯỞNG VIDEO NGẮN TỰ ĐỘNG
+   Làm video TikTok / Facebook bằng cách nói chuyện với Claude
+=====================================================
+
+Bạn KHÔNG cần biết lập trình. Chỉ cần làm 3 bước dưới đây một lần.
+
+-----------------------------------------------------
+BƯỚC 1 - CÀI CLAUDE (chỉ làm 1 lần)
+-----------------------------------------------------
+  - Tải app Claude cho Windows: https://claude.ai/download
+  - Cài và đăng nhập tài khoản Claude của bạn
+    (cần gói trả phí Pro hoặc Max để dùng mục "Code").
+
+-----------------------------------------------------
+BƯỚC 2 - CÀI CÔNG CỤ (chỉ làm 1 lần, 10-20 phút)
+-----------------------------------------------------
+  - Bấm đúp file  CaiDat.bat  trong thư mục này.
+  - Nếu cửa sổ báo "DONG cua so nay va bam dup CaiDat.bat lan nua"
+    thì làm đúng như vậy (có thể 2-3 lần: cài Python, FFmpeg, Node.js).
+  - Windows hỏi "Bạn có cho phép...?" -> chọn Yes / Có.
+  - Xong khi thấy dòng "CAI DAT XONG".
+
+-----------------------------------------------------
+BƯỚC 3 - BẮT ĐẦU LÀM VIDEO
+-----------------------------------------------------
+  - Mở app Claude -> chọn mục "Code" -> chọn thư mục VideoSkills này.
+  - Gõ:   bắt đầu
+  - Claude sẽ tự kiểm tra máy, giới thiệu, hỏi bạn muốn làm kênh gì,
+    tạo hồ sơ kênh và làm thử video đầu tiên cùng bạn.
+  - Khi Claude xin phép chạy lệnh, bấm "Allow" / "Cho phép"
+    (chọn "luôn cho phép" để đỡ phải bấm nhiều lần).
+
+-----------------------------------------------------
+SAU ĐÓ, MỖI LẦN LÀM VIDEO
+-----------------------------------------------------
+  Mở Claude ở thư mục này và nói bình thường bằng tiếng Việt, ví dụ:
+    "Gợi ý 10 ý tưởng video cho kênh của mình"
+    "Làm video kể chuyện về bí ẩn Kim tự tháp"
+    "Làm video motion: 5 thói quen buổi sáng"
+    "Làm video hoạt hình truyện Tấm Cám"
+    "Reup video này: D:\Downloads\video.mp4"   (hoặc dán link)
+    "Mở thư mục thành phẩm"
+
+  Claude viết kịch bản -> bạn duyệt ("ok" hoặc nói chỗ cần sửa)
+  -> Claude tự dựng, tự soát -> video nằm trong thư mục  xuat-ban\<ngày>\
+     .mp4 = video để đăng   .jpg = ảnh bìa   .txt = tiêu đề + mô tả + hashtag
+
+  Hướng dẫn chi tiết hơn: file HuongDan.md (mở bằng Notepad).

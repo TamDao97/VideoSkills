@@ -12,8 +12,8 @@ tone: "Giọng văn: câu ngắn, xưng 'bạn', mở đầu gây tò mò, kết
 duration: [45, 75]                      # thời lượng mong muốn (giây) cho kể chuyện / motion
 
 voice:
-  name: vi-VN-NamMinhNeural             # hoặc vi-VN-HoaiMyNeural (nữ)
-  rate: 8                               # % nhanh hơn bình thường
+  name: "Thiện Minh"                    # giọng VieNeu (chạy trên máy) — xem danh sách: vs voices
+  rate: 0                               # % nhanh/chậm hơn giọng tự nhiên (vd. 8 hoặc -5)
 
 visual:
   source: ai                            # ai (tạo trên máy) | pexels (cần key) | none

@@ -1,5 +1,6 @@
 # torch bản CPU cài riêng trong CaiDat.bat (--index-url https://download.pytorch.org/whl/cpu)
-edge-tts>=7.4
+vieneu>=3.8        # giọng đọc VieNeu-TTS (chạy trên máy, ONNX, Apache-2.0)
+edge-tts>=7.4      # giọng Edge cũ (tùy chọn)
 pyyaml
 requests
 pillow

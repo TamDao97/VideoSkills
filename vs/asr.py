@@ -56,19 +56,78 @@ def _split(words: list, seg_start: float, seg_end: float) -> list[tuple[float, f
     return [(p[0].start, p[-1].end, "".join(w.word for w in p).strip()) for p in pieces]
 
 
-def transcribe(src, lang: str | None = None, log=print) -> dict:
-    from faster_whisper import WhisperModel
+_MODEL = None
 
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    cached = any(MODEL_DIR.glob("models--*large-v3-turbo*/snapshots/*/model.bin"))
-    log("Đang nạp mô hình nhận dạng giọng nói…" if cached else
-        "Đang tải mô hình nhận dạng giọng nói (~1,6 GB, chỉ tải lần đầu)…")
-    threads = max(4, (os.cpu_count() or 8) // 2)
-    model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=threads, download_root=str(MODEL_DIR),
-                         local_files_only=cached)
+
+def model(log=print):
+    """Whisper dùng chung (nạp một lần mỗi lần chạy)."""
+    global _MODEL
+    if _MODEL is None:
+        from faster_whisper import WhisperModel
+
+        MODEL_DIR.mkdir(parents=True, exist_ok=True)
+        cached = any(MODEL_DIR.glob("models--*large-v3-turbo*/snapshots/*/model.bin"))
+        log("Đang nạp mô hình nhận dạng giọng nói…" if cached else
+            "Đang tải mô hình nhận dạng giọng nói (~1,6 GB, chỉ tải lần đầu)…")
+        threads = max(4, (os.cpu_count() or 8) // 2)
+        _MODEL = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=threads,
+                              download_root=str(MODEL_DIR), local_files_only=cached)
+    return _MODEL
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\w]", "", w.lower())
+
+
+def align_words(audio: np.ndarray, text: str, log=print) -> list:
+    """Mốc thời gian từng chữ của `text` trong `audio` (mono 16 kHz) — cho giọng đọc không tự trả mốc chữ.
+    Whisper nghe lại (gợi ý bằng chính câu đó) rồi khớp chữ; chữ không khớp được thì nội suy."""
+    toks = text.split()
+    if not toks:
+        return []
+    nz = np.flatnonzero(np.abs(audio) > 0.01)
+    v0, v1 = (nz[0] / SR, nz[-1] / SR) if len(nz) else (0.0, len(audio) / SR)
+    times = [None] * len(toks)
+    try:
+        segs, _ = model(log).transcribe(audio, language="vi", beam_size=1, word_timestamps=True,
+                                        condition_on_previous_text=False, initial_prompt=text)
+        heard = [w for s in segs for w in (s.words or []) if _norm(w.word)]
+        import difflib
+
+        sm = difflib.SequenceMatcher(a=[_norm(t) for t in toks], b=[_norm(w.word) for w in heard], autojunk=False)
+        for blk in sm.get_matching_blocks():
+            for k in range(blk.size):
+                w = heard[blk.b + k]
+                times[blk.a + k] = (float(w.start), float(w.end))
+    except Exception as e:  # không nhận dạng được → chia đều theo độ dài chữ
+        log(f"  (căn chữ bằng Whisper lỗi: {e} — chia đều)")
+    # nội suy chữ chưa có mốc giữa hai chữ đã có (theo số ký tự)
+    i = 0
+    while i < len(toks):
+        if times[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(toks) and times[j] is None:
+            j += 1
+        a = times[i - 1][1] if i > 0 else v0
+        b = times[j][0] if j < len(toks) else v1
+        b = max(b, a + 0.08 * (j - i))
+        lens = [max(1, len(toks[k])) for k in range(i, j)]
+        tot, t = sum(lens), a
+        for k, n in zip(range(i, j), lens):
+            d = (b - a) * n / tot
+            times[k] = (t, t + d)
+            t += d
+        i = j
+    return [[round(a, 3), round(max(b, a + 0.05), 3), w] for (a, b), w in zip(times, toks)]
+
+
+def transcribe(src, lang: str | None = None, log=print) -> dict:
+    model_ = model(log)
     audio = decode(src)
     total = len(audio) / SR or 1.0
-    segments, info = model.transcribe(audio, language=lang, beam_size=5, vad_filter=True, word_timestamps=True,
+    segments, info = model_.transcribe(audio, language=lang, beam_size=5, vad_filter=True, word_timestamps=True,
                                       vad_parameters={"min_silence_duration_ms": 400},
                                       condition_on_previous_text=False, initial_prompt=PROMPTS.get(lang or ""))
     log(f"Ngôn ngữ: {info.language} (độ tin cậy {info.language_probability:.0%}), {total:.0f}s âm thanh")

@@ -9,9 +9,12 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
 | **Hoạt hình** (cổ tích, ngụ ngôn, truyện cười) | Viết kịch bản, nhân vật hoạt hình biết chớp mắt, nhép miệng, nhảy, lăn…, lồng tiếng riêng từng nhân vật, bong bóng thoại, tiếng hiệu ứng | Duyệt kịch bản |
 | **Reup dịch + lồng tiếng / vietsub** (Douyin, Bilibili…) | Xem video, dịch, viết hook/tiêu đề, lồng tiếng (mỗi nhân vật một giọng) hoặc vietsub giữ giọng gốc, làm mờ phụ đề gốc, giữ nhạc nền, chia phần video dài | Đưa link/file, duyệt bản dịch |
 
+## Lần đầu dùng
+Đọc file **`BAT DAU - DOC TRUOC.txt`**: cài app Claude → bấm đúp `CaiDat.bat` → mở Claude ở thư mục này và gõ **bắt đầu**. Claude sẽ tự kiểm tra máy, giới thiệu, tạo kênh đầu tiên và làm thử video cùng bạn.
+
 ## Bắt đầu
-1. Mở **Claude** (app desktop) → **Code** → chọn thư mục `E:\TamDC\VideoSkills`.
-   (Hoặc mở PowerShell: `cd E:\TamDC\VideoSkills` rồi gõ `claude`.)
+1. Mở **Claude** (app desktop) → **Code** → chọn thư mục `VideoSkills` (vd. `E:\TamDC\VideoSkills`).
+   (Hoặc mở PowerShell: `cd <đường dẫn tới VideoSkills>` rồi gõ `claude`.)
 2. Nói chuyện bình thường bằng tiếng Việt. Ví dụ:
    - *"Tạo hồ sơ kênh mới cho mình"* — Claude hỏi tên kênh, chủ đề, giọng đọc, màu sắc… và cho xem trước diện mạo.
    - *"Gợi ý 10 ý tưởng video cho kênh vi-du tuần này"*
@@ -21,7 +24,7 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
    - *"Reup video này cho kênh vi-du: E:\Downloads\video.mp4"* (hoặc dán link Bilibili/YouTube)
 3. Claude gửi **bản kịch bản để bạn duyệt**. Trả lời "ok/duyệt", hoặc nói chỗ cần sửa.
 4. Sau khi duyệt, Claude tự dựng, **tự xem lại video** và báo khi xong.
-5. Thành phẩm nằm ở `E:\TamDC\VideoSkills\xuat-ban\<ngày>\`: mỗi video có 3 file cùng tên:
+5. Thành phẩm nằm ở `VideoSkills\xuat-ban\<ngày>\`: mỗi video có 3 file cùng tên:
    - `.mp4` — video 1080x1920 để đăng
    - `.jpg` — ảnh bìa
    - `.txt` — tiêu đề + mô tả + hashtag, chỉ việc copy
@@ -35,6 +38,8 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
 
 ## Tùy chỉnh
 - **Hồ sơ kênh**: `kenh\<tên>.yaml` (màu, font, giọng đọc, hashtag, câu kêu gọi…). Mẫu có chú thích: `kenh\_mau.yaml`. Kênh `vi-du` chỉ để chạy thử, sửa hoặc xóa tùy ý.
+- **Giọng đọc**: 25 giọng Việt thật (nam/nữ, Bắc/Trung/Nam) chạy ngay trên máy, không cần mạng. Nói *"cho mình nghe thử các giọng"* hoặc *"đổi giọng kênh … sang giọng nữ miền Nam"*. Danh sách: `vs.bat voices`.
+- **Giọng riêng của bạn (nhân bản giọng)**: thu 3–8 giây giọng bạn đọc một câu bình thường, rõ, không nhạc nền, lưu thành `assets\voices\<tên>.wav` (vd. `assets\voices\Giọng Tôi.wav`), rồi nói *"dùng giọng Giọng Tôi cho kênh …"*. **Chỉ nhân bản giọng của bạn hoặc người đã đồng ý** — không dùng giọng người nổi tiếng/người khác.
 - **Nhạc nền**: bỏ file nhạc *không bản quyền* vào `assets\music\` rồi ghi tên file vào mục `music:` của hồ sơ kênh. (Hoặc thêm nhạc thịnh hành ngay trong app TikTok lúc đăng.)
 - **Ảnh/video thật từ Pexels** (miễn phí): đăng ký key tại https://www.pexels.com/api/ rồi thêm vào `config.local.yaml`:
   `pexels_api_key: "key-của-bạn"`
@@ -44,7 +49,8 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
 - Video dùng ảnh AI trông như thật → bật nhãn **"Nội dung do AI tạo"** trên TikTok/Facebook.
 - Video reup: giữ dòng ghi nguồn trong caption. Không dùng mẹo né bản quyền (lật hình, đổi tốc độ…). Nền tảng sẽ hạn chế video đăng lại không có giá trị thêm.
 
-## Cài lại trên máy khác
-Chép thư mục, chạy `CaiDat.bat` (tự cài FFmpeg, Node.js, Python packages, Remotion).
-Mô hình nhận dạng giọng (~1,6 GB) tự tải lần đầu làm reup.
+## Cài lại trên máy khác / chia sẻ cho người khác
+Bấm đúp `DongGoi.bat` → ra file `VideoSkills-chia-se.zip` (đã bỏ phần cài đặt, mô hình, video của bạn và `config.local.yaml` chứa khóa riêng). Người nhận giải nén, làm theo `BAT DAU - DOC TRUOC.txt`.
+Chép tay thì bỏ `.venv`, `studio\node_modules`, `models`, `projects`, `xuat-ban`, `config.local.yaml`, rồi chạy `CaiDat.bat` (tự cài FFmpeg, Node.js, Python packages, Remotion).
+Mô hình nhận dạng giọng (~1,6 GB) và giọng đọc VieNeu (~580 MB) tự tải lần đầu dùng.
 Nền tảng cần đăng nhập mới tải được (một số video Bilibili/YouTube): xuất `cookies.txt` từ trình duyệt rồi ghi đường dẫn vào `cookies_file:` trong `config.local.yaml`. Douyin chặn tải tự động → lưu video về máy rồi đưa đường dẫn file.

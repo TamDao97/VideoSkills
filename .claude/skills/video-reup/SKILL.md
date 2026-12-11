@@ -30,9 +30,9 @@ Chạy hoàn toàn trong VideoSkills: yt-dlp → Whisper (CPU, chia câu theo m�
 
 ### 4. Dịch → `vi.json`
 - Một giọng: `{"0": "câu", "1": "câu", ...}`. Nhiều giọng: `{"0": {"text": "câu", "voice": "A"}, ...}` (`voice` bỏ trống = giọng kể của kênh), khai báo trong `meta.json`: `"voices": {"A": "nu-tre", "B": "ong-gia"}`.
-  Giọng có sẵn: `nam`, `nam-tre`, `nam-trung-nien`, `ong-gia`, `be-trai`, `nu`, `nu-tre`, `nu-trung-nien`, `ba-gia`, `be-gai`, `ke` (giọng kênh); hoặc tự chỉnh `{"preset": "nu-tre", "rate": 12, "pitch": 20}`. Cùng một nhân vật giữ một giọng suốt video (cả các phần).
+  Giọng có sẵn (giọng VieNeu thật, mỗi preset một người đọc khác nhau): `nam`, `nam-tre`, `nam-trung-nien`, `ong-gia`, `be-trai`, `nu`, `nu-tre`, `nu-trung-nien`, `ba-gia`, `be-gai`, `nam-mien-nam`, `nu-mien-nam`, `nam-mien-trung`, `nu-mien-trung`, `ke` (giọng kênh); hoặc ghi thẳng tên giọng (`vs voices`, vd. `"Đức Trí"`), hoặc `{"preset": "nu-tre", "rate": 8}`. Nhiều nhân vật cùng giới → chọn giọng khác người (khác cao độ trong `vs voices`) để người xem phân biệt. Không dùng `pitch` cho người thật (nghe giả). Cùng một nhân vật giữ một giọng suốt video (cả các phần).
 - Tự nhiên như người Việt nói, đúng `tone` kênh; xưng hô đúng quan hệ nhân vật (anh/em, mẹ/con, sếp/tôi…) và nhất quán.
-- **Lồng tiếng — vừa thời lượng**: giọng đọc ~3,5 tiếng/giây (đã cắt khoảng lặng). Mỗi câu ≤ ~4 tiếng/giây của đoạn đó (`end - start`). Rút gọn, bỏ từ đệm; câu gốc ngắn liền nhau có thể dồn ý vào câu trước và để câu sau `""`.
+- **Lồng tiếng — vừa thời lượng**: giọng đọc ~3,3–5 tiếng/giây tùy giọng (`vs voices`; đã cắt khoảng lặng). Mỗi câu ≤ ~4 tiếng/giây của đoạn đó (`end - start`). Rút gọn, bỏ từ đệm; câu gốc ngắn liền nhau có thể dồn ý vào câu trước và để câu sau `""`.
 - **Vietsub — vừa đọc**: ≤ 17 ký tự/giây; câu ngắn gọn, không cần sát từng chữ.
 - Giữ tên riêng (phiên âm Hán-Việt cho tên Trung Quốc quen thuộc), chuyển thành ngữ/chơi chữ sang cách nói Việt tương đương. Số viết bằng chữ khi dễ đọc sai (lồng tiếng). Không để sót chữ Trung/Nhật/Hàn.
 - Câu nhận dạng sai/vô nghĩa (tiếng ồn, nhạc, lời bài hát nền không cần dịch) → `""`.

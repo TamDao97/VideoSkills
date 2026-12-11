@@ -4,7 +4,7 @@
   kenh                          liệt kê hồ sơ kênh
   history <kênh>                các video đã làm của kênh (tránh trùng đề tài)
   theme <kênh>                  xem trước màu/font/phụ đề của kênh (ảnh ghép)
-  say "<câu>" [--voice V] [--rate N] [--pitch Hz]   nghe thử giọng đọc (tạo file mp3)
+  say "<câu>" [--voice V] [--rate N]   nghe thử giọng đọc (tạo file wav)
   new <kênh> <tên-ngắn>         tạo thư mục dự án mới (in ra đường dẫn)
   review <dự án>                kiểm tra kịch bản + in bản tóm tắt để duyệt
   build <dự án> [...]           dựng video hoàn chỉnh (giọng, hình, render, bìa, caption, kiểm tra)
@@ -61,10 +61,13 @@ def cmd_check(_):
     line(shutil.which("node"), "Node.js", "winget install OpenJS.NodeJS.LTS")
     line((STUDIO / "node_modules" / "@remotion" / "cli").exists(), "Remotion (studio/node_modules)", "chạy CaiDat.bat")
     try:
-        import edge_tts  # noqa: F401
-        line(True, "Edge TTS")
+        import vieneu  # noqa: F401
+        from .paths import MODELS
+
+        have = any((MODELS / "hf").glob("models--pnnbao-ump--VieNeu-TTS-v3-Turbo/snapshots/*/*"))
+        print(f"  ✅ Giọng đọc VieNeu (25 giọng){'' if have else ' — mô hình (~580 MB) sẽ tự tải lần đầu'}")
     except ImportError:
-        line(False, "Edge TTS", "chạy CaiDat.bat")
+        line(False, "Giọng đọc VieNeu", "chạy CaiDat.bat")
     from . import imggen
     line(imggen.is_ready(), f"Mô hình ảnh AI ({config()['image_model']})", "python -m vs img \"test\" sẽ tự tải (~4.3 GB)")
     cfg = config()
@@ -193,10 +196,18 @@ def cmd_img(a):
 
 
 def cmd_voices(_):
-    from .tts import VOICES
+    from .tts import EDGE_VOICES, VIENEU_VOICES
 
-    for k, v in VOICES.items():
-        print(f"{k}  —  {v}")
+    print("Giọng VieNeu (chạy trên máy, khuyên dùng):")
+    for k, v in VIENEU_VOICES.items():
+        print(f"  {k:14s} {v}")
+    from .tts import CLONES
+
+    clones = sorted(p.stem for p in CLONES.glob("*.*")) if CLONES.exists() else []
+    print("Giọng nhân bản (assets/voices/): " + (", ".join(clones) or "chưa có"))
+    print("Giọng Edge (cần mạng, chỉ 2 giọng):")
+    for k, v in EDGE_VOICES.items():
+        print(f"  {k}  —  {v}")
 
 
 def cmd_reup(a):
@@ -257,9 +268,9 @@ def main():
         p.set_defaults(fn=fn)
     p = sub.add_parser("say")
     p.add_argument("text")
-    p.add_argument("--voice", default="vi-VN-NamMinhNeural")
-    p.add_argument("--rate", type=int, default=8)
-    p.add_argument("--pitch", type=int, default=0, help="cao độ (Hz), vd. 40 = giọng trẻ con, -20 = giọng trầm")
+    p.add_argument("--voice", default="Thiện Minh", help="tên giọng (vs voices)")
+    p.add_argument("--rate", type=int, default=0, help="%% nhanh/chậm hơn, vd. 10 hoặc -10")
+    p.add_argument("--pitch", type=int, default=0, help="(chỉ giọng Edge) cao độ Hz")
     p.set_defaults(fn=cmd_say)
     p = sub.add_parser("new")
     p.add_argument("channel")

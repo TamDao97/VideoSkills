@@ -23,9 +23,9 @@ description: Kỹ thuật viết kịch bản video ngắn tiếng Việt (hook,
 
 Trường `hook` (chữ to trên màn hình vài giây đầu) ≤ 50 ký tự, khác lời đọc cũng được — là một "tít báo" ngắn gọn.
 
-## 2. Viết cho giọng đọc AI (Edge TTS tiếng Việt)
+## 2. Viết cho giọng đọc AI (VieNeu-TTS tiếng Việt)
 - Câu ngắn (≤ 25 tiếng), dùng dấu phẩy/chấm để tạo chỗ ngắt. Mỗi cảnh 1–2 câu (3–7 giây).
-- Tốc độ đo thực tế: ~3,5 tiếng/giây (ở rate +8%, tính cả chỗ ngắt). **60 giây ≈ 200–210 tiếng** (cộng các cảnh lại). `vs review` sẽ ước lượng thời lượng.
+- Tốc độ tùy giọng (`vs voices` ghi tiếng/giây của từng giọng): giọng kể chậm ~3,3 tiếng/s (60 giây ≈ 190 tiếng), giọng tự nhiên ~4,5–5 tiếng/s (60 giây ≈ 270 tiếng). `vs review` ước lượng thời lượng theo đúng giọng của kênh.
 - **Số trong lời đọc viết bằng chữ** khi có thể đọc sai: "một trăm bốn mươi sáu mét", "năm một nghìn chín trăm bảy mươi lăm". Chữ hiển thị (heading, value, points) thì dùng chữ số: "146 m".
 - Không viết tắt (TP.HCM → Thành phố Hồ Chí Minh, km → ki-lô-mét), không emoji, không ký hiệu (%, &, →) trong lời đọc.
 - Tên nước ngoài: dùng cách gọi phổ biến tiếng Việt (Ai Cập, Luân Đôn) hoặc phiên âm dễ đọc.
@@ -52,7 +52,7 @@ Trường `hook` (chữ to trên màn hình vài giây đầu) ≤ 50 ký tự, 
   "caption": "Mô tả 1–2 câu, kết bằng câu hỏi",
   "hashtags": ["#chude1", "#chude2"],      // hashtag riêng của video (hashtag cố định của kênh tự thêm)
   "sources": ["https://… nguồn kiểm chứng"],
-  "voice": {"name": "vi-VN-HoaiMyNeural", "rate": 5},      // tùy chọn: đổi giọng riêng video này
+  "voice": {"name": "Ngọc Linh", "rate": 5},      // tùy chọn: đổi giọng riêng video này (vs voices)
   "music": "ten-file.mp3",                                  // tùy chọn: "none" để tắt nhạc của kênh
   "style": "…",                                             // tùy chọn: thay phong cách ảnh AI của kênh
   "scenes": [

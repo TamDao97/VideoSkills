@@ -5,7 +5,7 @@ niche: "Bí ẩn lịch sử, khoa học, sự thật thú vị ít người bi�
 audience: "18-35 tuổi, thích khám phá, xem trên điện thoại"
 tone: "Kể như đang kể chuyện cho bạn thân: câu ngắn, nhịp nhanh, mở đầu bằng một câu gây sốc hoặc câu hỏi, kết bằng câu hỏi để mọi người bình luận."
 duration: [40, 70]
-voice: {name: vi-VN-NamMinhNeural, rate: 8}
+voice: {name: "Thiện Minh", rate: 0}
 visual: {source: ai, style: "cinematic lighting, highly detailed, dramatic atmosphere, film still"}
 theme: {font: "Be Vietnam Pro", primary: "#FFD400", secondary: "#7C3AED", background: "#0B0B14", captions: karaoke}
 handle: "@bian60giay"

@@ -7,7 +7,7 @@ audience: "25-45 tuổi, lớn lên ở quê hoặc xa quê, hay nhớ về tu�
 tone: "Chậm, ấm, giàu hình ảnh và mùi vị (khói rơm, mùi cơm mới, tiếng ve...). Câu ngắn như lời thủ thỉ, xưng 'ta'/'mình' khi nhớ lại, gọi người xem là 'bạn'. Không sến, không than vãn dài. Kết bằng một câu hỏi gợi ký ức để mọi người bình luận."
 duration: [30, 60]
 
-voice: {name: vi-VN-NamMinhNeural, rate: 0}   # đọc chậm, trầm ấm
+voice: {name: "Thiền Tâm Đức", rate: 0}   # VieNeu: nam Bắc, kể chuyện trầm ấm, chậm
 
 visual: {source: ai, style: "nostalgic Vietnamese countryside, warm golden hour, film grain, 1990s photo, soft focus"}
 
