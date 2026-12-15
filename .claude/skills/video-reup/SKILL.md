@@ -39,7 +39,7 @@ Chạy hoàn toàn trong VideoSkills: yt-dlp → Whisper (CPU, chia câu theo m�
 - **Lời kể (`narrate`)**: `vi.json` là danh sách theo thời điểm, không theo id câu gốc: `[{"at": 0.5, "voice": "A", "text": "..."}, {"at": 4.5, "text": "..."}]`. Mỗi câu đặt `at` đúng lúc cảnh tương ứng xuất hiện; ~3,5 tiếng/giây, chừa 1–2 giây nghỉ giữa các câu cho nhạc thở; câu cuối là câu hỏi gợi ký ức/cảm xúc. Viết theo `tone` kênh, giàu hình ảnh, không tả lại y nguyên điều người xem đã thấy.
 
 ### 5. Nội dung đăng → `meta.json`
-`{"mode": "dub", "hook": "chữ to 3 giây đầu ≤ 50 ký tự", "title": "…", "caption": "1–2 câu, kết bằng câu hỏi", "hashtags": ["#…"], "credit": "@tacgia – Douyin", "voices": {...}}`
+`{"mode": "dub", "hook": "chữ to 3 giây đầu ≤ 50 ký tự", "title": "…", "caption": "1–2 câu, kết bằng câu hỏi", "pin_comment": "câu hỏi + 1 câu trả lời mẫu của kênh (bình luận ghim)", "hashtags": ["#…"], "credit": "@tacgia – Douyin", "voices": {...}}`
 Tùy chọn: `cover_text` (chữ ảnh bìa, `|` ngắt dòng; mặc định = hook), `cover_at` (giây lấy hình bìa — chọn khung đẹp/biểu cảm trong `khung.jpg`), `cover_band` ([y%, cao%] chỉnh tay dải phụ đề gốc cần làm mờ, `false` = không làm mờ), `caption_y` (% vị trí phụ đề Việt nếu muốn đặt chỗ khác). Hook phải khiến người xem ở lại — xem skill `viet-kich-ban` mục hook; hook không nhắc lại câu thoại đầu.
 
 ### 6. Duyệt

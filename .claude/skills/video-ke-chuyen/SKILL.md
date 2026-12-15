@@ -14,7 +14,7 @@ description: Làm video kể chuyện có giọng đọc AI tiếng Việt (bí 
 4. **Kịch bản**: `vs new <kênh> <tên-ngắn>` → ghi `script.json` (format `ke-chuyen`) vào thư mục vừa tạo.
    - 8–14 cảnh cho 45–75 giây. Phần lớn là `image`; xen 1–3 cảnh `stat` / `points` / `text` để đổi nhịp và nhấn chi tiết quan trọng.
    - Cảnh 1: `image` + `hook` thật mạnh; cảnh cuối: câu hỏi kêu gọi bình luận.
-   - `visual.source` theo `visual.source` của kênh (mặc định `ai`). Có Pexels key + đề tài đời thực (thiên nhiên, thành phố, động vật) → `pexels` cho một số cảnh, layout `video` để có chuyển động thật.
+   - `visual.source` theo `visual.source` của kênh (mặc định `ai`). Có key Pixabay/Pexels (`vs check`) + cảnh đời thực (mưa, nến, phố đêm, thiên nhiên, trang sách) → `stock` + layout `video` để có chuyển động thật; chọn từng cảnh bằng `vs stock` + `pick` (xem `viet-kich-ban`). Cảnh ẩn dụ khó tìm → `ai`. Máy yếu (ảnh AI chậm) → ưu tiên `stock`.
 5. **Duyệt**: `vs review <dự án>` → gửi người dùng bản tóm tắt (lời đọc từng cảnh, chữ trên màn hình, mô tả hình, tiêu đề, caption, hashtag) **rồi dừng lại chờ duyệt**. Làm nhiều video: viết hết kịch bản rồi gửi duyệt một lần.
 6. **Dựng**: sau khi duyệt → `vs build <dự án> [<dự án 2> ...]` chạy nền. Báo trước thời gian: ~30 giây mỗi ảnh AI + 1–3 phút render mỗi video.
 7. **Soát**: mở `projects/<dự án>/qa.jpg` (Read). Kiểm tra: ảnh AI lỗi (mặt/tay dị dạng, chữ rác, sai bối cảnh), chữ tràn/đè nhau, phụ đề che chủ thể, các mục `issues` (độ to, độ phân giải). Lỗi ảnh → đổi `seed`/prompt cảnh đó → `vs build` lại (chỉ ảnh mới được tạo lại, giọng đọc đã có được dùng lại).

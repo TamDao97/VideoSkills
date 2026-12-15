@@ -2,6 +2,7 @@
 giọng đọc → mốc thời gian → hình minh họa → props.json → Remotion render → ảnh bìa → caption → kiểm tra."""
 import copy
 import json
+import re
 import math
 import shutil
 import subprocess
@@ -87,6 +88,8 @@ def make_props(project: Path, log=print) -> dict:
     if errs:
         raise SystemExit("Kịch bản còn lỗi, chưa dựng được:\n" + "\n".join(f"  - {e}" for e in errs))
     prof = profile_mod.load(script["channel"])
+    if script.get("theme"):  # kịch bản có thể ghi đè giao diện kênh (vd. dựng thử phong cách mới)
+        prof = {**prof, "theme": profile_mod.clean_theme(profile_mod._merge(prof["theme"], script["theme"]))}
     timeline, total = _voice_and_timeline(project, script, prof, log)
 
     # Hình minh họa
@@ -99,7 +102,7 @@ def make_props(project: Path, log=print) -> dict:
             item["media"] = {"type": m["type"], "src": _rel(project, m["path"])}
             if m["type"] == "video":
                 item["media"]["duration"] = round(visuals.probe_duration(m["path"]), 3)
-        for key in ("heading", "subheading", "number", "value", "unit", "label", "quote", "author", "points"):
+        for key in ("heading", "subheading", "number", "value", "unit", "label", "quote", "author", "points", "highlight"):
             if sc.get(key) not in (None, "", []):
                 item[key] = sc[key]
         if item.get("points"):
@@ -146,6 +149,7 @@ def make_props(project: Path, log=print) -> dict:
         "voice": "audio/voice.wav",
         "music": music,
         "handle": prof.get("handle") or "",
+        "book": script.get("book") or "",
         "logo": logo,
         "scenes": scenes_out,
         "cover": {"title": script.get("cover_text") or hook or script["title"],
@@ -186,30 +190,121 @@ def render(project: Path, log=print) -> Path:
     return out
 
 
-def caption_text(script: dict, prof: dict) -> str:
+def _tags(extra: list, prof: dict) -> list[str]:
     tags = []
-    for t in list(script.get("hashtags") or []) + prof["hashtags"]:
+    for t in list(extra or []) + list(prof.get("hashtags") or []):
         t = t if t.startswith("#") else "#" + t
         if t.lower() not in (x.lower() for x in tags):
             tags.append(t)
-    parts = [script.get("title", "").strip(), (script.get("caption") or "").strip(), (prof.get("cta") or "").strip(),
-             " ".join(tags)]
-    return "\n\n".join(p for p in parts if p) + "\n"
+    return tags
+
+
+def platform_texts(title: str, caption: str, prof: dict, tags: list[str], credit: str = "") -> dict:
+    """Hai bản mô tả để dán khi đăng: Facebook (đầy đủ, chia đoạn) và TikTok (ngắn, 5 hashtag).
+    Kênh chưa gắn link bán hàng (affiliate: false) → bỏ câu "Link sách ở giỏ hàng / bình luận"."""
+    title, caption = (title or "").strip(), (caption or "").strip()
+    sents = [x.strip() for x in re.split(r"(?<=[.!?…])(?<!\b[A-ZĐ]\.)\s+", caption) if x.strip()]
+    if not prof.get("affiliate", True):
+        sents = [x for x in sents if not re.search(r"link|giỏ hàng", x, re.I)]
+    book = next((x for x in sents if x.startswith("📚")), "")
+    question = sents[-1] if sents and sents[-1].endswith("?") and sents[-1] != book else ""
+    body = " ".join(x for x in sents if x not in (book, question))
+    cta = (prof.get("cta") or "").strip()
+    fb = [title, body, book, question, cta, " ".join(tags), credit]
+    short = title.split("|")[0].strip()
+    book_short = re.sub(r"^📚\s*(Sách:\s*)?", "📚 ", book).rstrip(".") + "." if book else ""
+    tt_line = "\n".join(x for x in (short, book_short, question) if x) or caption
+    tt = [tt_line, " ".join(tags[:5]), credit]
+    return {"facebook": "\n\n".join(x for x in fb if x) + "\n", "tiktok": "\n\n".join(x for x in tt if x) + "\n",
+            "pin": question}
+
+
+def caption_texts(script: dict, prof: dict) -> dict:
+    t = platform_texts(script.get("title", ""), script.get("caption") or "", prof, _tags(script.get("hashtags"), prof))
+    t["pin"] = (script.get("pin_comment") or "").strip() or t["pin"]
+    return t
+
+
+POST_FILES = {"video": "video.mp4", "cover": "anh-bia.jpg", "facebook": "mo-ta-facebook.txt",
+              "tiktok": "mo-ta-tiktok.txt", "pin": "binh-luan-ghim.txt"}
+
+
+def post_folder(project: Path) -> Path:
+    """xuat-ban/<ngày>/<tên dự án bỏ ngày ở đầu>/ — mỗi video một thư mục riêng."""
+    name = re.sub(r"^\d{4}-\d{2}-\d{2}_", "", project.name)
+    return OUT_ROOT / time.strftime("%Y-%m-%d") / name
+
+
+def write_post(folder: Path, render: Path, cover: Path, texts: dict) -> dict:
+    """Ghi bộ đăng bài: video.mp4, anh-bia.jpg, mo-ta-facebook.txt, mo-ta-tiktok.txt, binh-luan-ghim.txt."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = {"folder": str(folder)}
+    shutil.copy2(render, folder / POST_FILES["video"])
+    out["video"] = str(folder / POST_FILES["video"])
+    if cover.exists():
+        shutil.copy2(cover, folder / POST_FILES["cover"])
+        out["cover"] = str(folder / POST_FILES["cover"])
+    for k in ("facebook", "tiktok", "pin"):
+        txt = (texts.get(k) or "").strip()
+        if txt:
+            (folder / POST_FILES[k]).write_text(txt + "\n", "utf-8")
+            out[k] = str(folder / POST_FILES[k])
+    return out
 
 
 def publish(project: Path, log=print) -> dict:
-    """Chép video + bìa + caption sang xuat-ban/<ngày>/ với cùng một tên."""
+    """Bộ đăng bài vào xuat-ban/<ngày>/<tên video>/ (video, ảnh bìa, mô tả Facebook/TikTok, bình luận ghim)."""
     script = script_mod.load(project)
     prof = profile_mod.load(script["channel"])
-    day = OUT_ROOT / time.strftime("%Y-%m-%d")
-    day.mkdir(parents=True, exist_ok=True)
-    stem = project.name
-    video, cover, txt = day / f"{stem}.mp4", day / f"{stem}.jpg", day / f"{stem}.txt"
-    shutil.copy2(project / "render.mp4", video)
-    if (project / "cover.jpg").exists():
-        shutil.copy2(project / "cover.jpg", cover)
-    txt.write_text(caption_text(script, prof), "utf-8")
-    return {"video": str(video), "cover": str(cover), "caption": str(txt)}
+    return write_post(post_folder(project), project / "render.mp4", project / "cover.jpg", caption_texts(script, prof))
+
+
+def release_models():
+    """Giải phóng mô hình giọng / ảnh / nhận dạng khỏi RAM trước khi render (máy ít RAM)."""
+    import gc
+
+    from . import asr, imggen
+    tts._VIENEU = None
+    imggen._pipe = None
+    asr._MODEL = None
+    gc.collect()
+
+
+def finish(project: Path, log=print) -> dict:
+    """Render + kiểm tra + xuất bản (sau khi đã có props.json)."""
+    render(project, log)
+    report = qa.check(project / "render.mp4", project / "qa.jpg")
+    out = publish(project, log)
+    return {"outputs": out, "qa": report}
+
+
+def build_many(projects: list[Path], log=print) -> dict:
+    """Dựng nhiều video một lượt: pha 1 làm giọng + hình cho TẤT CẢ (mô hình giọng chỉ nạp một lần),
+    giải phóng mô hình khỏi RAM, rồi pha 2 mới render từng video."""
+    results, ready = {}, []
+    t0 = time.time()
+    for proj in projects:
+        log(f"===== [giọng + hình] {proj.name} =====")
+        try:
+            make_props(proj, log)
+            ready.append(proj)
+        except SystemExit as e:
+            log(f"❌ {proj.name}: {e}")
+            results[proj.name] = {"error": str(e)}
+    release_models()
+    if len(projects) > 1:
+        log(f"Xong giọng + hình cho {len(ready)} video ({time.time() - t0:.0f}s) → bắt đầu render")
+    for proj in ready:
+        log(f"===== [render] {proj.name} =====")
+        t1 = time.time()
+        try:
+            results[proj.name] = finish(proj, log)
+            log(f"Hoàn tất {proj.name} (render + kiểm tra {time.time() - t1:.0f}s)")
+        except SystemExit as e:
+            log(f"❌ {proj.name}: {e}")
+            results[proj.name] = {"error": str(e)}
+    log(f"Tổng thời gian: {time.time() - t0:.0f}s")
+    return results
 
 
 def build(project: Path, log=print) -> dict:

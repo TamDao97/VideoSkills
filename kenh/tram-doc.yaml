@@ -1,0 +1,66 @@
+# Kênh sách & triết lý sống — mỗi video một ý hay từ một cuốn sách, giọng trầm chiêm nghiệm; kiếm tiền bằng affiliate sách (Shopee / TikTok Shop).
+name: "Trạm Đọc"
+platforms: [tiktok, facebook]
+formats: [ke-chuyen, motion]
+niche: "Sách hay & triết lý sống: mỗi video rút một ý đáng suy ngẫm từ một cuốn sách (tâm lý, self-help, triết lý, văn học kinh điển) rồi giới thiệu cuốn sách đó"
+audience: "20-40 tuổi, đi làm, hay suy nghĩ, đang tìm sự bình yên, muốn đọc sách nhưng chưa biết đọc gì"
+tone: "Trầm, như lời tâm sự lúc khuya. Câu ngắn, giàu hình ảnh, xưng 'mình'/'ta'/'chúng ta', gọi người xem là 'bạn'. MỞ MÀN (5 giây đầu): nêu tên sách + tác giả, ngay sau là một nỗi đau/nghịch lý rất cụ thể, đời thường mà ai cũng gặp, rồi một câu hỏi lớn. Theo BỘ KHUNG 6 BƯỚC (xem notes). Không giảng đạo, không sến, không hứa hẹn 'đọc xong đổi đời'."
+duration: [45, 75]                # bản ngắn (TikTok). Bản dài cho Facebook: 150–240 giây (xem notes)
+
+voice: {name: "Quốc Tuấn", rate: 0}   # VieNeu: giọng mặc định kênh (người dùng chốt 13/12/2026)
+
+visual:
+  source: stock   # ưu tiên video thật Pixabay (chốt 13/12/2026); ảnh AI chỉ dùng khi không tìm được cảnh hợp
+  style: "cinematic film still, warm tungsten light, shallow depth of field, moody atmosphere, muted earthy tones, soft film grain, painterly"   # phong cách A (chốt 13/12/2026)
+
+theme:
+  font: "Playfair Display"      # chữ có chân, cảm giác sách
+  primary: "#D4A24C"            # vàng đồng
+  secondary: "#6B4A2B"          # nâu da sách
+  background: "#1C140D"         # nâu sẫm như bìa sách cũ
+  text: "#F5EBDD"               # trắng ngà màu giấy
+  captions: karaoke
+  caption_y: 74
+  progress_bar: true
+  look: cinema                  # phong cách A "Trang sách lúc khuya": ảnh điện ảnh, phụ đề thanh lịch, hook không khung, chuyển cảnh mờ qua đen, hạt phim
+
+handle: "@tramdoc"              # đổi thành tên tài khoản thật khi đã lập
+logo: ""
+music: ""                       # đặt nhạc piano/lofi không bản quyền vào assets/music/ rồi ghi tên file vào đây
+music_volume: 0.12
+hashtags: ["#tramdoc", "#sachhay", "#trietlysong", "#docsach"]
+affiliate: false                # chưa gắn link bán sách → mô tả không có câu "Link sách ở giỏ hàng / bình luận". Đổi thành true khi đã có link
+cta: "Theo dõi Trạm Đọc để mỗi ngày dừng chân với một trang sách nhé!"
+
+notes: |
+  KẾ HOẠCH 30 NGÀY (14/12/2026–12/1/2027, lập 13/12/2026): https://claude.ai/artifact/D7AvEqn1GPoJ9DV4LUezqf
+  — 1 video/ngày lên TikTok + Facebook (5 ngắn + 2 dài mỗi tuần, dài vào T4 và CN); 2 lô/tuần (duyệt+dựng CN và T4);
+  duyệt số liệu tối CN. Bám lịch đề tài trong kế hoạch, tuần 4 nhân đôi định dạng thắng.
+  Kênh affiliate sách. Mỗi video gắn với MỘT cuốn sách cụ thể (tên sách + tác giả ghi rõ trong video và caption,
+  caption có dòng "📚 Link sách ở giỏ hàng / bình luận" — công cụ tự bỏ dòng này khi affiliate: false).
+  - Kiểm chứng nội dung sách (WebSearch): ý chính, tên tác giả, bản dịch tiếng Việt. Không bịa trích dẫn;
+    trích nguyên văn chỉ 1-2 câu ngắn, còn lại diễn đạt lại bằng lời kênh (tôn trọng bản quyền).
+  - Không hứa hẹn sách "chữa trầm cảm", "đổi đời", "giàu nhanh". Không chọn sách y học/thuốc để bán.
+  - Ảnh AI: không vẽ chân dung tác giả thật, không vẽ bìa sách thật/logo nhà xuất bản (chữ rác) — vẽ khung cảnh, ẩn dụ.
+  - Ảnh bìa video: tên sách/ý chính, chữ to dễ đọc.
+  - PHONG CÁCH ĐÃ CHỐT (13/12/2026, người dùng chọn sau khi xem 3 bản thử A/B/C): A "Trang sách lúc khuya" (look: cinema).
+    Mỗi câu một ảnh điện ảnh ấm (người nhìn từ phía sau, cửa sổ mưa, đèn bàn, cánh đồng hoàng hôn…), đổi cảnh 4–6 giây.
+    Cảnh trích dẫn (quote) và cảnh câu hỏi cuối (text) cũng cho visual (không người) để làm nền mờ — không để nền trơn.
+    Cảnh cuối giới thiệu sách: heading "Tên sách · Tác giả".
+  - CÔNG THỨC NỘI DUNG (người dùng duyệt 13/12/2026, học từ video mẫu, viết bằng lời của kênh — không chép câu chữ kênh mẫu):
+    MỞ MÀN: câu 1 nêu "<Tên sách> của <tác giả>" kèm nỗi đau/nghịch lý cụ thể (ví dụ đời thường: tin nhắn không được trả lời,
+    cố làm vừa lòng người khác…) → câu hỏi lớn. Cảnh 1 có hook chữ trên màn hình.
+    BỘ KHUNG 6 BƯỚC: (1) nỗi đau + câu hỏi → (2) uy tín sách (năm ra đời, số bản bán, tác giả là ai — PHẢI kiểm chứng)
+    → (3) ý chính/cốt truyện, xen ví dụ đời thường kiểu "Bạn có thể… nhưng không thể…" → (4) sửa một hiểu lầm phổ biến về sách/ý tưởng
+    → (5) câu đúc kết thương hiệu: "Nếu chỉ được mang theo một điều khi rời trạm hôm nay, mình sẽ mang…"
+    → (6) khuyên tự đọc (không kể hết, không tiết lộ kết) + một câu hỏi mở để bình luận.
+    HAI ĐỘ DÀI: bản ngắn 45–75s cho TikTok (rút gọn: bước 1, 3, 5, 6); bản dài 150–240s cho Facebook Reels (đủ 6 bước,
+    ~700–1100 tiếng). Bản dài: cảnh nền chậm, mỗi cảnh 6–10 giây, video Pixabay dài, ít cắt.
+    MỞ MÀN "KỆ SÁCH" (khi có ảnh bìa thật do người dùng chụp/cung cấp): 3–4 giây bìa sách lướt qua rồi dừng ở cuốn hôm nay — chưa làm.
+  - mau_da_hoc: [mau1_1495529802546342.mp4, mau2_1116909787599951.mp4, mau3_4632239970426056.mp4, mau4_1929120495134226.mp4]
+  - Phong cách học từ mẫu (13/12/2026, kênh FB "Trạm Sách", 4 reel; chi tiết: assets/mau/tram-doc/_phan-tich/tong-hop.md):
+    dài 3–4,5 phút, ~4,5–5 tiếng/giây; mở bằng tên sách + tác giả ngay câu đầu rồi một nghịch lý/nỗi đau cụ thể + câu hỏi lớn;
+    giữa: uy tín sách → ý chính/cốt truyện → ví dụ đời thường "Bạn có thể… nhưng không thể…" → sửa hiểu lầm phổ biến;
+    kết: "Nếu phải giữ lại một điều từ cuốn sách này…" + khuyên tự đọc (không kể hết) + câu hỏi mở. Hình: cảnh nền thư giãn, rất ít cắt cảnh,
+    phụ đề nhỏ; mở màn 3–4 giây "kệ sách" lướt qua các bìa rồi dừng ở cuốn hôm nay. KHÔNG chép: tên/nhận diện kênh, lời văn, cảnh game/hoạt hình của người khác.
+    → ĐÃ ÁP DỤNG (13/12/2026) thành CÔNG THỨC NỘI DUNG ở trên. Người dùng giữ tên kênh "Trạm Đọc" (đã được nhắc tên gần giống "Trạm Sách") — giữ nhận diện riêng (phong cách A, câu đúc kết riêng).

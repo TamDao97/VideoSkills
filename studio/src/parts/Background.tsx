@@ -41,14 +41,14 @@ export const MotionBg: React.FC<{theme: Theme; t: number; media?: Media}> = ({th
 					}}
 				/>
 			))}
-			<AbsoluteFill
+			{(theme.look ?? 'default') !== 'default' ? null : <AbsoluteFill
 				style={{
 					backgroundImage:
 						'linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px)',
 					backgroundSize: '120px 120px',
 					backgroundPosition: `0 ${(t * 18) % 120}px`,
 				}}
-			/>
+			/>}
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.55) 100%)'}} />
 		</AbsoluteFill>
 	);

@@ -30,8 +30,14 @@ def is_ready() -> bool:
 
 
 def download(log=print):
+    import os
+
+    from huggingface_hub import constants as hf_constants
     from huggingface_hub import snapshot_download
 
+    # giọng đọc VieNeu có thể đã bật chế độ không mạng (HF_HUB_OFFLINE) trong cùng tiến trình → tắt để tải mô hình ảnh
+    os.environ["HF_HUB_OFFLINE"] = "0"
+    hf_constants.HF_HUB_OFFLINE = False
     repo = config()["image_model"]
     log(f"Đang tải mô hình tạo ảnh {repo} (~4.3 GB, chỉ tải một lần)…")
     snapshot_download(repo, local_dir=str(model_dir()), allow_patterns=ALLOW)

@@ -6,10 +6,14 @@ import {ListScene, PointsScene, StatScene} from './scenes/Info';
 import {QuoteScene, TextScene, TitleScene} from './scenes/Kinetic';
 import {MediaScene} from './scenes/MediaScene';
 import {CartoonScene} from './cartoon/CartoonScene';
+import {CinemaHook, Dust, Grain, PageHeader, PaperScene} from './parts/Looks';
 import type {CharDef, Scene, ShortProps, Theme} from './types';
 import {clamp} from './util';
 
 const SceneView: React.FC<{scene: Scene; theme: Theme; hookOnTop: boolean; characters: Record<string, CharDef>}> = ({scene, theme, hookOnTop, characters}) => {
+	if (theme.look === 'paper' && ['image', 'video', 'text', 'title', 'quote'].includes(scene.layout)) {
+		return <PaperScene scene={scene} theme={theme} />;
+	}
 	switch (scene.layout) {
 		case 'reup':
 			return null; // hình nằm ở lớp video nền
@@ -43,7 +47,9 @@ export const Short: React.FC<ShortProps> = (p) => {
 	const font = useFont(p.theme.font);
 	const first = p.scenes[0];
 	// Hook chữ lớn chỉ đặt lên cảnh ảnh/video; cảnh chữ đã tự nói lên nội dung
+	const look = p.theme.look ?? 'default';
 	const hookOnTop =
+		look !== 'paper' &&
 		Boolean(p.hook?.text) && (Boolean(p.base) || Boolean(p.transparent) || first?.layout === 'cartoon' || (Boolean(first?.media) && (first.layout === 'image' || first.layout === 'video')));
 	return (
 		<AbsoluteFill style={{backgroundColor: p.transparent ? 'transparent' : p.theme.background, fontFamily: font.family}}>
@@ -57,8 +63,13 @@ export const Short: React.FC<ShortProps> = (p) => {
 					</Sequence>
 				);
 			})}
+			{look === 'lofi' ? <Dust /> : null}
+			{look === 'cinema' ? <Grain /> : look === 'paper' ? <Grain opacity={0.05} /> : null}
+			{look === 'paper' ? <PageHeader book={p.book} theme={p.theme} /> : null}
 			<Captions scenes={p.scenes} theme={p.theme} />
-			{hookOnTop && p.hook ? <Hook text={p.hook.text} end={p.hook.end} theme={p.theme} /> : null}
+			{hookOnTop && p.hook ? (
+				look === 'cinema' ? <CinemaHook text={p.hook.text} end={p.hook.end} theme={p.theme} /> : <Hook text={p.hook.text} end={p.hook.end} theme={p.theme} />
+			) : null}
 			{p.endcard ? <EndCard text={p.endcard.text} start={p.endcard.start} theme={p.theme} /> : null}
 			{p.theme.progress_bar ? <ProgressBar theme={p.theme} /> : null}
 			<Watermark handle={p.handle} logo={p.logo} theme={p.theme} />

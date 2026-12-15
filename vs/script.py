@@ -106,8 +106,8 @@ def validate(script: dict) -> tuple[list[str], list[str]]:
         vis = sc.get("visual") or {}
         src = vis.get("source", "none")
         if lay in MEDIA_LAYOUTS and src == "none":
-            errs.append(f"cảnh {i}: layout {lay} cần visual (source ai | pexels | file)")
-        if src in ("ai", "pexels") and not (vis.get("prompt") or "").strip():
+            errs.append(f"cảnh {i}: layout {lay} cần visual (source ai | stock | pixabay | pexels | file)")
+        if src in ("ai", "pexels", "pixabay", "stock") and not ((vis.get("prompt") or "").strip() or vis.get("pick")):
             errs.append(f"cảnh {i}: visual.source={src} cần visual.prompt (tiếng Anh)")
         if src == "ai" and re.search(r"[À-ỹ]", vis.get("prompt", "")):
             warns.append(f"cảnh {i}: prompt ảnh AI nên viết bằng tiếng Anh")

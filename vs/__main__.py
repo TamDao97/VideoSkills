@@ -13,6 +13,7 @@
   qa <video>                    kiểm tra một video bất kỳ + ảnh ghép khung hình
   img "<prompt>" [--seed N]     tạo thử 1 ảnh AI
   voices                        các giọng đọc tiếng Việt
+  stock "<từ khóa>" [--kind video|photo] [--src pixabay|pexels]   xem trước ảnh/video trong kho miễn phí (ảnh ghép + mã để chọn)
   reup start <kênh> <link|file> ... [--lang zh]   tải video, nhận dạng lời gốc, tách nhạc nền, đo giọng → segments.json + khung.jpg
   reup khung <dự án> [id câu ...]     ảnh ghép khung hình (cả video, hoặc lúc các câu được chọn) để xem ai đang nói
   reup cut <dự án> <a-b> [<a-b> ...]  cắt video dài thành các phần (giây hoặc phút:giây, vd 0-75 1:15-2:30)
@@ -71,8 +72,9 @@ def cmd_check(_):
     from . import imggen
     line(imggen.is_ready(), f"Mô hình ảnh AI ({config()['image_model']})", "python -m vs img \"test\" sẽ tự tải (~4.3 GB)")
     cfg = config()
-    print(f"  {'✅' if cfg.get('pexels_api_key') else '➖'} Pexels API key"
-          f"{'' if cfg.get('pexels_api_key') else ' (không bắt buộc — thêm vào config.local.yaml để dùng ảnh/video thật)'}")
+    for name, k in (("Pixabay", "pixabay_api_key"), ("Pexels", "pexels_api_key")):
+        print(f"  {'✅' if cfg.get(k) else '➖'} {name} API key"
+              f"{'' if cfg.get(k) else ' (không bắt buộc — thêm vào config.local.yaml để dùng ảnh/video thật)'}")
     try:
         import faster_whisper, onnxruntime, rapidocr, yt_dlp  # noqa: F401
         from . import asr
@@ -91,7 +93,8 @@ def cmd_kenh(_):
 
     for s in profile.list_slugs():
         p = profile.load(s)
-        print(f"- {s}: {p['name']} | {', '.join(p['formats'])} | {p['niche']}")
+        n = len(profile.mau_videos(s))
+        print(f"- {s}: {p['name']} | {', '.join(p['formats'])} | {p['niche']} | video mẫu: {n} (assets/mau/{s})")
 
 
 def cmd_history(a):
@@ -120,6 +123,9 @@ def cmd_new(a):
     from . import profile
 
     profile.load(a.channel)
+    mau = profile.mau_videos(a.channel)
+    if mau:
+        print(f"Video mẫu của kênh ({len(mau)}): " + ", ".join(f.name for f in mau), file=sys.stderr)
     proj = PROJECTS / f"{time.strftime('%Y-%m-%d')}_{a.channel}_{_slug(a.name)}"
     proj.mkdir(parents=True, exist_ok=True)
     print(proj)
@@ -136,19 +142,21 @@ def cmd_review(a):
 def cmd_build(a):
     from . import build
 
-    results = {}
+    results, normal = {}, []
     for p in a.projects:
         proj = _project(p)
-        print(f"===== {proj.name} =====")
-        try:
-            if (proj / "job.json").exists() and not (proj / "script.json").exists():
-                from . import reup
+        if (proj / "job.json").exists() and not (proj / "script.json").exists():
+            from . import reup
+            print(f"===== {proj.name} =====")
+            try:
                 results[proj.name] = reup.build(proj)
-            else:
-                results[proj.name] = build.build(proj)
-        except SystemExit as e:
-            print(f"❌ {proj.name}: {e}")
-            results[proj.name] = {"error": str(e)}
+            except SystemExit as e:
+                print(f"❌ {proj.name}: {e}")
+                results[proj.name] = {"error": str(e)}
+        else:
+            normal.append(proj)
+    if normal:  # dựng theo lô: giọng + hình cho tất cả trước, giải phóng RAM, rồi mới render
+        results.update(build.build_many(normal))
     print("\nKẾT QUẢ:")
     print(json.dumps(results, ensure_ascii=False, indent=1))
 
@@ -193,6 +201,21 @@ def cmd_img(a):
 
     out = Path(a.out) if a.out else ROOT / "projects" / "_thu-anh" / f"{_slug(a.prompt)}_{a.seed}.png"
     print(imggen.generate(a.prompt, out, seed=a.seed))
+
+
+def cmd_stock(a):
+    from . import visuals
+
+    provs = (a.src,) if a.src else visuals.PROVIDERS
+    if not any(visuals.has_key(x) for x in provs):
+        raise SystemExit("Chưa có key kho ảnh nào. Thêm pixabay_api_key / pexels_api_key vào config.local.yaml")
+    out = ROOT / "projects" / "_kho" / f"{_slug(a.query)}_{a.kind}.jpg"
+    cands = visuals.contact_sheet(a.query, a.kind, out, n=a.n, providers=provs)
+    for c in cands:
+        orient = "dọc" if c["h"] > c["w"] else "ngang"
+        dur = f" {c['duration']:.0f}s" if c["kind"] == "video" else ""
+        print(f"  {c['provider']}:{c['id']:<10} {orient:5} {c['w']}x{c['h']}{dur}  {c['tags'][:60]}")
+    print(f"Ảnh ghép: {out}" if cands else "Không có kết quả.")
 
 
 def cmd_voices(_):
@@ -295,6 +318,12 @@ def main():
     p.add_argument("--out")
     p.set_defaults(fn=cmd_img)
     sub.add_parser("voices").set_defaults(fn=cmd_voices)
+    p = sub.add_parser("stock")
+    p.add_argument("query")
+    p.add_argument("--kind", choices=["video", "photo"], default="video")
+    p.add_argument("--src", choices=["pixabay", "pexels"])
+    p.add_argument("--n", type=int, default=12)
+    p.set_defaults(fn=cmd_stock)
     p = sub.add_parser("reup")
     p.add_argument("action", choices=["start", "khung", "cut", "review", "build"])
     p.add_argument("args", nargs="*")
@@ -306,6 +335,7 @@ def main():
     a = ap.parse_args()
     if not CONFIG_FILE.exists():
         CONFIG_FILE.write_text("# Cấu hình riêng của máy này (không đưa lên git)\n"
+                               "pixabay_api_key: \"\"  # tùy chọn: https://pixabay.com/api/docs/ (miễn phí)\n"
                                "pexels_api_key: \"\"   # tùy chọn: https://www.pexels.com/api/ (miễn phí)\n"
                                "cookies_file: \"\"     # tùy chọn: cookies.txt khi tải video cần đăng nhập\n", "utf-8")
     a.fn(a)

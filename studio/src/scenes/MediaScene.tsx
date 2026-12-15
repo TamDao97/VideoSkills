@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useFont} from '../fonts';
+import {BookTitle} from '../parts/Looks';
 import type {Scene, Theme} from '../types';
 import {clamp, enterProgress, onColor} from '../util';
 
@@ -12,16 +13,18 @@ export const MediaScene: React.FC<{scene: Scene; theme: Theme; showHeading: bool
 	const dur = Math.max(1, (scene.end - scene.start) * fps);
 	const p = interpolate(frame, [0, dur], [0, 1], clamp);
 	const ease = p * p * (3 - 2 * p) * 0.35 + p * 0.65;
+	const cinema = theme.look === 'cinema';
 	const zoomIn = scene.index % 2 === 0;
-	const scale = zoomIn ? 1.03 + 0.13 * ease : 1.16 - 0.13 * ease;
+	const amt = cinema ? 0.08 : 0.13;
+	const scale = zoomIn ? 1.03 + amt * ease : 1.03 + amt - amt * ease;
 	const dir = scene.index % 4 < 2 ? 1 : -1;
-	const tx = dir * (ease - 0.5) * 3.2;
-	const enter = enterProgress(frame, 6);
+	const tx = dir * (ease - 0.5) * (cinema ? 2 : 3.2);
+	const enter = enterProgress(frame, cinema ? 12 : 6);
 	const m = scene.media!;
 	const fill: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
 	const headIn = spring({frame: frame - 4, fps, config: {damping: 14, stiffness: 160}});
 	return (
-		<AbsoluteFill style={{opacity: 0.25 + 0.75 * enter}}>
+		<AbsoluteFill style={{opacity: cinema ? enter : 0.25 + 0.75 * enter}}>
 			<AbsoluteFill style={{transform: `scale(${scale + (1 - enter) * 0.05}) translateX(${tx}%)`}}>
 				{m.type === 'video' ? (
 					<Loop durationInFrames={Math.max(1, Math.floor((m.duration || 600) * fps) - 1)}>
@@ -34,7 +37,11 @@ export const MediaScene: React.FC<{scene: Scene; theme: Theme; showHeading: bool
 			<AbsoluteFill
 				style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 100%)'}}
 			/>
-			{showHeading && scene.heading ? (
+			{cinema ? (
+				<AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(255,170,90,0.06) 30%, rgba(10,5,0,0.55) 100%)'}} />
+			) : null}
+			{showHeading && scene.heading && cinema ? <BookTitle heading={scene.heading} theme={theme} /> : null}
+			{showHeading && scene.heading && !cinema ? (
 				<AbsoluteFill style={{alignItems: 'center'}}>
 					<div
 						style={{

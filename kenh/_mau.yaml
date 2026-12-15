@@ -16,7 +16,7 @@ voice:
   rate: 0                               # % nhanh/chậm hơn giọng tự nhiên (vd. 8 hoặc -5)
 
 visual:
-  source: ai                            # ai (tạo trên máy) | pexels (cần key) | none
+  source: ai                            # ai (tạo trên máy) | stock (Pixabay + Pexels, cần key) | pixabay | pexels | none
   style: "cinematic lighting, highly detailed, dramatic, film still"   # phong cách ảnh AI (tiếng Anh)
 
 theme:
@@ -34,6 +34,7 @@ logo: ""                                # vd: assets/logo-kenh.png
 music: ""                               # file trong assets/music/ (nhạc không bản quyền), để trống = không nhạc
 music_volume: 0.12
 hashtags: ["#xuhuong"]                  # hashtag cố định, tự thêm vào mọi caption
+affiliate: true                 # có gắn link bán hàng (giỏ hàng/bình luận)? false → mô tả tự bỏ câu "Link … giỏ hàng"
 cta: "Theo dõi kênh để xem thêm nhé!"   # câu kêu gọi cuối caption
 
 reup:                                   # tùy chọn riêng cho video reup (phụ đề dùng kiểu `captions` + màu/font ở mục theme)

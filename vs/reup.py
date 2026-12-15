@@ -836,34 +836,24 @@ def credit_line(job: dict, meta: dict) -> str:
     return f"🎬 Nguồn: {who}{' – ' if who and where else ''}{where}"
 
 
-def caption_text(project: Path) -> str:
+def caption_texts(project: Path) -> dict:
+    from .build import _tags, platform_texts
     job = _job(project)
     prof = profile_mod.load(job["channel"])
     _, meta = _load_translation(project)
-    tags = []
-    for t in list(meta.get("hashtags") or []) + prof["hashtags"]:
-        t = t if t.startswith("#") else "#" + t
-        if t.lower() not in (x.lower() for x in tags):
-            tags.append(t)
     credit = credit_line(job, meta) if options(prof)["credit_source"] else ""
     title = meta.get("title", "")
     if job.get("parts", 1) > 1 and "phần" not in title.lower():
         title = f"{title} (Phần {job['part']}/{job['parts']})"
     cap = meta.get("caption") if meta.get("caption") != meta.get("title") else ""
-    parts = [title, cap, prof.get("cta", ""), " ".join(tags), credit]
-    return "\n\n".join(p.strip() for p in parts if p and p.strip()) + "\n"
+    t = platform_texts(title, cap or "", prof, _tags(meta.get("hashtags"), prof), credit)
+    t["pin"] = (meta.get("pin_comment") or "").strip() or t["pin"]
+    return t
 
 
 def publish(project: Path) -> dict:
-    day = OUT_ROOT / time.strftime("%Y-%m-%d")
-    day.mkdir(parents=True, exist_ok=True)
-    stem = project.name
-    video, cover, txt = day / f"{stem}.mp4", day / f"{stem}.jpg", day / f"{stem}.txt"
-    shutil.copy2(project / "render.mp4", video)
-    if (project / "cover.jpg").exists():
-        shutil.copy2(project / "cover.jpg", cover)
-    txt.write_text(caption_text(project), "utf-8")
-    return {"video": str(video), "cover": str(cover), "caption": str(txt)}
+    from .build import post_folder, write_post
+    return write_post(post_folder(project), project / "render.mp4", project / "cover.jpg", caption_texts(project))
 
 
 def build(project: Path, log=print) -> dict:

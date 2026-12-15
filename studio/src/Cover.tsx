@@ -3,8 +3,9 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {CartoonScene} from './cartoon/CartoonScene';
 import {useFont} from './fonts';
 import {MotionBg} from './parts/Background';
+import {Grain, PaperBg} from './parts/Looks';
 import type {ShortProps} from './types';
-import {onColor, stroke} from './util';
+import {onColor, stroke, withAlpha} from './util';
 
 /** Ảnh bìa 9:16: ảnh của video + tiêu đề chữ lớn ở vùng giữa (vùng an toàn khi hiện trên lưới kênh). */
 export const Cover: React.FC<ShortProps> = (p) => {
@@ -38,6 +39,50 @@ export const Cover: React.FC<ShortProps> = (p) => {
 	const hi = lines.length > 1 ? lines.length - 1 : 0;
 	const cs = p.cover?.scene != null ? p.scenes[p.cover.scene] : undefined;
 	const cartoon = cs?.layout === 'cartoon';
+	const look = p.theme.look ?? 'default';
+	if (look === 'paper') {
+		const ink = p.theme.text;
+		const s2 = Math.min(130, size);
+		return (
+			<AbsoluteFill>
+				<PaperBg theme={p.theme} />
+				{p.cover?.image ? (
+					<div style={{position: 'absolute', top: '8%', left: '50%', width: 760, height: 820, padding: '18px 18px 24px', background: '#FBF8F1', boxShadow: '0 18px 40px rgba(60,40,20,0.35)', transform: 'translateX(-50%) rotate(-2deg)'}}>
+						<Img src={staticFile(p.cover.image)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'sepia(0.18)'}} />
+						<div style={{position: 'absolute', top: -26, left: '50%', width: 220, height: 54, background: 'rgba(236,224,196,0.85)', transform: 'translateX(-50%) rotate(3deg)'}} />
+					</div>
+				) : null}
+				<div style={{position: 'absolute', top: p.cover?.image ? '57%' : '35%', width: '100%', padding: '0 7%', textAlign: 'center', fontFamily: font.family, fontWeight: font.heavy, fontSize: s2, lineHeight: 1.25, color: ink}}>
+					{lines.map((l, i) => (
+						<div key={i} style={{margin: '6px 0'}}>
+							<span style={i === hi ? {backgroundImage: `linear-gradient(100deg, ${withAlpha(p.theme.primary, 0)} 0%, ${withAlpha(p.theme.primary, 0.9)} 3%, ${withAlpha(p.theme.primary, 0.8)} 96%, ${withAlpha(p.theme.primary, 0)} 100%)`, backgroundRepeat: 'no-repeat', backgroundSize: '100% 55%', backgroundPosition: '0 88%', padding: '0 10px'} : {}}>{l}</span>
+						</div>
+					))}
+				</div>
+				{p.handle ? <div style={{position: 'absolute', bottom: '6%', width: '100%', textAlign: 'center', fontFamily: font.family, fontWeight: font.bold, fontSize: 40, letterSpacing: 2, color: withAlpha(ink, 0.6)}}>— {p.handle} —</div> : null}
+			</AbsoluteFill>
+		);
+	}
+	if (look === 'cinema') {
+		const shadow = '0 6px 30px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.8)';
+		return (
+			<AbsoluteFill style={{backgroundColor: p.theme.background}}>
+				{p.cover?.image ? <Img src={staticFile(p.cover.image)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <MotionBg theme={p.theme} t={2} />}
+				<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.6) 64%, rgba(0,0,0,0.25) 100%)'}} />
+				<Grain opacity={0.1} />
+				<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: '0 7%'}}>
+					<div style={{width: 160, height: 4, background: p.theme.primary, marginBottom: 34}} />
+					<div style={{textAlign: 'center', fontFamily: font.family, fontWeight: font.heavy, fontSize: size, lineHeight: 1.16}}>
+						{lines.map((l, i) => (
+							<div key={i} style={{color: i === hi ? p.theme.primary : p.theme.text, textShadow: shadow}}>{l}</div>
+						))}
+					</div>
+					<div style={{width: 160, height: 4, background: p.theme.primary, marginTop: 38}} />
+				</AbsoluteFill>
+				{p.handle ? <div style={{position: 'absolute', bottom: '13%', width: '100%', textAlign: 'center', fontFamily: font.family, fontWeight: font.bold, fontSize: 40, letterSpacing: 2, color: 'rgba(255,255,255,0.8)', textShadow: shadow}}>{p.handle}</div> : null}
+			</AbsoluteFill>
+		);
+	}
 	return (
 		<AbsoluteFill style={{backgroundColor: p.theme.background}}>
 			{cartoon && cs ? (

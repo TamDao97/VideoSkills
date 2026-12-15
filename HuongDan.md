@@ -27,7 +27,7 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
 5. Thành phẩm nằm ở `VideoSkills\xuat-ban\<ngày>\`: mỗi video có 3 file cùng tên:
    - `.mp4` — video 1080x1920 để đăng
    - `.jpg` — ảnh bìa
-   - `.txt` — tiêu đề + mô tả + hashtag, chỉ việc copy
+   - Mỗi video một thư mục riêng: `video.mp4`, `anh-bia.jpg`, `mo-ta-facebook.txt`, `mo-ta-tiktok.txt` (chỉ việc copy), `binh-luan-ghim.txt` (đăng xong tự bình luận câu này rồi ghim)
 
    Nói *"mở thư mục thành phẩm"* để Claude mở giúp.
 
@@ -41,8 +41,8 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
 - **Giọng đọc**: 25 giọng Việt thật (nam/nữ, Bắc/Trung/Nam) chạy ngay trên máy, không cần mạng. Nói *"cho mình nghe thử các giọng"* hoặc *"đổi giọng kênh … sang giọng nữ miền Nam"*. Danh sách: `vs.bat voices`.
 - **Giọng riêng của bạn (nhân bản giọng)**: thu 3–8 giây giọng bạn đọc một câu bình thường, rõ, không nhạc nền, lưu thành `assets\voices\<tên>.wav` (vd. `assets\voices\Giọng Tôi.wav`), rồi nói *"dùng giọng Giọng Tôi cho kênh …"*. **Chỉ nhân bản giọng của bạn hoặc người đã đồng ý** — không dùng giọng người nổi tiếng/người khác.
 - **Nhạc nền**: bỏ file nhạc *không bản quyền* vào `assets\music\` rồi ghi tên file vào mục `music:` của hồ sơ kênh. (Hoặc thêm nhạc thịnh hành ngay trong app TikTok lúc đăng.)
-- **Ảnh/video thật từ Pexels** (miễn phí): đăng ký key tại https://www.pexels.com/api/ rồi thêm vào `config.local.yaml`:
-  `pexels_api_key: "key-của-bạn"`
+- **Ảnh/video thật từ Pixabay / Pexels** (miễn phí, dùng thương mại được): đăng ký key tại https://pixabay.com/api/docs/ (đăng nhập rồi xem mục *Parameters → key*) và/hoặc https://www.pexels.com/api/, rồi dán key cho Claude (hoặc tự thêm vào `config.local.yaml`):
+  `pixabay_api_key: "key-của-bạn"` · `pexels_api_key: "key-của-bạn"`
 - **Thêm kiểu video mới**: nói với Claude *"tạo thêm skill cho kiểu video …"*.
 
 ## Lưu ý khi đăng

@@ -38,7 +38,9 @@ Trường `hook` (chữ to trên màn hình vài giây đầu) ≤ 50 ký tự, 
 - Nhân vật xuất hiện nhiều cảnh → mô tả **giống hệt nhau** mỗi lần (tuổi, tóc, quần áo, màu sắc).
 - **Không**: chữ trong ảnh (AI viết chữ lỗi), người nổi tiếng/người thật có danh tính, logo, bạo lực máu me, nội dung người lớn. Nhân vật lịch sử → "statue of…", "oil painting of an ancient king", hoặc dáng người từ xa/ngược sáng.
 - Ảnh lỗi (tay/mặt dị dạng) → thêm `"seed": <số khác>` vào visual hoặc đổi prompt, rồi build lại (ảnh khác tạo lại, ảnh cũ giữ nguyên).
-- `"source": "pexels"` (khi có key): prompt là **từ khóa tìm kiếm tiếng Anh** ngắn ("ocean waves aerial"); layout `video` lấy video thật, layout khác lấy ảnh.
+- `"source": "stock"` (kho miễn phí Pixabay + Pexels, dùng kho nào có key; hoặc `"pixabay"` / `"pexels"` riêng): prompt là **từ khóa tìm kiếm tiếng Anh** ngắn, 2–4 từ ("rain window night", "candle dark"); layout `video` lấy video thật (không có thì lấy ảnh), layout khác lấy ảnh. Không có kết quả → tự tạo ảnh AI từ prompt.
+  - **Chọn cảnh bằng mắt** (nên làm): `vs stock "<từ khóa>" [--kind video|photo]` → mở ảnh ghép in ra (Read) → ghi mã cảnh hợp vào `"pick": "pixabay:12345"`. Tránh: mặt người nhìn rõ (nhất là cảnh giới thiệu sách/sản phẩm — dễ thành "người đó quảng cáo"), logo/thương hiệu, chữ lớn trong cảnh, watermark. Ưu tiên video **dọc**; video ngang bị cắt giữa khung.
+  - Giấy phép Pixabay/Pexels: dùng thương mại, không cần ghi nguồn, nhưng không đăng lại nguyên file gốc chưa biến đổi.
 - `"source": "file"`: `"file": "đường/dẫn/ảnh-hoặc-video"` — ảnh/video người dùng tự có.
 
 ## 4. Định dạng script.json
@@ -50,6 +52,7 @@ Trường `hook` (chữ to trên màn hình vài giây đầu) ≤ 50 ký tự, 
   "hook": "Chữ to vài giây đầu (≤ 50 ký tự)",
   "cover_text": "Chữ trên ảnh bìa|dùng | để xuống dòng",   // tùy chọn, mặc định = hook
   "caption": "Mô tả 1–2 câu, kết bằng câu hỏi",
+  "pin_comment": "Câu hỏi cuối video + 1 câu trả lời mẫu ngắn của kênh",   // bình luận kênh tự đăng rồi ghim → binh-luan-ghim.txt
   "hashtags": ["#chude1", "#chude2"],      // hashtag riêng của video (hashtag cố định của kênh tự thêm)
   "sources": ["https://… nguồn kiểm chứng"],
   "voice": {"name": "Ngọc Linh", "rate": 5},      // tùy chọn: đổi giọng riêng video này (vs voices)

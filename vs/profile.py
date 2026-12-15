@@ -4,7 +4,7 @@ import re
 
 import yaml
 
-from .paths import KENH
+from .paths import KENH, MAU
 
 DEFAULTS = {
     "name": "",
@@ -26,6 +26,7 @@ DEFAULTS = {
         "captions": "karaoke",      # karaoke | pop | box | off
         "caption_y": 72,            # % từ trên xuống
         "progress_bar": True,
+        "look": "default",          # default | cinema (điện ảnh) | paper (trang sách, tô bút dạ) | lofi (tranh vẽ lofi)
     },
     "handle": "",                   # @tenkenh hiện mờ ở góc video
     "logo": "",                     # đường dẫn ảnh logo (png)
@@ -52,6 +53,16 @@ def list_slugs() -> list[str]:
     return sorted(p.stem for p in KENH.glob("*.yaml") if not p.stem.startswith("_"))
 
 
+VIDEO_EXT = {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}
+
+
+def mau_videos(slug: str) -> list:
+    """Video mẫu tham khảo của kênh (tự tạo thư mục assets/mau/<kênh>/ nếu chưa có)."""
+    d = MAU / slug
+    d.mkdir(parents=True, exist_ok=True)
+    return sorted(f for f in d.iterdir() if f.suffix.lower() in VIDEO_EXT)
+
+
 def load(slug: str) -> dict:
     p = KENH / f"{slug}.yaml"
     if not p.exists():
@@ -62,8 +73,19 @@ def load(slug: str) -> dict:
     prof["slug"] = prof.get("slug") or slug
     prof["name"] = prof.get("name") or slug
     prof["hashtags"] = [t if t.startswith("#") else "#" + t for t in (prof.get("hashtags") or []) if str(t).strip()]
-    for key in ("primary", "secondary", "background", "text"):
-        val = str(prof["theme"].get(key) or "")
-        if not re.fullmatch(r"#[0-9a-fA-F]{6}", val):
-            prof["theme"][key] = DEFAULTS["theme"][key]
+    prof["theme"] = clean_theme(prof["theme"])
     return prof
+
+
+LOOKS = ("default", "cinema", "paper", "lofi")
+
+
+def clean_theme(theme: dict) -> dict:
+    theme = dict(theme)
+    for key in ("primary", "secondary", "background", "text"):
+        val = str(theme.get(key) or "")
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", val):
+            theme[key] = DEFAULTS["theme"][key]
+    if theme.get("look") not in LOOKS:
+        theme["look"] = "default"
+    return theme

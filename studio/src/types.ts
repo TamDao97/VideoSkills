@@ -21,6 +21,7 @@ export type Scene = {
 	quote?: string;
 	author?: string;
 	points?: string[];
+	highlight?: string; // giao diện paper: cụm từ được tô bút dạ khi đọc tới
 	point_times?: number[];
 	// hoạt hình (layout cartoon)
 	set?: string;
@@ -117,7 +118,11 @@ export type Theme = {
 	captions: 'karaoke' | 'pop' | 'box' | 'plain' | 'off'; // plain = phụ đề thường, không tô từng từ (vietsub)
 	caption_y: number;
 	progress_bar: boolean;
+	look?: Look;
 };
+
+/** Giao diện tổng thể: default | cinema (phim, chữ thanh lịch) | paper (trang sách + tô bút dạ) | lofi (tranh vẽ pastel, bụi sáng). */
+export type Look = 'default' | 'cinema' | 'paper' | 'lofi';
 
 export type ShortProps = {
 	fps: number;
@@ -130,6 +135,7 @@ export type ShortProps = {
 	voice: string;
 	music: {src: string; volume: number} | null;
 	handle: string;
+	book?: string; // tên sách (giao diện paper: dòng đầu trang)
 	logo: string | null;
 	scenes: Scene[];
 	cover: {title: string; image: string | null; scene?: number | null; at?: number};

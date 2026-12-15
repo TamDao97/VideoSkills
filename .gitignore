@@ -7,3 +7,9 @@ xuat-ban/
 config.local.yaml
 studio/out/
 *.part
+.cache/
+# video mẫu + lời/khung hình chép từ kênh khác: chỉ để trên máy, không đẩy lên GitHub (giữ bản tóm tắt phong cách tong-hop.md)
+assets/mau/*/*
+!assets/mau/*/_phan-tich/
+assets/mau/*/_phan-tich/*
+!assets/mau/*/_phan-tich/tong-hop.md
