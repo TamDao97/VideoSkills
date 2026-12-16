@@ -40,7 +40,14 @@ export type Action =
 	| 'idle' | 'walk' | 'hop' | 'bounce' | 'shake' | 'tremble' | 'wave' | 'roll' | 'spin' | 'dance' | 'nod' | 'float' | 'faint' | 'fall' | 'run' | 'cheer';
 
 export type CharDef = {
-	kind: 'chibi' | 'coconut' | 'emoji';
+	kind: 'chibi' | 'coconut' | 'emoji' | 'food';
+	food?: 'pho' | 'bun-bo' | 'banh-mi' | 'tra-sua' | 'ca-phe'; // kind food: món ăn biết nói
+	glasses?: string | boolean; // chibi: kính cận (màu gọng)
+	tie?: string; // chibi nam: cà vạt (màu)
+	style?: 'traditional' | 'modern'; // chibi: quần áo xưa (mặc định) hay hiện đại (sơ mi có cổ, áo + váy/quần)
+	bottom?: 'skirt' | 'pants'; // chibi nữ hiện đại: váy hay quần
+	pattern?: 'dots'; // họa tiết chấm bi (đồ bộ)
+	scarf?: string; // khăn quàng (màu), vd. khăn quàng đỏ học sinh
 	name?: string;
 	emoji?: string;
 	faces?: 'left' | 'right'; // hướng tự nhiên của emoji

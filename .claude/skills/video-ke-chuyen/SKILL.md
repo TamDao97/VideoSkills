@@ -18,7 +18,7 @@ description: Làm video kể chuyện có giọng đọc AI tiếng Việt (bí 
 5. **Duyệt**: `vs review <dự án>` → gửi người dùng bản tóm tắt (lời đọc từng cảnh, chữ trên màn hình, mô tả hình, tiêu đề, caption, hashtag) **rồi dừng lại chờ duyệt**. Làm nhiều video: viết hết kịch bản rồi gửi duyệt một lần.
 6. **Dựng**: sau khi duyệt → `vs build <dự án> [<dự án 2> ...]` chạy nền. Báo trước thời gian: ~30 giây mỗi ảnh AI + 1–3 phút render mỗi video.
 7. **Soát**: mở `projects/<dự án>/qa.jpg` (Read). Kiểm tra: ảnh AI lỗi (mặt/tay dị dạng, chữ rác, sai bối cảnh), chữ tràn/đè nhau, phụ đề che chủ thể, các mục `issues` (độ to, độ phân giải). Lỗi ảnh → đổi `seed`/prompt cảnh đó → `vs build` lại (chỉ ảnh mới được tạo lại, giọng đọc đã có được dùng lại).
-8. **Giao**: liệt kê file trong `xuat-ban/<ngày>/` (mp4 + jpg bìa + txt caption), thời lượng, và nhắc bật nhãn "Nội dung do AI tạo" nếu dùng ảnh AI trông như thật.
+8. **Giao**: liệt kê file trong `xuat-ban/<Tên kênh>/<ngày đăng> - <tên video>/` (mp4 + jpg bìa + txt caption), thời lượng, và nhắc bật nhãn "Nội dung do AI tạo" nếu dùng ảnh AI trông như thật.
 
 ## Gợi ý theo thể loại
 - **Bí ẩn / kỳ án**: mở bằng chi tiết lạ nhất, giữ bí mật lời giải tới cuối; ảnh tông tối (`style` thêm "dark moody, low key lighting"). Kết: "Bạn tin giả thuyết nào?"

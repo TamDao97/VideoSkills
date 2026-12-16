@@ -44,13 +44,15 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
 ```
 
 ### Nhân vật (`characters`)
-- `kind`: `chibi` (người, đầu to), `coconut` (quả tròn có mặt — Sọ Dừa, quả bí, viên đá…: đổi màu bằng `skin`), `emoji` (con vật/đồ vật biết nói: `emoji`, `size`, `faces`: hướng emoji vốn quay).
+- **Dàn nhân vật cố định của kênh** nằm ở mục `characters` trong `kenh/<slug>.yaml` (cùng định dạng) — tập nào cũng tự có, script.json chỉ cần dùng id trong `cast`/`speaker`. Khai báo cùng id trong script.json = ghi đè từng trường cho tập đó (vd. đổi áo); nhân vật chỉ xuất hiện một tập thì khai báo trong script.json.
+- `kind`: `chibi` (người, đầu to), `coconut` (quả tròn có mặt — Sọ Dừa, quả bí, viên đá…: đổi màu bằng `skin`), `emoji` (con vật/đồ vật biết nói: `emoji`, `size`, `faces`: hướng emoji vốn quay), `food` (món ăn có mặt, tay chân que: `food` = `pho` | `bun-bo` | `banh-mi` | `tra-sua` | `ca-phe` (cà phê sữa đá đội phin); tô phở/bún rộng → 2 món: scale ~1, 4 món: 0.72–0.8).
 - chibi: `gender` m/f · `age` kid/young/old · `build` thin/normal/fat · `skin`, `hair` (màu) · `hair_style` short/long/bun/bald/topknot · `outfit` (áo), `outfit2` (quần/yếm), `trim` (viền, thắt lưng) · `hat`: `khan-xep`, `khan-mo-qua`, `non-la`, `mu-canh-chuon` (quan), `vo-dua`, `khan-vanh` + `hat_color` · `beard` mustache/goatee/full · `flower` (màu hoa cài tóc) · `cane` (gậy) · `scale`.
+- chibi **hiện đại** (`style: modern`): nam = sơ mi có cổ + nẹp cúc (`tie` = màu cà vạt), nữ = áo + `bottom: skirt` (váy, lộ chân) hoặc `pants` (quần) · `pattern: dots` (đồ bộ chấm bi) · `glasses: true | "#màu gọng"` · `scarf: "#E53935"` (khăn quàng đỏ học sinh). Không có `style` = quần áo xưa (cổ tích).
 - Một nhân vật có nhiều "hình dạng" (Sọ Dừa → chàng trai → quan trạng): khai báo mỗi dạng một id, dùng `morph` để biến hình có khói "bụp".
 - **Giọng** (`voice`): 25 giọng VieNeu thật (`vs voices`: giới, vùng Bắc/Trung/Nam, phong cách, cao độ, tốc độ) → **mỗi nhân vật một giọng khác nhau**, ưu tiên khác giọng thay vì kéo cao độ. Gợi ý: ông già/quan — Thiền Tâm Đức, Đức Trí, Phạm Tuyên; bà già — Kim Thanh, Mỹ Duyên; chàng trai — Quốc Tuấn, Hải Đăng; cô gái — Trúc Ly, Ngọc Huyền, Đoan Trang; nhân vật hài — Adam bựa. Chưa có giọng trẻ em thật: dùng Thanh Bình / Trúc Ly / Quỳnh Anh + `pitch` (Hz, +30…+50) và `rate` nhanh; con vật nhỏ +40…+60Hz. `pitch` kéo cả giọng (kiểu hoạt hình), chỉ dùng cho trẻ con/con vật. Nghe thử: `vs say "câu" --voice "Thanh Bình" --rate 10 --pitch 40`.
 
 ### Cảnh
-- `set` (phông): `lang-que` (nhà tranh, lũy tre), `dong-co` (đồng cỏ, ruộng, cây đa), `rung`, `nha-giau` (nhà gỗ mái ngói, đèn lồng), `cuoi` (đám cưới đỏ, chữ hỷ), `cung-dinh` (cung vua, cờ), `thuyen` (trên thuyền giữa biển, tự lắc lư), `bung-ca` (trong bụng cá), `dao` (đảo hoang, cây dừa), `bien` (bãi biển). `time`: `day` | `sunset` | `night`.
+- `set` (phông): `lang-que` (nhà tranh, lũy tre), `dong-co` (đồng cỏ, ruộng, cây đa), `rung`, `nha-giau` (nhà gỗ mái ngói, đèn lồng), `cuoi` (đám cưới đỏ, chữ hỷ), `cung-dinh` (cung vua, cờ), `thuyen` (trên thuyền giữa biển, tự lắc lư), `bung-ca` (trong bụng cá), `dao` (đảo hoang, cây dừa), `bien` (bãi biển), **trong nhà hiện đại**: `ban-an` (mặt bàn gỗ — đồ ăn đứng trên bàn), `van-phong` (cửa sổ nhìn phố, bảng DEADLINE, bàn máy tính), `phong-ngu` (giường, đèn ngủ — hợp `night`), `phong-khach` (sofa, TV, đồng hồ). `time`: `day` | `sunset` | `night` (cửa sổ trong nhà đổi trời theo time).
 - Cảnh liền nhau **cùng phông + cùng time** thì nối mạch: nhân vật đã có mặt đứng yên/đi tiếp từ vị trí cũ, không bật ra lại. Đổi phông → hiệu ứng mở/đóng vòng tròn.
 - `cast[]`: `who`, `x` (0–100, vị trí ngang), `y` (% chiều cao mặt đất, mặc định 67), `scale`, `face` left/right (mặc định quay vào giữa), `mood`, `action`, `enter` (`pop` mặc định, `left`, `right`, `drop` rơi từ trên xuống, `rise`, `none`), `at` (lúc xuất hiện), `exit` left/right/pop + `exit_at`, `emote`, `hold` (emoji cầm tay: "🍚", "🔪"), `bubble` (chữ trong bong bóng, không đọc), `tag` (nhãn tên; tự hiện lần đầu nhân vật xuất hiện), `morph` {to, at}, `front` (vẽ đè lên người khác), `then` = các thay đổi giữa cảnh `[{at, mood, action, x, face, emote, hold, bubble}]` (đổi `x` = đi/lăn tới chỗ mới).
 - `mood`: neutral, happy, sad, cry, angry (mặt đỏ, nghiến răng), surprised, smug (vênh váo), love (mắt tim), worried, sleepy.
@@ -68,6 +70,14 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
 - Phụ đề lời kể nằm ~76% chiều cao (dưới chân nhân vật). Lời thoại hiện trong bong bóng có tên người nói, bong bóng tự né đầu nhân vật khác.
 - Cảnh 1: nhân vật chính + `hook` (chữ to tự hiện ở cảnh hoạt hình đầu tiên).
 
+## Ảnh giới thiệu dàn nhân vật (để người dùng duyệt nhân vật)
+**Ảnh nhận diện kênh**: `vs anh-kenh <kênh>` → `xuat-ban/<Tên kênh>/00 - Ảnh kênh/` gồm `anh-dai-dien.png`, `anh-bia-page.png`, `nhan-vat.png`. Lấy dàn nhân vật từ `characters` (mỗi nhân vật nên có `role` = mô tả ngắn) + mục `brand` trong hồ sơ: `tagline`, `bg: [màu sáng, màu đậm]`, `accent`, `deco` (emoji trang trí), `avatar: {who, mood, cy, zoom}` (cy = toạ độ điểm trên nhân vật đặt vào tâm ảnh: chibi ≈ -420/zoom 1.7, đồ ăn ≈ -205/zoom 2.25), `cast: [{who, mood, scale, hold}]` hoặc `{def: {...}}` cho nhân vật không có trong `characters`. Thêm/đổi nhân vật → chạy lại lệnh này.
+
+Still `Cast` (1920x1080): props `{"title", "subtitle", "bg": ["#màu trên", "#màu dưới"], "items": [{"id", "def": {…CharDef…}, "name", "role", "mood", "hold"}]}`:
+```bash
+cd studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts Cast out.png --props=<đường dẫn tuyệt đối>.json --log=error
+```
+
 ## Kiểm tra nhanh một khung hình
 ```bash
 cd studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts Short out.png \
@@ -79,4 +89,6 @@ cd studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts 
 - Mỗi cảnh một "nhịp hài": phản ứng quá lố (ngã ngửa, mắt tim, mặt đỏ bốc khói), câu thoại ngắn kiểu đời thường, đối lập (kẻ xấu vênh váo → bị bẽ mặt).
 - Hai cô chị/kẻ xấu: `smug` → `surprised` → `cry`; nhân vật hiền: `happy`/`love`. Đổi biểu cảm đúng chữ bằng `then` + `"@chữ"`.
 - Kết: bài học 1 câu + hỏi "muốn nghe truyện nào tiếp?" để kéo bình luận.
+- Nhân vật nói thì chỉ nói lời của mình — câu kể ("Thế là anh…") tách thành cảnh riêng không có `speaker` (giọng dẫn truyện).
+- Nhân vật bay/được chở (chim quắp người…): đặt con chở cao hơn đầu người được chở (`y` nhỏ hơn ~25) để không che mặt.
 - Video hoạt hình vẽ máy không cần nhãn "AI tạo ảnh như thật"; giọng đọc AI vẫn nên ghi "giọng đọc AI" nếu nền tảng yêu cầu.

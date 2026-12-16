@@ -1,0 +1,134 @@
+# Kênh hoạt hình "Đời Công Sở" — một trong 5 kênh thử nghiệm song song (15/12/2026).
+name: Đời Công Sở
+formats:
+- hoat-hinh
+niche: 'Tình huống hài đời văn phòng: sếp, deadline, họp hành, đồng nghiệp, lương thưởng, làm việc từ xa'
+audience: Dân văn phòng 22–35 tuổi
+tone: Hài đồng cảm ('đúng tôi luôn'), nhân vật cố định; Minh hay lo xa, sếp Toàn vô tư, chị Hằng nghiêm khắc, anh Khoa IT bình thản; kết bằng câu hỏi để người xem kể chuyện công ty mình, tag đồng nghiệp.
+duration:
+- 35
+- 90
+voice:
+  name: Hải Đăng
+  rate: 5
+visual:
+  source: none
+  style: ''
+theme:
+  font: Baloo 2
+  primary: '#4CC9F0'
+  secondary: '#F72585'
+  background: '#1B263B'
+  text: '#FFFFFF'
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: '@doicongso.hoathinh'
+hashtags:
+- '#doicongso'
+- '#vanphong'
+- '#hoathinh'
+- '#hai'
+affiliate: false
+video_name: "{topic}"
+cta: Theo dõi Đời Công Sở và tag ngay đồng nghiệp giống y chang nhé!
+notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song song 2–3 tuần, so số liệu rồi dồn sức cho kênh hút view nhất.
+
+  Định dạng hoat-hinh (skill video-hoat-hinh). Dàn nhân vật cố định nằm ở mục `characters` bên dưới — script.json chỉ cần
+
+  dùng id nhân vật trong cast/speaker; nhân vật mới chỉ xuất hiện một tập thì khai báo trong script.json.
+
+  Mỗi tập 40–70 giây, mở bằng tình huống gây cười ngay 3 giây đầu, có câu chốt bất ngờ, kết bằng câu hỏi kéo bình luận.
+
+  Không làm lại nhân vật/truyện có bản quyền (phim, kênh khác), không chế giễu người thật / vùng miền.
+
+  script.json: `topic` = "Tập N - tên tập" (đặt tên thư mục xuất bản).
+
+  Ý tưởng tập tiếp theo: Họp 2 tiếng có thể thay bằng 1 tin nhắn · Ngày lĩnh lương vs cuối tháng · ''Em làm gấp giúp anh'' lúc 5 giờ chiều · Teambuilding · Thứ hai đầu tuần · Chị Hằng đòi hóa đơn
+
+  mau_da_hoc: []'
+characters:
+  sep:
+    kind: chibi
+    name: Sếp Toàn
+    gender: m
+    build: fat
+    style: modern
+    outfit: '#FFFFFF'
+    outfit2: '#2E3A59'
+    tie: '#D93A3A'
+    glasses: true
+    beard: mustache
+    voice:
+      name: Xuân Vĩnh
+      rate: 0
+    role: thích nhắn “Em ơi” lúc nửa đêm
+  minh:
+    kind: chibi
+    name: Minh
+    gender: m
+    build: thin
+    style: modern
+    outfit: '#A8D3F2'
+    outfit2: '#3A3A48'
+    tie: '#2E5E9E'
+    voice:
+      name: Quốc Tuấn
+      rate: 5
+    role: nhân viên mới, hay lo xa
+  hang:
+    kind: chibi
+    name: Chị Hằng
+    gender: f
+    hair_style: long
+    style: modern
+    bottom: skirt
+    outfit: '#B48AD9'
+    outfit2: '#3E3550'
+    glasses: '#7A3E9D'
+    voice:
+      name: Đoan Trang
+      rate: 10
+    role: kế toán, “trùm” nhắc nộp hóa đơn
+  khoa:
+    kind: chibi
+    name: Anh Khoa IT
+    gender: m
+    style: modern
+    outfit: '#4A4F5A'
+    outfit2: '#2E4A7A'
+    glasses: true
+    hair: '#3B2A20'
+    voice:
+      name: Adam bựa
+      rate: 0
+    role: “Đã thử tắt đi bật lại chưa?”
+brand:
+  tagline: Deadline, họp hành và sếp nhắn lúc nửa đêm
+  bg:
+  - '#D7EEFF'
+  - '#4CC9F0'
+  accent: '#F72585'
+  deco:
+  - 📱
+  - ☕
+  - 📄
+  - ⏰
+  avatar:
+    who: minh
+    mood: worried
+    cy: -420
+    zoom: 1.7
+  cast:
+  - who: sep
+    mood: smug
+    scale: 0.58
+  - who: minh
+    mood: worried
+    scale: 0.58
+  - who: hang
+    mood: angry
+    scale: 0.58
+  - who: khoa
+    mood: sleepy
+    scale: 0.58

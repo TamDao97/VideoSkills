@@ -1,0 +1,141 @@
+# Kênh hoạt hình "Cổ Tích Cười" — một trong 5 kênh thử nghiệm song song (15/12/2026).
+name: Cổ Tích Cười
+formats:
+- hoat-hinh
+niche: 'Kể lại truyện cổ tích Việt Nam phiên bản hài: đúng cốt truyện gốc, thêm thoại vui, nhịp nhanh'
+audience: 'Cả gia đình: trẻ 5–12 tuổi xem cùng bố mẹ; người lớn hoài niệm'
+tone: Hài hước nhưng giữ đúng cốt truyện gốc và kết cục (kiểm chứng bản SGK/phổ biến, ghi nguồn); thêm thoại đời thường cho nhân vật; kết bằng bài học 1 câu + hỏi 'muốn xem truyện nào tiếp'.
+duration:
+- 35
+- 90
+voice:
+  name: Quỳnh Anh
+  rate: 5
+visual:
+  source: none
+  style: ''
+theme:
+  font: Baloo 2
+  primary: '#FFD23F'
+  secondary: '#E63946'
+  background: '#1D1A2F'
+  text: '#FFFFFF'
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: '@cotichcuoi'
+hashtags:
+- '#cotichcuoi'
+- '#cotich'
+- '#truyencotich'
+- '#hoathinh'
+affiliate: false
+video_name: "{topic}"
+cta: Theo dõi Cổ Tích Cười để xem truyện cổ tích phiên bản hài mỗi ngày nha!
+notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song song 2–3 tuần, so số liệu rồi dồn sức cho kênh hút view nhất.
+
+  Định dạng hoat-hinh (skill video-hoat-hinh). Dàn nhân vật cố định nằm ở mục `characters` bên dưới — script.json chỉ cần
+
+  dùng id nhân vật trong cast/speaker; nhân vật mới chỉ xuất hiện một tập thì khai báo trong script.json.
+
+  Mỗi tập 40–70 giây, mở bằng tình huống gây cười ngay 3 giây đầu, có câu chốt bất ngờ, kết bằng câu hỏi kéo bình luận.
+
+  Không làm lại nhân vật/truyện có bản quyền (phim, kênh khác), không chế giễu người thật / vùng miền.
+
+  script.json: `topic` = "Tập N - tên tập" (đặt tên thư mục xuất bản).
+
+  Ý tưởng tập tiếp theo: Tấm Cám · Sọ Dừa · Thạch Sanh · Sơn Tinh Thủy Tinh · Ăn khế trả vàng (xong) · Cây tre trăm đốt · Sự tích dưa hấu
+
+  mau_da_hoc: []'
+characters:
+  anh:
+    kind: chibi
+    name: Người anh
+    gender: m
+    build: fat
+    outfit: '#B03A2E'
+    outfit2: '#F2C14E'
+    trim: '#F2C14E'
+    hat: khan-xep
+    hat_color: '#3A2A60'
+    voice:
+      name: Xuân Vĩnh
+      rate: 5
+    role: tham lam, ham của
+  em:
+    kind: chibi
+    name: Người em
+    gender: m
+    build: thin
+    outfit: '#9C7A54'
+    outfit2: '#E9DFC8'
+    hat: khan-vanh
+    hat_color: '#5A3E2A'
+    voice:
+      name: Quốc Tuấn
+      rate: 5
+    role: hiền lành, chăm chỉ
+  vo:
+    kind: chibi
+    name: Vợ người anh
+    gender: f
+    hair_style: bun
+    outfit: '#D9488F'
+    outfit2: '#FFE08A'
+    flower: '#FF4F8B'
+    voice:
+      name: Đoan Trang
+      rate: 10
+    role: “may túi to vào!”
+  chim:
+    kind: emoji
+    name: Chim thần
+    emoji: 🦅
+    faces: left
+    size: 260
+    voice:
+      name: Thiện Minh
+      rate: 0
+    role: "“ăn một quả, trả cục vàng”"
+brand:
+  tagline: Truyện cổ tích Việt Nam phiên bản hài
+  bg:
+  - '#FFF2B8'
+  - '#FFD23F'
+  accent: '#E63946'
+  deco:
+  - ⭐
+  - 🌳
+  - 👑
+  - 🌾
+  avatar:
+    def:
+      kind: coconut
+    mood: happy
+    cy: -190
+    zoom: 2.2
+    extra:
+    - def:
+        kind: emoji
+        emoji: ⭐
+        size: 160
+      x: 850
+      y: 330
+      zoom: 1
+  cast:
+  - who: em
+    mood: happy
+    scale: 0.58
+  - who: anh
+    mood: smug
+    scale: 0.58
+    hold: 💰
+  - def:
+      kind: coconut
+    mood: happy
+    scale: 0.6
+  - who: vo
+    mood: love
+    scale: 0.58
+  - who: chim
+    scale: 0.75

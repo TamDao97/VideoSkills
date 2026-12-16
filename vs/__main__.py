@@ -19,7 +19,8 @@
   reup cut <dự án> <a-b> [<a-b> ...]  cắt video dài thành các phần (giây hoặc phút:giây, vd 0-75 1:15-2:30)
   reup review <dự án>                 in bản dịch (vi.json + meta.json) để duyệt
   reup build <dự án> [...]            lồng tiếng + tách nhạc nền + làm mờ phụ đề gốc + render → xuat-ban/
-  open [đường dẫn]              mở thư mục trong Explorer (mặc định: xuat-ban hôm nay)
+  anh-kenh <kênh> [...]         vẽ ảnh đại diện + ảnh bìa Page + ảnh dàn nhân vật (kênh hoạt hình) → xuat-ban/<Tên kênh>/00 - Ảnh kênh/
+  open [đường dẫn]              mở thư mục trong Explorer (mặc định: xuat-ban)
 """
 import argparse
 import json
@@ -269,8 +270,16 @@ def cmd_reup(a):
         print(json.dumps(results, ensure_ascii=False, indent=1))
 
 
+def cmd_anh_kenh(a):
+    from . import anh_kenh
+
+    for slug in a.channels:
+        print(f"Ảnh kênh {slug}:")
+        print(anh_kenh.make(slug))
+
+
 def cmd_open(a):
-    target = Path(a.path) if a.path else ROOT / "xuat-ban" / time.strftime("%Y-%m-%d")
+    target = Path(a.path) if a.path else ROOT / "xuat-ban"
     target.mkdir(parents=True, exist_ok=True) if not a.path else None
     subprocess.Popen(["explorer", str(target.resolve())])
 
@@ -329,6 +338,9 @@ def main():
     p.add_argument("args", nargs="*")
     p.add_argument("--lang", help="(start) ngôn ngữ gốc nếu biết: zh, en, ko, ja… (mặc định tự nhận)")
     p.set_defaults(fn=cmd_reup)
+    p = sub.add_parser("anh-kenh")
+    p.add_argument("channels", nargs="+")
+    p.set_defaults(fn=cmd_anh_kenh)
     p = sub.add_parser("open")
     p.add_argument("path", nargs="?")
     p.set_defaults(fn=cmd_open)

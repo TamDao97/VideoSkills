@@ -5,7 +5,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useEmojiFont, useFont} from '../fonts';
 import type {Action, CastItem, CharDef, FxItem, Mood, Scene, Theme, ThingItem, Word} from '../types';
 import {activeChunk, isActive} from '../util';
-import {charHeight, charWidth, Chibi, Coconut, EmojiChar, type Pose} from './Characters';
+import {charHeight, charWidth, CharView, type Pose} from './Characters';
 import {EMOJI_FONT, INK, clamp01, easeInOut, easeOut, easeOutBack, hash, lerp, rnd} from './draw';
 import {Effect, Emote} from './Fx';
 import {GROUND, SetBack, SetFront, TINT} from './Sets';
@@ -271,7 +271,7 @@ const computeActor = (item: CastItem, i: number, scene: Scene, chars: Record<str
 				const p = easeOutBack(clamp01(ae / 0.45));
 				const hh = charHeight(def);
 				rot = (X < W / 2 ? 1 : -1) * 90 * p;
-				if (def.kind === 'chibi') {
+				if (def.kind === 'chibi' || def.kind === 'food') {
 					pivot = hh * 0.5;
 					lift -= (hh * 0.5 - 130) * baseScale * clamp01(ae / 0.45);
 				}
@@ -348,14 +348,14 @@ const computeActor = (item: CastItem, i: number, scene: Scene, chars: Record<str
 
 const ActorView: React.FC<{a: Actor}> = ({a}) => {
 	const {def, pose} = a;
-	const pivot = a.pivot ?? (def.kind === 'coconut' ? 178 : def.kind === 'emoji' ? (def.size ?? 230) / 2 : 0);
+	const pivot = a.pivot ?? (def.kind === 'coconut' ? 178 : def.kind === 'emoji' ? (def.size ?? 230) / 2 : def.kind === 'food' ? charHeight(def) / 2 : 0);
 	const shadowW = charWidth(def) * 0.42 * a.scale;
 	const shadowK = a.lift >= 0 ? Math.max(0.35, 1 - a.lift / 700) : 0;
 	return (
 		<g>
 			{shadowK > 0 && a.scale > 0.05 ? <ellipse cx={a.X} cy={a.GY} rx={shadowW * shadowK} ry={16 * shadowK} fill="#000000" opacity={0.18} /> : null}
 			<g transform={`translate(${a.X},${a.GY - a.lift - pivot * a.scale}) rotate(${a.rot}) translate(0,${pivot * a.scale}) scale(${a.scale * a.sx * (a.flip ? -1 : 1)},${a.scale * a.sy})`}>
-				{def.kind === 'coconut' ? <Coconut d={def} p={pose} id={a.key} /> : def.kind === 'emoji' ? <EmojiChar d={def} p={pose} /> : <Chibi d={def} p={pose} />}
+				<CharView d={def} p={pose} id={a.key} />
 			</g>
 		</g>
 	);

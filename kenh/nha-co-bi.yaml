@@ -1,0 +1,139 @@
+# Kênh hoạt hình "Nhà Có Bi" — một trong 5 kênh thử nghiệm song song (15/12/2026).
+name: Nhà Có Bi
+formats:
+- hoat-hinh
+niche: 'Chuyện thường ngày hài hước của một gia đình Việt: mẹ, bố, cậu con trai Bi lớp 6 và ''con nhà người ta'' Na nhà bác Tư'
+audience: Gia đình, phụ huynh 28–45 tuổi và người trẻ nhớ tuổi thơ
+tone: Ấm áp, hài kiểu 'nhà ai cũng thế'; câu nói kinh điển của mẹ Việt; không bạo lực, không chê bai trẻ con; kết bằng câu hỏi để người xem tag người nhà.
+duration:
+- 35
+- 90
+voice:
+  name: Ngọc Linh
+  rate: 5
+visual:
+  source: none
+  style: ''
+theme:
+  font: Baloo 2
+  primary: '#FF8FAB'
+  secondary: '#FFB703'
+  background: '#3D2C3E'
+  text: '#FFFFFF'
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: '@nhacobi'
+hashtags:
+- '#nhacobi'
+- '#meviet'
+- '#giadinh'
+- '#hoathinh'
+affiliate: false
+video_name: "{topic}"
+cta: Theo dõi Nhà Có Bi để xem tập tiếp theo của cả nhà nha!
+notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song song 2–3 tuần, so số liệu rồi dồn sức cho kênh hút view nhất.
+
+  Định dạng hoat-hinh (skill video-hoat-hinh). Dàn nhân vật cố định nằm ở mục `characters` bên dưới — script.json chỉ cần
+
+  dùng id nhân vật trong cast/speaker; nhân vật mới chỉ xuất hiện một tập thì khai báo trong script.json.
+
+  Mỗi tập 40–70 giây, mở bằng tình huống gây cười ngay 3 giây đầu, có câu chốt bất ngờ, kết bằng câu hỏi kéo bình luận.
+
+  Không làm lại nhân vật/truyện có bản quyền (phim, kênh khác), không chế giễu người thật / vùng miền.
+
+  script.json: `topic` = "Tập N - tên tập" (đặt tên thư mục xuất bản).
+
+  Ý tưởng tập tiếp theo: Mẹ đi chợ về hỏi ''ở nhà làm gì'' · Bố xem bóng đá · Bi được 9 điểm hỏi ''bạn nào 10'' · Mẹ dọn nhà đón Tết · Đi ăn cỗ · Mẹ bảo ''để mẹ cất cho''
+
+  mau_da_hoc: []'
+characters:
+  me:
+    kind: chibi
+    name: Mẹ
+    gender: f
+    hair_style: bun
+    style: modern
+    bottom: pants
+    pattern: dots
+    outfit: '#E86A8A'
+    outfit2: '#E86A8A'
+    voice:
+      name: Ngọc Huyền
+      rate: 5
+    role: tìm gì cũng thấy, nói một câu cả nhà im
+  bi:
+    kind: chibi
+    name: Bi
+    gender: m
+    age: kid
+    style: modern
+    outfit: '#FFFFFF'
+    outfit2: '#2E4A8A'
+    scarf: '#E53935'
+    voice:
+      name: Thanh Bình
+      rate: 10
+      pitch: 40
+    role: lớp 6, “mẹ ơi con không tìm thấy!”
+  bo:
+    kind: chibi
+    name: Bố
+    gender: m
+    build: fat
+    style: modern
+    outfit: '#5C8D4E'
+    outfit2: '#3A3A48'
+    beard: mustache
+    voice:
+      name: Phạm Tuyên
+      rate: 0
+    role: mê bóng đá, hay mất chìa khóa xe
+  na:
+    kind: chibi
+    name: Na nhà bác Tư
+    gender: f
+    age: kid
+    hair_style: long
+    style: modern
+    bottom: skirt
+    outfit: '#FFFFFF'
+    outfit2: '#2E4A8A'
+    scarf: '#E53935'
+    glasses: '#C2185B'
+    flower: '#FF4F8B'
+    voice:
+      name: Trúc Ly
+      rate: 5
+      pitch: 35
+    role: “con nhà người ta”, điểm 10 mọi môn
+brand:
+  tagline: Nhà ai cũng có một người mẹ như thế
+  bg:
+  - '#FFE4EC'
+  - '#FF8FAB'
+  accent: '#FFB703'
+  deco:
+  - 👕
+  - 🔑
+  - 📚
+  - 🏠
+  avatar:
+    who: bi
+    mood: happy
+    cy: -380
+    zoom: 1.8
+  cast:
+  - who: me
+    mood: smug
+    scale: 0.58
+  - who: bi
+    mood: happy
+    scale: 0.58
+  - who: bo
+    mood: happy
+    scale: 0.58
+    hold: ⚽
+  - who: na
+    mood: smug
+    scale: 0.58

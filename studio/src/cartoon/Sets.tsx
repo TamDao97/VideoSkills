@@ -3,7 +3,7 @@ import React from 'react';
 import {INK, rnd, shade} from './draw';
 
 export const GROUND = 1290;
-export const SETS = ['lang-que', 'dong-co', 'rung', 'nha-giau', 'cuoi', 'cung-dinh', 'thuyen', 'bung-ca', 'dao', 'bien'] as const;
+export const SETS = ['lang-que', 'dong-co', 'rung', 'nha-giau', 'cuoi', 'cung-dinh', 'thuyen', 'bung-ca', 'dao', 'bien', 'ban-an', 'van-phong', 'phong-ngu', 'phong-khach'] as const;
 type Time = 'day' | 'sunset' | 'night';
 type P = {t: number; time: Time; uid: string};
 
@@ -465,6 +465,179 @@ const Bien: React.FC<P> = (p) => (
 	</g>
 );
 
+
+// ─────────── Phông trong nhà (hiện đại) ───────────
+const WindowView: React.FC<P & {x: number; y: number; w: number; h: number; city?: boolean; frame?: string}> = ({x, y, w, h, city, frame = '#FFFFFF', ...p}) => {
+	const [a, b] = SKY[p.time];
+	const id = `win-${p.uid}-${x}`;
+	return (
+		<g>
+			<defs>
+				<linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0%" stopColor={a} />
+					<stop offset="100%" stopColor={b} />
+				</linearGradient>
+				<clipPath id={`${id}-c`}>
+					<rect x={x} y={y} width={w} height={h} />
+				</clipPath>
+			</defs>
+			<rect x={x} y={y} width={w} height={h} fill={`url(#${id})`} />
+			<g clipPath={`url(#${id}-c)`}>
+				{p.time === 'night' ? (
+					<g>
+						<circle cx={x + w * 0.75} cy={y + h * 0.25} r={44} fill="#FFF4C2" />
+						<circle cx={x + w * 0.75 + 18} cy={y + h * 0.25 - 10} r={40} fill={a} />
+						{Array.from({length: 10}).map((_, i) => (
+							<circle key={i} cx={x + rnd(i + 5) * w} cy={y + rnd(i + 50) * h * 0.5} r={3} fill="#FFFFFF" opacity={0.4 + 0.6 * Math.abs(Math.sin(p.t * 2 + i))} />
+						))}
+					</g>
+				) : (
+					<g>
+						<circle cx={x + w * 0.78} cy={y + h * 0.25} r={46} fill={p.time === 'sunset' ? '#FFB347' : '#FFE45C'} />
+						<Cloud x={x + ((w * 0.3 + p.t * 8) % (w + 200)) - 60} y={y + h * 0.3} s={0.45} />
+					</g>
+				)}
+				{city
+					? [0, 1, 2, 3, 4, 5].map((i) => {
+							const bw = w / 5;
+							const bh = h * (0.35 + rnd(i + 11) * 0.35);
+							return (
+								<g key={i}>
+									<rect x={x + i * bw - 20} y={y + h - bh} width={bw - 10} height={bh} fill={p.time === 'night' ? '#26305A' : '#9DB4CF'} />
+									{Array.from({length: 8}).map((_, k) => (
+										<rect key={k} x={x + i * bw - 4 + (k % 2) * (bw * 0.4)} y={y + h - bh + 20 + Math.floor(k / 2) * 46} width={bw * 0.22} height={22} fill={p.time === 'night' ? (rnd(i * 9 + k) > 0.4 ? '#FFE08A' : '#3A4570') : '#DCE8F5'} />
+									))}
+								</g>
+							);
+						})
+					: null}
+			</g>
+			<rect x={x} y={y} width={w} height={h} fill="none" stroke={frame} strokeWidth={22} />
+			<rect x={x} y={y} width={w} height={h} fill="none" stroke={INK} strokeWidth={6} />
+			<path d={`M ${x + w / 2},${y} L ${x + w / 2},${y + h} M ${x},${y + h / 2} L ${x + w},${y + h / 2}`} stroke={frame} strokeWidth={14} />
+		</g>
+	);
+};
+
+const WallClock: React.FC<{x: number; y: number; r?: number; t: number; hour?: number}> = ({x, y, r = 62, t, hour = 7}) => {
+	const m = (t * 6) % 360;
+	return (
+		<g transform={`translate(${x},${y})`}>
+			<circle r={r} fill="#FFFFFF" stroke={INK} strokeWidth={8} />
+			{Array.from({length: 12}).map((_, i) => (
+				<rect key={i} x={-3} y={-r + 8} width={6} height={12} fill={INK} transform={`rotate(${i * 30})`} />
+			))}
+			<path d={`M 0,0 L 0,${-r * 0.5}`} stroke={INK} strokeWidth={8} strokeLinecap="round" transform={`rotate(${hour * 30})`} />
+			<path d={`M 0,0 L 0,${-r * 0.75}`} stroke="#D93A3A" strokeWidth={5} strokeLinecap="round" transform={`rotate(${m})`} />
+			<circle r={6} fill={INK} />
+		</g>
+	);
+};
+
+const Wall: React.FC<{color: string; floor: string; floorLine?: string; tiles?: boolean; top?: number}> = ({color, floor, floorLine, tiles, top = 1150}) => (
+	<g>
+		<rect x={-60} y={-60} width={1200} height={top + 60} fill={color} />
+		<rect x={-60} y={top - 30} width={1200} height={30} fill={shade(color, -0.25)} />
+		<rect x={-60} y={top} width={1200} height={1920 - top + 60} fill={floor} />
+		{tiles
+			? Array.from({length: 7}).map((_, i) => <path key={i} d={`M ${-60 + i * 200},${top} L ${-300 + i * 260},1980`} stroke={floorLine ?? shade(floor, -0.15)} strokeWidth={5} />)
+			: [0, 1, 2, 3, 4].map((i) => <path key={i} d={`M -60,${top + 60 + i * i * 40 + i * 50} L 1140,${top + 60 + i * i * 40 + i * 50}`} stroke={floorLine ?? shade(floor, -0.15)} strokeWidth={5} />)}
+	</g>
+);
+
+const Plant: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y, s = 1, t}) => (
+	<g transform={`translate(${x},${y}) scale(${s})`}>
+		{[-50, -20, 10, 40].map((a, i) => (
+			<ellipse key={i} cx={0} cy={-150} rx={26} ry={90} fill={i % 2 ? '#4FA35A' : '#3F8F4C'} stroke={INK} strokeWidth={5} transform={`rotate(${a + Math.sin(t * 1.5 + i) * 3} 0 -60)`} />
+		))}
+		<path d="M -60,-70 L 60,-70 L 46,40 L -46,40 Z" fill="#D9774A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+	</g>
+);
+
+const BanAn: React.FC<P> = (p) => (
+	<g>
+		<Wall color="#FBE3C2" floor="#B7794A" top={1080} />
+		{Array.from({length: 6}).map((_, i) => (
+			<rect key={i} x={-20 + i * 190} y={850} width={180} height={190} fill="none" stroke="#EBCB9F" strokeWidth={5} />
+		))}
+		<WindowView {...p} x={330} y={250} w={420} h={480} frame="#F5F0E6" />
+		<WallClock x={160} y={330} t={p.t} hour={6.5} />
+		<g>
+			<rect x={800} y={420} width={240} height={20} fill="#8B5A2B" stroke={INK} strokeWidth={5} />
+			<text x={860} y={380} fontSize={90} textAnchor="middle" dominantBaseline="central" style={{fontFamily: '"Noto Color Emoji", sans-serif'}}>🫖</text>
+			<text x={975} y={385} fontSize={70} textAnchor="middle" dominantBaseline="central" style={{fontFamily: '"Noto Color Emoji", sans-serif'}}>🌶️</text>
+		</g>
+		{/* mặt bàn gỗ: nhân vật đứng trên bàn */}
+		<path d="M -60,1110 L 1140,1110 L 1140,1520 L -60,1520 Z" fill="#C98A55" />
+		{[0, 1, 2, 3].map((i) => (
+			<path key={i} d={`M -60,${1160 + i * 95} Q 540,${1150 + i * 95 + 14} 1140,${1160 + i * 95}`} stroke="#B5763F" strokeWidth={6} fill="none" />
+		))}
+		<rect x={-60} y={1505} width={1200} height={70} fill="#8E5A2E" stroke={INK} strokeWidth={6} />
+		<rect x={-60} y={1575} width={1200} height={400} fill="#5E3B1E" />
+		<path d="M -60,1110 L 1140,1110" stroke={INK} strokeWidth={6} />
+	</g>
+);
+
+const VanPhong: React.FC<P> = (p) => (
+	<g>
+		<Wall color="#DCE6F0" floor="#8E9AAB" tiles top={1150} />
+		<WindowView {...p} x={60} y={200} w={560} h={600} city frame="#EEF2F6" />
+		<WallClock x={860} y={300} t={p.t} hour={p.time === 'night' ? 11 : 8.5} />
+		{/* bảng trắng */}
+		<rect x={700} y={430} width={330} height={260} fill="#FFFFFF" stroke={INK} strokeWidth={6} />
+		<path d="M 730,620 L 790,560 L 850,600 L 930,500 L 1000,470" stroke="#D93A3A" strokeWidth={8} fill="none" strokeLinecap="round" />
+		<text x={865} y={475} fontSize={36} fontWeight={800} textAnchor="middle" fill="#2E5E9E" style={{fontFamily: 'sans-serif'}}>DEADLINE!</text>
+		{/* bàn làm việc phía sau */}
+		<rect x={40} y={930} width={620} height={30} fill="#A9744A" stroke={INK} strokeWidth={6} />
+		<rect x={70} y={960} width={24} height={190} fill="#7A5232" />
+		<rect x={606} y={960} width={24} height={190} fill="#7A5232" />
+		<rect x={230} y={760} width={250} height={160} rx={10} fill="#2B2F3A" stroke={INK} strokeWidth={6} />
+		<rect x={248} y={776} width={214} height={126} fill={p.time === 'night' ? '#3B6FB5' : '#6FA8E0'} />
+		<rect x={340} y={918} width={30} height={14} fill="#2B2F3A" />
+		<text x={560} y={880} fontSize={70} textAnchor="middle" dominantBaseline="central" style={{fontFamily: '"Noto Color Emoji", sans-serif'}}>☕</text>
+		<Plant x={960} y={1110} s={1.1} t={p.t} />
+	</g>
+);
+
+const PhongNgu: React.FC<P> = (p) => (
+	<g>
+		<Wall color={p.time === 'night' ? '#4A4E7A' : '#C9D7F2'} floor="#A8754B" top={1150} />
+		<WindowView {...p} x={600} y={260} w={380} h={460} frame="#E8E4F5" />
+		{/* giường */}
+		<rect x={-40} y={880} width={520} height={60} rx={20} fill="#7A5232" stroke={INK} strokeWidth={6} />
+		<rect x={-40} y={940} width={520} height={170} rx={16} fill="#F2F2F8" stroke={INK} strokeWidth={6} />
+		<rect x={-40} y={990} width={520} height={120} rx={16} fill="#7FA8E0" stroke={INK} strokeWidth={6} />
+		<ellipse cx={90} cy={950} rx={90} ry={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+		<rect x={-40} y={1110} width={520} height={40} fill="#7A5232" stroke={INK} strokeWidth={6} />
+		{/* tủ đầu giường + đèn */}
+		<rect x={520} y={980} width={140} height={170} fill="#9C6B43" stroke={INK} strokeWidth={6} />
+		<path d="M 560,900 L 620,900 L 640,960 L 540,960 Z" fill="#FFE08A" stroke={INK} strokeWidth={5} />
+		<rect x={584} y={960} width={12} height={22} fill={INK} />
+		{p.time === 'night' ? <circle cx={590} cy={930} r={150} fill="#FFE9A0" opacity={0.18} /> : null}
+	</g>
+);
+
+const PhongKhach: React.FC<P> = (p) => (
+	<g>
+		<Wall color="#F6E7B8" floor="#E3D6C2" floorLine="#C9B89F" tiles top={1150} />
+		<WindowView {...p} x={90} y={300} w={380} h={440} frame="#FFFFFF" />
+		<WallClock x={800} y={330} t={p.t} hour={6.75} />
+		{/* tủ + TV */}
+		<rect x={600} y={930} width={420} height={220} fill="#B07A4A" stroke={INK} strokeWidth={6} />
+		<path d="M 810,930 L 810,1150" stroke={INK} strokeWidth={5} />
+		<circle cx={790} cy={1040} r={8} fill={INK} />
+		<circle cx={830} cy={1040} r={8} fill={INK} />
+		<rect x={640} y={640} width={340} height={230} rx={12} fill="#2B2F3A" stroke={INK} strokeWidth={7} />
+		<rect x={660} y={658} width={300} height={190} fill={p.time === 'night' ? '#2C5F9E' : '#3E8E5A'} />
+		<circle cx={810} cy={752} r={34} fill="#FFFFFF" opacity={0.85} />
+		<rect x={790} y={870} width={40} height={60} fill="#2B2F3A" />
+		{/* ghế sofa phía trái */}
+		<rect x={20} y={900} width={440} height={130} rx={40} fill="#5C8D9E" stroke={INK} strokeWidth={6} />
+		<rect x={0} y={1000} width={480} height={150} rx={30} fill="#4E7C8C" stroke={INK} strokeWidth={6} />
+		<Plant x={540} y={1120} s={0.8} t={p.t} />
+	</g>
+);
+
 /** Lớp nền (sau nhân vật). */
 export const SetBack: React.FC<P & {name: string}> = ({name, ...p}) => {
 	switch (name) {
@@ -486,6 +659,14 @@ export const SetBack: React.FC<P & {name: string}> = ({name, ...p}) => {
 			return <Dao {...p} />;
 		case 'bien':
 			return <Bien {...p} />;
+		case 'ban-an':
+			return <BanAn {...p} />;
+		case 'van-phong':
+			return <VanPhong {...p} />;
+		case 'phong-ngu':
+			return <PhongNgu {...p} />;
+		case 'phong-khach':
+			return <PhongKhach {...p} />;
 		case 'lang-que':
 		default:
 			return <LangQue {...p} />;

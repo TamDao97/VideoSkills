@@ -1,0 +1,124 @@
+# Kênh hoạt hình "Đồ Ăn Biết Nói" — một trong 5 kênh thử nghiệm song song (15/12/2026).
+name: Đồ Ăn Biết Nói
+formats:
+- hoat-hinh
+niche: Món ăn Việt có mặt, có tính cách, cãi nhau và kể chuyện về bữa ăn, ẩm thực, thói quen ăn uống của người Việt
+audience: Người trẻ 16–35 mê ăn uống, dân văn phòng, học sinh sinh viên
+tone: Lầy lội, đấu khẩu vui giữa các món; mỗi món đúng chất (bún bò nói giọng Huế, ông Phin chậm rãi triết lý); câu chốt bất ngờ; kết bằng câu hỏi để người xem 'bênh' món mình thích.
+duration:
+- 35
+- 90
+voice:
+  name: Ngọc Huyền
+  rate: 5
+visual:
+  source: none
+  style: ''
+theme:
+  font: Baloo 2
+  primary: '#FFB703'
+  secondary: '#E63946'
+  background: '#2B1D16'
+  text: '#FFFFFF'
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: '@doanbietnoi'
+hashtags:
+- '#doanbietnoi'
+- '#doanviet'
+- '#hoathinh'
+- '#hai'
+affiliate: false
+video_name: "{topic}"
+cta: Theo dõi Đồ Ăn Biết Nói để xem món nào cãi thắng nha!
+notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song song 2–3 tuần, so số liệu rồi dồn sức cho kênh hút view nhất.
+
+  Định dạng hoat-hinh (skill video-hoat-hinh). Dàn nhân vật cố định nằm ở mục `characters` bên dưới — script.json chỉ cần
+
+  dùng id nhân vật trong cast/speaker; nhân vật mới chỉ xuất hiện một tập thì khai báo trong script.json.
+
+  Mỗi tập 40–70 giây, mở bằng tình huống gây cười ngay 3 giây đầu, có câu chốt bất ngờ, kết bằng câu hỏi kéo bình luận.
+
+  Không làm lại nhân vật/truyện có bản quyền (phim, kênh khác), không chế giễu người thật / vùng miền.
+
+  script.json: `topic` = "Tập N - tên tập" (đặt tên thư mục xuất bản).
+
+  Ý tưởng tập tiếp theo: Phở vs bún bò ai ngon hơn · Trà sữa đi ''date'' cà phê · Bánh mì kể chuyện bị ăn trên xe máy · Mì tôm cuối tháng là cứu tinh · Món ăn ngày Tết họp mặt · Cơm tấm đêm khuya
+
+  mau_da_hoc: []'
+characters:
+  pho:
+    kind: food
+    food: pho
+    name: Anh Phở
+    voice:
+      name: Phạm Tuyên
+      rate: 0
+    role: lão làng, hay khoe “món quốc dân”
+  bunbo:
+    kind: food
+    food: bun-bo
+    name: Chị Bún Bò
+    voice:
+      name: Ngọc Trân
+      rate: 5
+    role: gốc Huế, cay và nóng tính
+  mi:
+    kind: food
+    food: banh-mi
+    name: Bé Mì
+    voice:
+      name: Thanh Bình
+      rate: 20
+      pitch: 25
+    role: lúc nào cũng vội, bị ăn trên xe máy
+  trasua:
+    kind: food
+    food: tra-sua
+    name: Trà Sữa
+    voice:
+      name: Trúc Ly
+      rate: 5
+      pitch: 15
+    role: mê sống ảo, check-in mọi nơi
+  phin:
+    kind: food
+    food: ca-phe
+    name: Ông Phin
+    voice:
+      name: Đức Trí
+      rate: 0
+    role: cà phê sữa đá, chậm rãi, hay triết lý
+brand:
+  tagline: Món Việt cãi nhau, bạn đứng về phe nào?
+  bg:
+  - '#FFE7B8'
+  - '#FFB703'
+  accent: '#E63946'
+  deco:
+  - 🌶️
+  - 🥢
+  - 🍋
+  - 🧋
+  avatar:
+    who: pho
+    mood: happy
+    cy: -205
+    zoom: 2.25
+  cast:
+  - who: pho
+    mood: smug
+    scale: 0.62
+  - who: bunbo
+    mood: angry
+    scale: 0.62
+  - who: mi
+    mood: happy
+    scale: 0.56
+  - who: trasua
+    mood: love
+    scale: 0.5
+  - who: phin
+    mood: neutral
+    scale: 0.52

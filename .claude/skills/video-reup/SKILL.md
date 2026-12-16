@@ -46,7 +46,7 @@ Tùy chọn: `cover_text` (chữ ảnh bìa, `|` ngắt dòng; mặc định = h
 `vs reup review <dự án> [...]` — lồng tiếng thì **tạo giọng thật và đo tốc độ**: `⚠ đọc vội 1.25×` / `⚠ QUÁ DÀI` → **tự rút gọn các câu đó rồi chạy lại review cho tới khi sạch**, sau đó mới gửi người dùng: kiểu (lồng tiếng/vietsub + lý do), giọng nhân vật, hook, tiêu đề, caption, nguồn, và lời gốc → lời Việt từng câu. **Dừng chờ duyệt.** Nhiều video: gửi duyệt cả lô một lần.
 
 ### 7. Dựng + soát
-`vs reup build <dự án> [...]` (chạy nền; video 1 phút ≈ 1–2 phút) → `xuat-ban/<ngày>/` (mp4 + jpg + txt), `qa.jpg` trong dự án.
+`vs reup build <dự án> [...]` (chạy nền; video 1 phút ≈ 1–2 phút) → `xuat-ban/<Tên kênh>/<ngày đăng> - <tên>/` (mp4 + jpg + txt), `qa.jpg` trong dự án.
 Soát bằng mắt `qa.jpg` + ảnh bìa: phụ đề gốc đã che hết, phụ đề Việt không đè mặt/chữ quan trọng, hook dễ đọc, thẻ xem tiếp (nếu có). Lỗi thường gặp:
 - Dò sai dải phụ đề gốc / video không có phụ đề gốc mà vẫn bị làm mờ → `cover_band` trong meta.json (hoặc xóa `textband.json` để dò lại) → build lại. Giọng đọc + tách giọng đã lưu, build lại nhanh.
 - Sửa lời → sửa `vi.json` → review → build lại.

@@ -35,6 +35,7 @@ music: ""                               # file trong assets/music/ (nhạc khôn
 music_volume: 0.12
 hashtags: ["#xuhuong"]                  # hashtag cố định, tự thêm vào mọi caption
 affiliate: true                 # có gắn link bán hàng (giỏ hàng/bình luận)? false → mô tả tự bỏ câu "Link … giỏ hàng"
+video_name: ""                  # mẫu tên thư mục + file video khi xuất bản, vd. "{book} - {topic}" (script.json có trường book + topic); để trống = tên dự án
 cta: "Theo dõi kênh để xem thêm nhé!"   # câu kêu gọi cuối caption
 
 reup:                                   # tùy chọn riêng cho video reup (phụ đề dùng kiểu `captions` + màu/font ở mục theme)

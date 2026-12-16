@@ -30,6 +30,7 @@ music: ""                       # đặt nhạc piano/lofi không bản quyền 
 music_volume: 0.12
 hashtags: ["#tramdoc", "#sachhay", "#trietlysong", "#docsach"]
 affiliate: false                # chưa gắn link bán sách → mô tả không có câu "Link sách ở giỏ hàng / bình luận". Đổi thành true khi đã có link
+video_name: "{book} - {topic}"   # tên thư mục + file video khi xuất bản, vd. "Nhà giả kim - Bản dài" (script.json cần trường book + topic)
 cta: "Theo dõi Trạm Đọc để mỗi ngày dừng chân với một trang sách nhé!"
 
 notes: |
@@ -43,6 +44,7 @@ notes: |
   - Không hứa hẹn sách "chữa trầm cảm", "đổi đời", "giàu nhanh". Không chọn sách y học/thuốc để bán.
   - Ảnh AI: không vẽ chân dung tác giả thật, không vẽ bìa sách thật/logo nhà xuất bản (chữ rác) — vẽ khung cảnh, ẩn dụ.
   - Ảnh bìa video: tên sách/ý chính, chữ to dễ đọc.
+  - NHIỀU VIDEO CÙNG MỘT SÁCH (rút kinh nghiệm 15/12/2026): câu mở đầu + cảnh đầu phải khác hẳn nhau (đừng cùng mở "Tên sách, của tác giả…" + cùng hình) — video ý lẻ nên vào thẳng tình huống, tên sách để sau; khi xếp lịch, hai video cùng sách cách nhau ≥ 1 ngày.
   - PHONG CÁCH ĐÃ CHỐT (13/12/2026, người dùng chọn sau khi xem 3 bản thử A/B/C): A "Trang sách lúc khuya" (look: cinema).
     Mỗi câu một ảnh điện ảnh ấm (người nhìn từ phía sau, cửa sổ mưa, đèn bàn, cánh đồng hoàng hôn…), đổi cảnh 4–6 giây.
     Cảnh trích dẫn (quote) và cảnh câu hỏi cuối (text) cũng cho visual (không người) để làm nền mờ — không để nền trơn.

@@ -4,13 +4,14 @@ import re
 from pathlib import Path
 
 from . import profile as profile_mod
+from . import tts
 from .tts import syllables_per_sec
 
 FORMATS = ("ke-chuyen", "motion", "hoat-hinh")
 LAYOUTS = ("image", "video", "text", "title", "list", "stat", "quote", "points", "cartoon")
 # Hoạt hình: phông nền, loại nhân vật, cảm xúc, động tác (khớp với studio/src/cartoon)
-SETS = ("lang-que", "dong-co", "rung", "nha-giau", "cuoi", "cung-dinh", "thuyen", "bung-ca", "dao", "bien")
-KINDS = ("chibi", "coconut", "emoji")
+SETS = ("lang-que", "dong-co", "rung", "nha-giau", "cuoi", "cung-dinh", "thuyen", "bung-ca", "dao", "bien", "ban-an", "van-phong", "phong-ngu", "phong-khach")
+KINDS = ("chibi", "coconut", "emoji", "food")
 MOODS = {"neutral": "bình thường", "happy": "vui", "sad": "buồn", "cry": "khóc", "angry": "giận", "surprised": "ngạc nhiên",
          "smug": "vênh váo", "love": "mê tít", "worried": "lo lắng", "sleepy": "buồn ngủ"}
 ACTIONS = {"idle": "đứng", "walk": "đi", "hop": "nhảy", "bounce": "nhún", "shake": "giậm dọa", "tremble": "run",
@@ -29,9 +30,27 @@ def load(project: Path) -> dict:
     if not p.exists():
         raise SystemExit(f"Không thấy {p}")
     try:
-        return json.loads(p.read_text("utf-8"))
+        script = json.loads(p.read_text("utf-8"))
     except json.JSONDecodeError as e:
         raise SystemExit(f"script.json lỗi cú pháp JSON: {e}")
+    return with_channel_characters(script)
+
+
+def with_channel_characters(script: dict) -> dict:
+    """Dàn nhân vật cố định của kênh (mục `characters` trong kenh/<slug>.yaml) + nhân vật riêng của tập.
+    Cùng id → thông số trong script.json ghi đè từng trường (vd. đổi áo cho một tập)."""
+    try:
+        base = profile_mod.load(script.get("channel", "")).get("characters") or {}
+    except SystemExit:
+        base = {}
+    if not base:
+        return script
+    own = script.get("characters") or {}
+    merged = {cid: {**(base.get(cid) or {}), **(own.get(cid) or {})} for cid in {**base, **own}}
+    for cid, c in merged.items():
+        if (base.get(cid) or {}).get("voice") and (own.get(cid) or {}).get("voice"):
+            c["voice"] = {**base[cid]["voice"], **own[cid]["voice"]}
+    return {**script, "characters": merged}
 
 
 def scene_layout(sc: dict, fmt: str) -> str:
@@ -88,8 +107,8 @@ def validate(script: dict) -> tuple[list[str], list[str]]:
         if (ch or {}).get("kind", "chibi") not in KINDS:
             errs.append(f"nhân vật {cid}: kind phải là {', '.join(KINDS)}")
         v = (ch or {}).get("voice") or {}
-        if v.get("name") and not str(v["name"]).startswith("vi-VN-"):
-            warns.append(f"nhân vật {cid}: giọng {v['name']} không phải giọng tiếng Việt")
+        if v.get("name") and v["name"] not in tts.VOICES and not tts.clone_file(v["name"]):
+            warns.append(f"nhân vật {cid}: giọng {v["name"]} không có trong danh sách (vs voices)")
         if abs(int(v.get("pitch", 0))) > 60:
             warns.append(f"nhân vật {cid}: pitch {v.get('pitch')}Hz quá xa — giọng dễ méo (nên trong ±50)")
     for i, sc in enumerate(scenes, 1):

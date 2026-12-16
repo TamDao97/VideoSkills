@@ -1,0 +1,130 @@
+# Kênh hoạt hình "Thành Ngữ Hoạt Hình" — một trong 5 kênh thử nghiệm song song (15/12/2026).
+name: Thành Ngữ Hoạt Hình
+formats:
+- hoat-hinh
+niche: Diễn thành ngữ, tục ngữ, truyện ngụ ngôn Việt Nam bằng hoạt hình vui, giải nghĩa ngắn gọn cuối video
+audience: Học sinh, phụ huynh xem cùng con, người lớn thích tiếng Việt
+tone: Kể vui, dễ hiểu; giữ đúng nghĩa thành ngữ và cốt truyện ngụ ngôn gốc (kiểm chứng, ghi nguồn); cuối video giải nghĩa 1–2 câu + hỏi 'muốn xem thành ngữ nào tiếp theo'.
+duration:
+- 35
+- 90
+voice:
+  name: Quỳnh Anh
+  rate: 5
+visual:
+  source: none
+  style: ''
+theme:
+  font: Baloo 2
+  primary: '#80ED99'
+  secondary: '#FFD23F'
+  background: '#1D3A2F'
+  text: '#FFFFFF'
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: '@thanhngu.hoathinh'
+hashtags:
+- '#thanhngu'
+- '#tucngu'
+- '#ngungon'
+- '#hoathinh'
+affiliate: false
+video_name: "{topic}"
+cta: Theo dõi Thành Ngữ Hoạt Hình để mỗi ngày hiểu thêm một câu thành ngữ nhé!
+notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song song 2–3 tuần, so số liệu rồi dồn sức cho kênh hút view nhất.
+
+  Định dạng hoat-hinh (skill video-hoat-hinh). Dàn nhân vật cố định nằm ở mục `characters` bên dưới — script.json chỉ cần
+
+  dùng id nhân vật trong cast/speaker; nhân vật mới chỉ xuất hiện một tập thì khai báo trong script.json.
+
+  Mỗi tập 40–70 giây, mở bằng tình huống gây cười ngay 3 giây đầu, có câu chốt bất ngờ, kết bằng câu hỏi kéo bình luận.
+
+  Không làm lại nhân vật/truyện có bản quyền (phim, kênh khác), không chế giễu người thật / vùng miền.
+
+  script.json: `topic` = "Tập N - tên tập" (đặt tên thư mục xuất bản).
+
+  Ý tưởng tập tiếp theo: Ếch ngồi đáy giếng · Thầy bói xem voi · Ném đá giấu tay · Nước đến chân mới nhảy · Mất bò mới lo làm chuồng · Treo đầu dê bán thịt chó
+
+  mau_da_hoc: []'
+characters:
+  tho:
+    kind: chibi
+    name: Anh thợ mộc
+    gender: m
+    outfit: '#8A6A4A'
+    outfit2: '#E9DFC8'
+    trim: '#5A3E2A'
+    hat: non-la
+    voice:
+      name: Hải Đăng
+      rate: 5
+    role: anh thợ mộc, ai nói gì cũng nghe
+  cu:
+    kind: chibi
+    name: Ông cụ
+    gender: m
+    age: old
+    outfit: '#6B6F7A'
+    outfit2: '#E9DFC8'
+    beard: full
+    cane: true
+    hat: khan-xep
+    voice:
+      name: Thiền Tâm Đức
+      rate: 10
+    role: ông cụ hiền, hay khuyên
+  co:
+    kind: chibi
+    name: Cô bán hàng
+    gender: f
+    hair_style: long
+    outfit: '#4F8FCB'
+    outfit2: '#F4EFE4'
+    hat: non-la
+    voice:
+      name: Ngọc Huyền
+      rate: 5
+    role: cô bán hàng nhanh nhảu
+  chem:
+    kind: chibi
+    name: Anh Chém Gió
+    gender: m
+    outfit: '#C0392B'
+    outfit2: '#F2C14E'
+    hair_style: topknot
+    beard: goatee
+    voice:
+      name: Adam bựa
+      rate: 5
+    role: chuyên “chém gió”, vênh váo
+brand:
+  tagline: Mỗi ngày hiểu thêm một câu thành ngữ
+  bg:
+  - '#E2F9D8'
+  - '#80ED99'
+  accent: '#2D6A4F'
+  deco:
+  - 🐸
+  - 🐘
+  - 📜
+  - 🪵
+  avatar:
+    who: cu
+    mood: happy
+    cy: -430
+    zoom: 1.65
+  cast:
+  - who: cu
+    mood: happy
+    scale: 0.58
+  - who: tho
+    mood: happy
+    scale: 0.58
+    hold: 🪓
+  - who: co
+    mood: happy
+    scale: 0.58
+  - who: chem
+    mood: smug
+    scale: 0.58

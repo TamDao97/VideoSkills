@@ -52,6 +52,7 @@ Trường `hook` (chữ to trên màn hình vài giây đầu) ≤ 50 ký tự, 
   "hook": "Chữ to vài giây đầu (≤ 50 ký tự)",
   "cover_text": "Chữ trên ảnh bìa|dùng | để xuống dòng",   // tùy chọn, mặc định = hook
   "caption": "Mô tả 1–2 câu, kết bằng câu hỏi",
+  "book": "Nhà giả kim", "topic": "Bản dài",   // kênh có mẫu video_name (vd. "{book} - {topic}") → tên thư mục + file video khi xuất bản; topic ngắn 2–5 chữ
   "pin_comment": "Câu hỏi cuối video + 1 câu trả lời mẫu ngắn của kênh",   // bình luận kênh tự đăng rồi ghim → binh-luan-ghim.txt
   "hashtags": ["#chude1", "#chude2"],      // hashtag riêng của video (hashtag cố định của kênh tự thêm)
   "sources": ["https://… nguồn kiểm chứng"],

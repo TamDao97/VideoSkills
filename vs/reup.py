@@ -853,7 +853,8 @@ def caption_texts(project: Path) -> dict:
 
 def publish(project: Path) -> dict:
     from .build import post_folder, write_post
-    return write_post(post_folder(project), project / "render.mp4", project / "cover.jpg", caption_texts(project))
+    prof = profile_mod.load(_job(project)["channel"])
+    return write_post(post_folder(project, "", prof), project / "render.mp4", project / "cover.jpg", caption_texts(project))
 
 
 def build(project: Path, log=print) -> dict:

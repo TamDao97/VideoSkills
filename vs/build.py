@@ -225,22 +225,83 @@ def caption_texts(script: dict, prof: dict) -> dict:
     return t
 
 
-POST_FILES = {"video": "video.mp4", "cover": "anh-bia.jpg", "facebook": "mo-ta-facebook.txt",
+POST_FILES = {"video": "video.mp4", "cover": "anh-bia-video.jpg", "facebook": "mo-ta-facebook.txt",
               "tiktok": "mo-ta-tiktok.txt", "pin": "binh-luan-ghim.txt"}
 
 
-def post_folder(project: Path) -> Path:
-    """xuat-ban/<ngày>/<tên dự án bỏ ngày ở đầu>/ — mỗi video một thư mục riêng."""
-    name = re.sub(r"^\d{4}-\d{2}-\d{2}_", "", project.name)
-    return OUT_ROOT / time.strftime("%Y-%m-%d") / name
+def video_name(script: dict, prof: dict) -> str:
+    """Tên video theo mẫu `video_name` của kênh (vd. "{book} - {topic}" → "Nhà giả kim - Bản dài").
+    {book} = trường `book` của script.json, {topic} = trường `topic` (thiếu → tiêu đề trước dấu "|"), {channel} = tên kênh.
+    Kênh không có mẫu hoặc script thiếu `book` → rỗng (dùng tên dự án như cũ)."""
+    tpl = (prof.get("video_name") or "").strip()
+    book = (script.get("book") or "").strip()
+    if not tpl or ("{book}" in tpl and not book):
+        return ""
+    topic = (script.get("topic") or script.get("title", "").split("|")[0]).strip()
+    name = tpl.format(book=book, topic=topic, title=script.get("title", "").split("|")[0].strip(), channel=prof.get("name", ""))
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", name)  # ký tự Windows không cho đặt tên
+    return re.sub(r"\s+", " ", name).strip(" .")
 
 
-def write_post(folder: Path, render: Path, cover: Path, texts: dict) -> dict:
-    """Ghi bộ đăng bài: video.mp4, anh-bia.jpg, mo-ta-facebook.txt, mo-ta-tiktok.txt, binh-luan-ghim.txt."""
+ASSET_DIR = "00 - Ảnh kênh"  # trong thư mục kênh: ảnh đại diện, ảnh bìa Page, ảnh dàn nhân vật
+_DATED = re.compile(r"^(\d{4}-\d{2}-\d{2}) - (.+)$")
+
+
+def safe_name(s: str) -> str:
+    s = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s or "")
+    return re.sub(r"\s+", " ", s).strip(" .")
+
+
+def channel_dir(prof: dict) -> Path:
+    """xuat-ban/<Tên kênh>/ — mỗi kênh một thư mục."""
+    return OUT_ROOT / (safe_name(prof.get("name") or prof.get("slug") or "Kênh khác") or "Kênh khác")
+
+
+def post_date(project: Path, ch: Path, name: str, script: dict | None = None) -> str:
+    """Ngày đăng của video (YYYY-MM-DD) — quyết định vị trí trong lộ trình của kênh.
+    Ưu tiên: `post_date` trong script.json → ngày đã gán lần trước (projects/<dự án>/post.json)
+    → ngày trống kế tiếp của kênh (sau video xếp lịch muộn nhất, không sớm hơn hôm nay). Ghi lại vào post.json."""
+    import datetime as dt
+
+    rec = project / "post.json"
+    saved = json.loads(rec.read_text("utf-8")) if rec.exists() else {}
+    date = (script or {}).get("post_date") or saved.get("post_date")
+    if not date:
+        taken = sorted(m.group(1) for d in (ch.iterdir() if ch.exists() else []) if d.is_dir()
+                       and (m := _DATED.match(d.name)) and m.group(2) != name)
+        today = dt.date.today()
+        nxt = dt.date.fromisoformat(taken[-1]) + dt.timedelta(days=1) if taken else today
+        date = max(nxt, today).isoformat()
+    rec.write_text(json.dumps({**saved, "post_date": date}, ensure_ascii=False, indent=1), "utf-8")
+    return date
+
+
+def post_folder(project: Path, name: str = "", prof: dict | None = None, script: dict | None = None) -> Path:
+    """xuat-ban/<Tên kênh>/<ngày đăng> - <tên video>/ — mỗi kênh một thư mục, video xếp theo lộ trình đăng.
+    Dựng lại cùng video → dùng lại ngày cũ; đổi ngày (post_date) → chuyển thư mục cũ sang ngày mới."""
+    name = safe_name(name or re.sub(r"^\d{4}-\d{2}-\d{2}_", "", project.name))
+    ch = channel_dir(prof or {})
+    date = post_date(project, ch, name, script)
+    folder = ch / f"{date} - {name}"
+    if ch.exists() and not folder.exists():
+        for d in ch.iterdir():
+            m = _DATED.match(d.name)
+            if d.is_dir() and m and m.group(2) == name:
+                d.rename(folder)
+                break
+    return folder
+
+
+def write_post(folder: Path, render: Path, cover: Path, texts: dict, name: str = "") -> dict:
+    """Ghi bộ đăng bài: <tên video>.mp4 (không có tên → video.mp4), anh-bia-video.jpg, mo-ta-facebook.txt,
+    mo-ta-tiktok.txt, binh-luan-ghim.txt."""
     folder.mkdir(parents=True, exist_ok=True)
     out = {"folder": str(folder)}
-    shutil.copy2(render, folder / POST_FILES["video"])
-    out["video"] = str(folder / POST_FILES["video"])
+    for old in [*folder.glob("*.mp4"), folder / "anh-bia.jpg"]:  # dựng lại → bỏ bản cũ (kể cả tên cũ)
+        old.unlink(missing_ok=True)
+    vid = folder / (f"{name}.mp4" if name else POST_FILES["video"])
+    shutil.copy2(render, vid)
+    out["video"] = str(vid)
     if cover.exists():
         shutil.copy2(cover, folder / POST_FILES["cover"])
         out["cover"] = str(folder / POST_FILES["cover"])
@@ -253,10 +314,12 @@ def write_post(folder: Path, render: Path, cover: Path, texts: dict) -> dict:
 
 
 def publish(project: Path, log=print) -> dict:
-    """Bộ đăng bài vào xuat-ban/<ngày>/<tên video>/ (video, ảnh bìa, mô tả Facebook/TikTok, bình luận ghim)."""
+    """Bộ đăng bài vào xuat-ban/<Tên kênh>/<ngày đăng> - <tên video>/ (video, ảnh bìa, mô tả Facebook/TikTok, bình luận ghim)."""
     script = script_mod.load(project)
     prof = profile_mod.load(script["channel"])
-    return write_post(post_folder(project), project / "render.mp4", project / "cover.jpg", caption_texts(script, prof))
+    name = video_name(script, prof)
+    return write_post(post_folder(project, name, prof, script), project / "render.mp4", project / "cover.jpg",
+                      caption_texts(script, prof), name)
 
 
 def release_models():
