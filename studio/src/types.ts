@@ -1,7 +1,7 @@
 export type Word = {text: string; start: number; end: number};
 export type Chunk = {start: number; end: number; words: Word[]};
 export type Media = {type: 'image' | 'video'; src: string; duration?: number};
-export type Layout = 'image' | 'video' | 'text' | 'title' | 'list' | 'stat' | 'quote' | 'points' | 'cartoon' | 'reup';
+export type Layout = 'image' | 'video' | 'text' | 'title' | 'list' | 'stat' | 'quote' | 'points' | 'cartoon' | 'explain' | 'reup';
 
 export type Scene = {
 	index: number;
@@ -33,6 +33,16 @@ export type Scene = {
 	speaker?: string | null;
 	iris_in?: boolean;
 	iris_out?: boolean;
+	// khoa học (layout explain): hình minh họa riêng của tập + máy quay liền mạch
+	art?: string;
+	shot?: string;
+	beats?: Record<string, number>;
+	cam?: [number, number, number]; // x, y (toạ độ thế giới ở tâm khung), zoom
+	cam_to?: [number, number, number];
+	cam_from?: [number, number, number];
+	cam_dur?: number;
+	tone?: string; // màu nhãn: info | bad | good | ask
+	board?: string; // bảng chữ dưới (kêu gọi bình luận)
 };
 
 export type Mood = 'neutral' | 'happy' | 'sad' | 'cry' | 'angry' | 'surprised' | 'smug' | 'love' | 'worried' | 'sleepy';

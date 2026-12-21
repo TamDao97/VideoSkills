@@ -33,6 +33,32 @@ def _find_asset(name: str, base: Path) -> Path | None:
     return next((c for c in cands if c.is_file()), None)
 
 
+MUSIC_EXT = {".mp3", ".wav", ".m4a", ".ogg"}
+
+
+def _pick_music(name, project_name: str, total: float) -> Path | None:
+    """Nhạc nền: một file, một danh sách file, hoặc một thư mục trong assets/music/ (vd. "tram-doc/").
+    Nhiều bài → xoay vòng theo tên dự án (dựng lại vẫn ra đúng bài cũ), ưu tiên bài dài hơn video để khỏi lặp."""
+    import zlib
+
+    names = name if isinstance(name, list) else [name]
+    cands = []
+    for n in names:
+        p = _find_asset(str(n), MUSIC)
+        if p:
+            cands.append(p)
+            continue
+        d = MUSIC / str(n)
+        if d.is_dir():
+            cands += sorted(f for f in d.iterdir() if f.suffix.lower() in MUSIC_EXT)
+    if len(cands) <= 1:
+        return cands[0] if cands else None
+    lens = {c: visuals.probe_duration(c) for c in cands}
+    long_enough = [c for c in cands if lens[c] >= total + 2]
+    pool = long_enough or [max(cands, key=lens.get)]
+    return pool[zlib.crc32(project_name.encode("utf-8")) % len(pool)]
+
+
 def _voice_and_timeline(project: Path, script: dict, prof: dict, log) -> tuple[list[dict], float]:
     fmt = script["format"]
     voice = {**prof["voice"], **(script.get("voice") or {})}
@@ -94,7 +120,7 @@ def make_props(project: Path, log=print) -> dict:
 
     # Hình minh họa
     style = script.get("style") or prof["visual"].get("style", "")
-    media_dir, used = project / "media", set()
+    media_dir, used = project / "media", visuals.blocked()
     scenes_out = []
     for sc, item in zip(script["scenes"], timeline):
         m = visuals.resolve(sc, item["index"], media_dir, style, used, log)
@@ -114,7 +140,15 @@ def make_props(project: Path, log=print) -> dict:
             item["fx"] = [dict(f) if isinstance(f, dict) else {"name": f} for f in sc.get("fx") or []]
             item["sfx"] = [dict(x) for x in sc.get("sfx") or []]
             cartoon.resolve_times(item, log)
+        if item["layout"] == "explain":
+            for key in ("art", "shot", "beats", "cam", "cam_to", "cam_dur", "cut", "tone", "board"):
+                v = sc.get(key, script.get(key) if key == "art" else None)
+                if v not in (None, "", []):
+                    item[key] = copy.deepcopy(v)
+            item["sfx"] = [dict(x) for x in sc.get("sfx") or []]
+            cartoon.resolve_times(item, log)
         scenes_out.append(item)
+    cartoon.link_cameras(scenes_out)
     chars = cartoon.prepare(script, scenes_out)
     n_sfx = cartoon.add_sfx(project / "audio" / "voice.wav", script, scenes_out)
     if n_sfx:
@@ -123,7 +157,7 @@ def make_props(project: Path, log=print) -> dict:
     # Nhạc nền + logo (chép vào thư mục dự án để Remotion đọc được)
     music = None
     mname = script.get("music", prof.get("music") or "")
-    mp = _find_asset(mname, MUSIC) if mname and mname != "none" else None
+    mp = _pick_music(mname, project.name, total) if mname and mname != "none" else None
     if mname and mname != "none" and not mp:
         log(f"⚠ Không thấy file nhạc '{mname}' trong assets/music → bỏ qua nhạc nền")
     if mp:
@@ -200,7 +234,8 @@ def _tags(extra: list, prof: dict) -> list[str]:
 
 
 def platform_texts(title: str, caption: str, prof: dict, tags: list[str], credit: str = "") -> dict:
-    """Hai bản mô tả để dán khi đăng: Facebook (đầy đủ, chia đoạn) và TikTok (ngắn, 5 hashtag).
+    """Các bản mô tả để dán khi đăng: Facebook (đầy đủ, chia đoạn), TikTok (ngắn, 5 hashtag),
+    YouTube Shorts (tiêu đề ≤ 100 ký tự + mô tả; 3 hashtag đầu hiện trên tiêu đề, luôn có #Shorts).
     Kênh chưa gắn link bán hàng (affiliate: false) → bỏ câu "Link sách ở giỏ hàng / bình luận"."""
     title, caption = (title or "").strip(), (caption or "").strip()
     sents = [x.strip() for x in re.split(r"(?<=[.!?…])(?<!\b[A-ZĐ]\.)\s+", caption) if x.strip()]
@@ -215,8 +250,14 @@ def platform_texts(title: str, caption: str, prof: dict, tags: list[str], credit
     book_short = re.sub(r"^📚\s*(Sách:\s*)?", "📚 ", book).rstrip(".") + "." if book else ""
     tt_line = "\n".join(x for x in (short, book_short, question) if x) or caption
     tt = [tt_line, " ".join(tags[:5]), credit]
+    yt_title = short if len(short) <= 91 else short[:90].rsplit(" ", 1)[0] + "…"
+    yt_tags = [t for t in tags if t.lower() != "#shorts"][:4] + ["#Shorts"]
+    yt_cta = re.sub(r"^(Theo dõi|Follow)\b", "Đăng ký", cta)  # YouTube gọi là "Đăng ký"
+    yt_desc = [body, book, question, yt_cta, credit, " ".join(yt_tags)]
+    yt = ("TIÊU ĐỀ (dán vào ô Tiêu đề):\n" + yt_title + " #Shorts\n\n"
+          "MÔ TẢ (dán vào ô Mô tả):\n" + "\n\n".join(x for x in yt_desc if x) + "\n")
     return {"facebook": "\n\n".join(x for x in fb if x) + "\n", "tiktok": "\n\n".join(x for x in tt if x) + "\n",
-            "pin": question}
+            "youtube": yt, "pin": question}
 
 
 def caption_texts(script: dict, prof: dict) -> dict:
@@ -226,7 +267,7 @@ def caption_texts(script: dict, prof: dict) -> dict:
 
 
 POST_FILES = {"video": "video.mp4", "cover": "anh-bia-video.jpg", "facebook": "mo-ta-facebook.txt",
-              "tiktok": "mo-ta-tiktok.txt", "pin": "binh-luan-ghim.txt"}
+              "tiktok": "mo-ta-tiktok.txt", "youtube": "mo-ta-youtube.txt", "pin": "binh-luan-ghim.txt"}
 
 
 def video_name(script: dict, prof: dict) -> str:
@@ -294,7 +335,7 @@ def post_folder(project: Path, name: str = "", prof: dict | None = None, script:
 
 def write_post(folder: Path, render: Path, cover: Path, texts: dict, name: str = "") -> dict:
     """Ghi bộ đăng bài: <tên video>.mp4 (không có tên → video.mp4), anh-bia-video.jpg, mo-ta-facebook.txt,
-    mo-ta-tiktok.txt, binh-luan-ghim.txt."""
+    mo-ta-tiktok.txt, mo-ta-youtube.txt, binh-luan-ghim.txt."""
     folder.mkdir(parents=True, exist_ok=True)
     out = {"folder": str(folder)}
     for old in [*folder.glob("*.mp4"), folder / "anh-bia.jpg"]:  # dựng lại → bỏ bản cũ (kể cả tên cũ)
@@ -305,7 +346,7 @@ def write_post(folder: Path, render: Path, cover: Path, texts: dict, name: str =
     if cover.exists():
         shutil.copy2(cover, folder / POST_FILES["cover"])
         out["cover"] = str(folder / POST_FILES["cover"])
-    for k in ("facebook", "tiktok", "pin"):
+    for k in ("facebook", "tiktok", "youtube", "pin"):
         txt = (texts.get(k) or "").strip()
         if txt:
             (folder / POST_FILES[k]).write_text(txt + "\n", "utf-8")

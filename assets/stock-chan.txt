@@ -1,0 +1,6 @@
+# Mã ảnh/clip kho KHÔNG tự chọn nữa (mỗi dòng: nguồn:mã  # lý do)
+pixabay:263962  # 2 cô gái đội khăn cầm tờ giấy — lạc đề, đã lặp ở 21/12 và 25/12
+pixabay:263961  # 2 cô gái đội khăn đọc kinh — lạc đề (26/12, 27/12)
+pixabay:388453  # hình Chúa Giê-su bên bàn tiệc — không hợp, dễ phản cảm (bị chọn cho câu "ăn căng bụng")
+pixabay:6991244  # em bé ngồi ghế — lạc đề (bị chọn cho "kitchen window morning light")
+pixabay:186703  # cận cảnh ngón tay — nhìn kỳ (bị chọn cho "holding hands elderly")

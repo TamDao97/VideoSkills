@@ -10,7 +10,7 @@ duration:
 - 90
 voice:
   name: Hải Đăng
-  rate: 5
+  rate: 12
 visual:
   source: none
   style: ''
@@ -50,6 +50,7 @@ notes: 'KÊNH THỬ NGHIỆM (từ 15/12/2026): 5 kênh hoạt hình chạy song
 characters:
   sep:
     kind: chibi
+    hair_style: bald                # chốt 19/12/2026: sếp hói cho dễ nhận ra
     name: Sếp Toàn
     gender: m
     build: fat
@@ -61,10 +62,11 @@ characters:
     beard: mustache
     voice:
       name: Xuân Vĩnh
-      rate: 0
+      rate: 7
     role: thích nhắn “Em ơi” lúc nửa đêm
   minh:
     kind: chibi
+    hair: '#8A5A32'                 # chốt 19/12/2026: tóc nâu
     name: Minh
     gender: m
     build: thin
@@ -74,7 +76,7 @@ characters:
     tie: '#2E5E9E'
     voice:
       name: Quốc Tuấn
-      rate: 5
+      rate: 12
     role: nhân viên mới, hay lo xa
   hang:
     kind: chibi
@@ -88,7 +90,7 @@ characters:
     glasses: '#7A3E9D'
     voice:
       name: Đoan Trang
-      rate: 10
+      rate: 17
     role: kế toán, “trùm” nhắc nộp hóa đơn
   khoa:
     kind: chibi
@@ -101,7 +103,7 @@ characters:
     hair: '#3B2A20'
     voice:
       name: Adam bựa
-      rate: 0
+      rate: 7
     role: “Đã thử tắt đi bật lại chưa?”
 brand:
   tagline: Deadline, họp hành và sếp nhắn lúc nửa đêm

@@ -1,0 +1,42 @@
+# Kênh khoa học "Hóa Ra Là Thế" — người dùng duyệt phong cách video mẫu tập 1 (20/12/2026: "khá ổn", muốn làm thêm kênh này). Tên kênh chưa chốt. Ý tưởng tháng đầu: hoa-ra-la-the-y-tuong.md
+name: "Hóa Ra Là Thế"
+formats: [khoa-hoc]
+niche: "Giải thích hiện tượng, công trình, đồ vật quen thuộc trong đời sống: vì sao… / làm thế nào mà…"
+audience: "Người Việt 16–45 tuổi, tò mò, thích kiến thức ngắn dễ hiểu"
+tone: "Một giọng kể xuyên suốt, câu ngắn, rõ, có khoảng nghỉ, hài nhẹ bằng hình. Nhân vật KHÔNG nói. Xưng 'bạn'."
+duration: [45, 75]
+voice:
+  name: "Phạm Tuyên"
+  rate: 4
+visual:
+  source: none
+  style: ""
+theme:
+  font: "Be Vietnam Pro"
+  primary: "#FFD23F"
+  secondary: "#2F7FD1"
+  background: "#16243A"
+  text: "#FFFFFF"
+  captions: karaoke
+  caption_y: 76
+  progress_bar: true
+handle: "@hoaralathe"
+brand:                       # ảnh đại diện + ảnh bìa: vs anh-kenh hoa-ra-la-the
+  tagline: "Mỗi ngày hiểu thêm một điều quanh mình"
+  bg: ["#6CC4F5", "#1D5FA8"]
+  accent: "#FFD23F"
+hashtags: ["#hoaralathe", "#khoahoc", "#visao", "#kienthuc"]
+affiliate: false
+video_name: "{topic}"
+cta: "Theo dõi Hóa Ra Là Thế để mỗi ngày hiểu thêm một điều quanh mình!"
+notes: |
+  Người dùng chốt 20/12/2026: KHÔNG làm kiểu nhân vật thoại; một lời kể xuyên suốt kèm cảnh minh họa.
+  CÔNG THỨC: (1) điều nghe vô lý → (2) đoán sai → (3) cắt ngang soi bên trong → (4) hệ quả bất ngờ / liên hệ con người
+  → (5) câu đố để bình luận. Phần đất dưới khung hình là chỗ "soi bên trong".
+  Kỹ thuật: format khoa-hoc, layout explain. Hình từng tập vẽ trong studio/src/explain/<Tập>.tsx (đăng ký ở ExplainScene.tsx → ARTS),
+  script.json điều khiển bằng art + shot + beats ("@chữ") + cam [x, y, zoom].
+  Phong cách học từ mẫu (chỉ học cách làm, không chép nhân vật/lời/hình):
+  - Biết Để Sống, reel 1382555663823087 (40 giây): một giọng kể nhanh, dứt khoát; ~10 cảnh 2–8 giây; chữ to vàng/đỏ/xanh, dấu ✗ ✓; kết "lưu lại".
+  - Ai Mà Ngờ, reel 2360531701347680 (122 giây): bí ẩn → thử 3 lần thất bại → lời giải; cảnh cắt ngang biến đổi dần; giọng chậm, câu ngắn; kết bằng câu hỏi.
+  Mọi tập phải tra nguồn; sức khỏe/an toàn chỉ giải thích phổ thông, có nguồn chính thức.
+  mau_da_hoc: [reel 1382555663823087 (Biết Để Sống), reel 2360531701347680 (Ai Mà Ngờ)]

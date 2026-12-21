@@ -10,7 +10,7 @@ duration:
 - 90
 voice:
   name: Quỳnh Anh
-  rate: 5
+  rate: 12
 visual:
   source: none
   style: ''
@@ -60,7 +60,7 @@ characters:
     hat_color: '#3A2A60'
     voice:
       name: Xuân Vĩnh
-      rate: 5
+      rate: 12
     role: tham lam, ham của
   em:
     kind: chibi
@@ -73,7 +73,7 @@ characters:
     hat_color: '#5A3E2A'
     voice:
       name: Quốc Tuấn
-      rate: 5
+      rate: 12
     role: hiền lành, chăm chỉ
   vo:
     kind: chibi
@@ -85,7 +85,7 @@ characters:
     flower: '#FF4F8B'
     voice:
       name: Đoan Trang
-      rate: 10
+      rate: 17
     role: “may túi to vào!”
   chim:
     kind: emoji
@@ -95,7 +95,7 @@ characters:
     size: 260
     voice:
       name: Thiện Minh
-      rate: 0
+      rate: 7
     role: "“ăn một quả, trả cục vàng”"
 brand:
   tagline: Truyện cổ tích Việt Nam phiên bản hài

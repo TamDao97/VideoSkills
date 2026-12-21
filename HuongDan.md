@@ -24,7 +24,7 @@ Bộ skill giúp Claude **tự làm video ngắn** cho kênh TikTok / Facebook c
    - *"Reup video này cho kênh vi-du: E:\Downloads\video.mp4"* (hoặc dán link Bilibili/YouTube)
 3. Claude gửi **bản kịch bản để bạn duyệt**. Trả lời "ok/duyệt", hoặc nói chỗ cần sửa.
 4. Sau khi duyệt, Claude tự dựng, **tự xem lại video** và báo khi xong.
-5. Thành phẩm nằm ở `VideoSkills\xuat-ban\<Tên kênh>\` — thư mục `00 - Ảnh kênh` (ảnh đại diện, ảnh bìa Page, ảnh nhân vật) + mỗi video một thư mục đặt tên `<ngày đăng> - <tên video>` (xếp đúng thứ tự lịch đăng, vd. `2026-12-15 - Nhà giả kim - Bản dài`). Trong mỗi thư mục video: file video 1080x1920, `anh-bia-video.jpg`, `mo-ta-facebook.txt`, `mo-ta-tiktok.txt` (chỉ việc copy), `binh-luan-ghim.txt` (đăng xong tự bình luận câu này rồi ghim)
+5. Thành phẩm nằm ở `VideoSkills\xuat-ban\<Tên kênh>\` — thư mục `00 - Ảnh kênh` (ảnh đại diện, ảnh bìa Page, ảnh nhân vật) + mỗi video một thư mục đặt tên `<ngày đăng> - <tên video>` (xếp đúng thứ tự lịch đăng, vd. `2026-12-15 - Nhà giả kim - Bản dài`). Trong mỗi thư mục video: file video 1080x1920, `anh-bia-video.jpg`, `mo-ta-facebook.txt`, `mo-ta-tiktok.txt`, `mo-ta-youtube.txt` (chỉ việc copy), `binh-luan-ghim.txt` (đăng xong tự bình luận câu này rồi ghim)
 
    Nói *"mở thư mục thành phẩm"* để Claude mở giúp.
 

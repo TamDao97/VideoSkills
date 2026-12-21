@@ -133,7 +133,7 @@ export const Hook: React.FC<{text: string; end: number; theme: Theme}> = ({text,
 	}
 	const enter = spring({frame, fps, config: {damping: 12, stiffness: 170}});
 	const exit = interpolate(frame, [endF - 6, endF + 4], [1, 0], clamp);
-	const size = text.length <= 28 ? 84 : text.length <= 48 ? 72 : 62;
+	const size = text.length <= 28 ? 92 : text.length <= 48 ? 78 : 64;
 	return (
 		<AbsoluteFill style={{alignItems: 'center'}}>
 			<div

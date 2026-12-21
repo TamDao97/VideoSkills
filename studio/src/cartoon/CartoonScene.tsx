@@ -362,7 +362,10 @@ const ActorView: React.FC<{a: Actor}> = ({a}) => {
 };
 
 // ─────────── Đồ vật ───────────
-const ThingView: React.FC<{th: ThingItem; idx: number; tau: number; t: number; font: string}> = ({th, idx, tau, t, font}) => {
+type Cam = {fx: number; fy: number; s: number; tx: number; ty: number};
+const SAFE = {left: 24, right: W - 24, top: 130, bottom: 1720}; // vùng bảng chữ luôn nằm trọn dù máy quay phóng to
+
+const ThingView: React.FC<{th: ThingItem; idx: number; tau: number; t: number; font: string; cam: Cam}> = ({th, idx, tau, t, font, cam}) => {
 	const n = Math.max(1, th.count ?? 1);
 	const out: React.ReactNode[] = [];
 	for (let k = 0; k < n; k++) {
@@ -433,8 +436,19 @@ const ThingView: React.FC<{th: ThingItem; idx: number; tau: number; t: number; f
 			const fs = size * 0.42;
 			const w = Math.max(...lines.map((l) => l.length)) * fs * 0.62 + 70;
 			const hh = lines.length * fs * 1.2 + 44;
+			// bảng đứng yên: máy quay phóng to đẩy bảng ra ngoài mép → thu nhỏ bớt + kéo vào vùng an toàn
+			let fit = 1;
+			if (th.to_x == null && th.to_y == null) {
+				fit = Math.min(1, 1.2 / cam.s, (SAFE.right - SAFE.left) / (w * cam.s));
+				const hw = (w * cam.s * fit) / 2;
+				const hv = (hh * cam.s * fit) / 2;
+				const cx = cam.fx + (px(th.x + off) - cam.fx) * cam.s + cam.tx;
+				const cy = cam.fy + (py(th.y) - cam.fy) * cam.s + cam.ty;
+				x += (Math.max(SAFE.left + hw, Math.min(SAFE.right - hw, cx)) - cx) / cam.s;
+				y += (Math.max(SAFE.top + hv, Math.min(SAFE.bottom - hv, cy)) - cy) / cam.s;
+			}
 			out.push(
-				<g key={`${idx}-${k}`} transform={`translate(${x},${y}) scale(${s}) rotate(${r})`}>
+				<g key={`${idx}-${k}`} transform={`translate(${x},${y}) scale(${s * fit}) rotate(${r})`}>
 					<rect x={-w / 2} y={-hh / 2} width={w} height={hh} rx={18} fill="#F6C445" stroke="#B3201B" strokeWidth={10} />
 					<rect x={-w / 2 + 14} y={-hh / 2 + 14} width={w - 28} height={hh - 28} rx={10} fill="none" stroke="#B3201B" strokeWidth={4} />
 					{lines.map((l, li) => (
@@ -468,7 +482,8 @@ const Bubble: React.FC<{
 	family: string;
 	weight: number;
 	avoid?: {x: number; y: number}[];
-}> = ({words, name, ax, ay, pop, theme, family, weight, avoid = []}) => {
+	minTop?: number;
+}> = ({words, name, ax, ay, pop, theme, family, weight, avoid = [], minTop = 0}) => {
 	const text = words.map((w) => w.text).join(' ');
 	const fs = text.length > 26 ? 50 : 56;
 	const est = text.length * fs * 0.52 + 76;
@@ -483,7 +498,7 @@ const Bubble: React.FC<{
 			bottom = Math.min(bottom, o.y - 40);
 		}
 	}
-	const top = Math.max(name ? 210 : 170, bottom - height);
+	const top = Math.max(name ? 210 : 170, minTop, bottom - height); // minTop: chừa chỗ cho chữ hook ở đầu video
 	const tail = Math.max(48, Math.min(width - 48, ax - left));
 	const tailH = Math.max(52, Math.min(420, ay - 18 - (top + height)));
 	return (
@@ -579,11 +594,12 @@ const Tag: React.FC<{text: string; x: number; y: number; e: number; family: stri
 	);
 };
 
-export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Record<string, CharDef>; atFrame?: number}> = ({
+export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Record<string, CharDef>; atFrame?: number; hookEnd?: number}> = ({
 	scene,
 	theme,
 	characters,
 	atFrame,
+	hookEnd = 0,
 }) => {
 	// atFrame: vẽ đúng khung này (ảnh bìa là Still nên useCurrentFrame luôn = 0)
 	const current = useCurrentFrame();
@@ -618,6 +634,9 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 		case 'zoom-in':
 			s = 1 + 0.16 * easeInOut(k);
 			break;
+		case 'close': // cận cảnh người đang nói (nhân vật to, dễ thấy biểu cảm trên điện thoại)
+			s = 1.3 + 0.05 * easeInOut(k);
+			break;
 		case 'zoom-out':
 			s = 1.16 - 0.16 * easeInOut(k);
 			break;
@@ -646,6 +665,8 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 		rot = 2.2 * Math.sin(t * 1.4);
 		s = Math.max(s, 1.07);
 	}
+	const things = (scene.things ?? []).filter((th) => atFrame === undefined || !th.text); // ảnh bìa đã có chữ riêng → bỏ bảng chữ của cảnh
+	const onTop = (th: ThingItem) => Boolean(th.text && TINT[time]); // cảnh đêm/chiều: bảng chữ vẽ trên lớp phủ tối cho dễ đọc
 	const toScreen = (x: number, y: number) => ({x: fx + (x - fx) * s + tx, y: fy + (y - fy) * s + ty});
 
 	// mở / đóng hình tròn khi đổi phông
@@ -672,6 +693,7 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 					ax={p.x}
 					ay={p.y}
 					avoid={actors.filter((o) => o !== speaker).map((o) => toScreen(o.X, o.headY))}
+					minTop={t < hookEnd + 0.3 ? 470 : 0}
 					pop={pop}
 					theme={theme}
 					family={font.family}
@@ -687,11 +709,11 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 				<AbsoluteFill style={{transformOrigin: `${fx}px ${fy}px`, transform: `translate(${tx}px,${ty}px) rotate(${rot}deg) scale(${s})`}}>
 					<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
 						<SetBack name={setName} t={t} time={time} uid={uid} />
-						{(scene.things ?? []).map((th, i) => (th.front ? null : <ThingView key={`t${i}`} th={th} idx={i} tau={tau} t={t} font={font.family} />))}
+						{things.map((th, i) => (th.front || onTop(th) ? null : <ThingView key={`t${i}`} th={th} idx={i} tau={tau} t={t} font={font.family} cam={{fx, fy, s, tx, ty}} />))}
 						{ordered.map((a) => (
 							<ActorView key={a.key} a={a} />
 						))}
-						{(scene.things ?? []).map((th, i) => (th.front ? <ThingView key={`f${i}`} th={th} idx={i} tau={tau} t={t} font={font.family} /> : null))}
+						{things.map((th, i) => (th.front && !onTop(th) ? <ThingView key={`f${i}`} th={th} idx={i} tau={tau} t={t} font={font.family} cam={{fx, fy, s, tx, ty}} /> : null))}
 						<SetFront name={setName} t={t} time={time} uid={uid} />
 						{ordered.map((a) =>
 							a.morphE !== null && a.morphE > -0.15 && a.morphE < 0.7 ? (
@@ -703,6 +725,7 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 						))}
 						{ordered.map((a) => (a.emote ? <Emote key={`e${a.key}`} name={a.emote.name} e={a.emote.e} x={a.X} y={a.headY} /> : null))}
 						{TINT[time] ? <rect x={-60} y={-60} width={1200} height={2040} fill={TINT[time]!} /> : null}
+						{things.map((th, i) => (onTop(th) ? <ThingView key={`o${i}`} th={th} idx={i} tau={tau} t={t} font={font.family} cam={{fx, fy, s, tx, ty}} /> : null))}
 					</svg>
 				</AbsoluteFill>
 				<AbsoluteFill>

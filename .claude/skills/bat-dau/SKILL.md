@@ -25,7 +25,7 @@ Theo skill `tao-kenh` (gộp câu hỏi, có gợi ý sẵn; trả lời mơ h�
 Đề xuất cái **nhanh nhất để thấy kết quả**: video **motion 30–40 giây** đúng chủ đề kênh (không cần tải mô hình ảnh 4,3 GB, dựng ~1 phút). Kênh reup → xin họ một file/link video để làm thử. Đi đúng quy trình thường: kịch bản → gửi duyệt → **chỉ rõ cách duyệt** ("trả lời *ok* hoặc nói chỗ muốn sửa") → dựng → soát → báo.
 
 ## 5. Sau video đầu tiên
-- Mở thư mục thành phẩm (`vs open`), giải thích 3 file: `.mp4` đăng, `.jpg` chọn làm ảnh bìa khi đăng, mỗi video một thư mục (kênh sách: đặt theo "Tên sách - Chủ đề"): file `.mp4` đăng, `anh-bia-video.jpg` chọn làm bìa, `mo-ta-facebook.txt` / `mo-ta-tiktok.txt` copy mô tả + hashtag, `binh-luan-ghim.txt` đăng xong tự bình luận rồi ghim.
+- Mở thư mục thành phẩm (`vs open`), giải thích 3 file: `.mp4` đăng, `.jpg` chọn làm ảnh bìa khi đăng, mỗi video một thư mục (kênh sách: đặt theo "Tên sách - Chủ đề"): file `.mp4` đăng, `anh-bia-video.jpg` chọn làm bìa, `mo-ta-facebook.txt` / `mo-ta-tiktok.txt` / `mo-ta-youtube.txt` copy mô tả + hashtag, `binh-luan-ghim.txt` đăng xong tự bình luận rồi ghim.
 - Lưu ý đăng: video có ảnh AI giống thật → bật nhãn "Nội dung do AI tạo"; reup giữ dòng ghi nguồn.
 - Đưa 4–5 câu mẫu để lần sau tự nói (ý tưởng tuần này, làm 3 video về…, reup file…, đổi màu/giọng kênh, mở thư mục thành phẩm).
 - Nhắc: khi Claude xin phép chạy lệnh có thể chọn "luôn cho phép" để đỡ phải bấm.

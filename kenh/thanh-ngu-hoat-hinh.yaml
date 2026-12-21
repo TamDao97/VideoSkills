@@ -10,7 +10,7 @@ duration:
 - 90
 voice:
   name: Quỳnh Anh
-  rate: 5
+  rate: 12
 visual:
   source: none
   style: ''
@@ -58,7 +58,7 @@ characters:
     hat: non-la
     voice:
       name: Hải Đăng
-      rate: 5
+      rate: 12
     role: anh thợ mộc, ai nói gì cũng nghe
   cu:
     kind: chibi
@@ -72,7 +72,7 @@ characters:
     hat: khan-xep
     voice:
       name: Thiền Tâm Đức
-      rate: 10
+      rate: 17
     role: ông cụ hiền, hay khuyên
   co:
     kind: chibi
@@ -84,7 +84,7 @@ characters:
     hat: non-la
     voice:
       name: Ngọc Huyền
-      rate: 5
+      rate: 12
     role: cô bán hàng nhanh nhảu
   chem:
     kind: chibi
@@ -96,7 +96,7 @@ characters:
     beard: goatee
     voice:
       name: Adam bựa
-      rate: 5
+      rate: 12
     role: chuyên “chém gió”, vênh váo
 brand:
   tagline: Mỗi ngày hiểu thêm một câu thành ngữ

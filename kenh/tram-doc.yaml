@@ -26,12 +26,15 @@ theme:
 
 handle: "@tramdoc"              # đổi thành tên tài khoản thật khi đã lập
 logo: ""
-music: ""                       # đặt nhạc piano/lofi không bản quyền vào assets/music/ rồi ghi tên file vào đây
-music_volume: 0.12
+music: "tram-doc/"               # thư mục assets/music/tram-doc/: 5 bài piano Pixabay (người dùng chọn 19/12/2026, đã chuẩn hóa -16 LUFS); công cụ tự xoay vòng, ưu tiên bài dài hơn video
+music_volume: 0.18
 hashtags: ["#tramdoc", "#sachhay", "#trietlysong", "#docsach"]
 affiliate: false                # chưa gắn link bán sách → mô tả không có câu "Link sách ở giỏ hàng / bình luận". Đổi thành true khi đã có link
 video_name: "{book} - {topic}"   # tên thư mục + file video khi xuất bản, vd. "Nhà giả kim - Bản dài" (script.json cần trường book + topic)
 cta: "Theo dõi Trạm Đọc để mỗi ngày dừng chân với một trang sách nhé!"
+brand:                          # ảnh kênh (vs anh-kenh tram-doc): bàn đọc sách lúc khuya, màu lấy từ theme
+  style: sach
+  tagline: "Mỗi ngày dừng chân với một trang sách"
 
 notes: |
   KẾ HOẠCH 30 NGÀY (14/12/2026–12/1/2027, lập 13/12/2026): https://claude.ai/artifact/D7AvEqn1GPoJ9DV4LUezqf

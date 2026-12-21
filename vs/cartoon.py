@@ -48,6 +48,8 @@ def resolve_times(item: dict, log=print):
     for f in item.get("fx") or []:
         if "at" in f:
             f["at"] = _at(f["at"], words, st, where, log)
+    for name, v in (item.get("beats") or {}).items():
+        item["beats"][name] = _at(v, words, st, where, log)
     for x in item.get("sfx") or []:
         x["at"] = _at(x.get("at", 0), words, st, where, log)
 
@@ -108,6 +110,22 @@ def prepare(script: dict, scenes: list[dict]) -> dict:
     return chars
 
 
+def link_cameras(scenes: list[dict]):
+    """Cảnh explain liền nhau: máy quay lướt từ vị trí cuối cảnh trước sang cảnh này (cut: true = cắt thẳng; "in"/"out" = cắt kèm lao vào / lùi ra)."""
+    prev = None
+    for s in scenes:
+        if s["layout"] != "explain":
+            prev = None
+            continue
+        cam = s.setdefault("cam", [540, 960, 1])
+        cut = s.pop("cut", False)
+        if cut in ("in", "out"):  # cắt sang cảnh khác kèm cú lao vào / lùi ra
+            s["cam_from"] = [cam[0], cam[1], round(cam[2] * (0.74 if cut == "in" else 1.35), 4)]
+        elif prev and not cut:
+            s["cam_from"] = prev
+        prev = s.get("cam_to") or [cam[0], cam[1], round(cam[2] * 1.035, 4)]
+
+
 EMOTE_SFX = {"surprise": "sting", "shock": "sting", "idea": "ding", "heart": "sparkle", "sparkle": "sparkle"}
 FX_SFX = {"splash": "splash", "confetti": "tada", "sparkle": "sparkle", "money": "cash", "poof": "poof", "shine": "ding",
           "lightning": "thud", "hearts": "sparkle", "dizzy": "bonk", "stars-up": "sparkle"}
@@ -118,6 +136,9 @@ ACTION_SFX = {"hop": ("boing", 0.02, 0.5), "faint": ("bonk", 0.38, 0.8), "fall":
 def sfx_events(scenes: list[dict]) -> list[tuple[float, str, float]]:
     ev: list[tuple[float, str, float]] = []
     for s in scenes:
+        if s["layout"] == "explain":
+            ev += [(s["start"] + float(x.get("at", 0)), x.get("name", ""), float(x.get("gain", 0.6))) for x in s.get("sfx") or []]
+            continue
         if s["layout"] != "cartoon":
             continue
         t0, dur = s["start"], s["end"] - s["start"]
@@ -164,7 +185,7 @@ def sfx_events(scenes: list[dict]) -> list[tuple[float, str, float]]:
 
 
 def add_sfx(wav: Path, script: dict, scenes: list[dict]) -> int:
-    if script.get("sfx") is False or not any(s["layout"] == "cartoon" for s in scenes):
+    if script.get("sfx") is False or not any(s["layout"] in ("cartoon", "explain") for s in scenes):
         return 0
     ev = sfx_events(scenes)
     return sfx.mix(wav, ev, level=float(script.get("sfx_level", 0.5)))
@@ -172,10 +193,10 @@ def add_sfx(wav: Path, script: dict, scenes: list[dict]) -> int:
 
 def cover_scene(script: dict, scenes: list[dict]):
     """Cảnh hoạt hình làm nền ảnh bìa: cover_scene (số thứ tự cảnh, đếm từ 1) hoặc cảnh đầu có ≥ 2 nhân vật."""
-    idx = [i for i, s in enumerate(scenes) if s["layout"] == "cartoon"]
+    idx = [i for i, s in enumerate(scenes) if s["layout"] in ("cartoon", "explain")]
     if not idx:
         return None
     want = script.get("cover_scene")
-    if isinstance(want, int) and 1 <= want <= len(scenes) and scenes[want - 1]["layout"] == "cartoon":
+    if isinstance(want, int) and 1 <= want <= len(scenes) and want - 1 in idx:
         return want - 1
     return next((i for i in idx if len(scenes[i].get("cast") or []) >= 2), idx[0])

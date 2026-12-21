@@ -130,3 +130,70 @@ export const Banner: React.FC<BrandProps> = (p) => {
 		</AbsoluteFill>
 	);
 };
+
+/** Ảnh bìa kênh YouTube 2560x1440. Vùng an toàn (mọi thiết bị đều thấy) là 1546x423 ở giữa (y 508–931):
+ *  tên kênh + khẩu hiệu ở trên, dàn nhân vật đứng hàng ngang bên dưới. Phần ngoài (máy tính / TV mới thấy):
+ *  nền chấm tròn, emoji trang trí, sàn sân khấu. */
+export const YTBanner: React.FC<BrandProps> = (p) => {
+	useEmojiFont();
+	const font = useFont(p.font ?? 'baloo2');
+	const W = 2560;
+	const H = 1440;
+	const n = p.cast.length;
+	const baseY = 926;
+	const span = Math.min(1500, 380 * n);
+	const deco = p.deco ?? [];
+	// emoji: hai bên dải máy tính (x < 507, x > 2053) + bầu trời phía trên cho TV
+	const spots: [number, number, number, number][] = [
+		[250, 640, 150, -12], [2310, 640, 150, 12], [380, 860, 110, 10], [2180, 860, 110, -10],
+		[520, 260, 130, 8], [2040, 260, 130, -8], [1020, 150, 100, -6], [1540, 150, 100, 6],
+	];
+	return (
+		<AbsoluteFill style={{fontFamily: font.family}}>
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				<defs>
+					<linearGradient id="yt-bg" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stopColor={p.bg[0]} />
+						<stop offset="100%" stopColor={p.bg[1]} />
+					</linearGradient>
+					<linearGradient id="yt-floor" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0%" stopColor={shade(p.bg[1], -0.08)} />
+						<stop offset="100%" stopColor={shade(p.bg[1], -0.3)} />
+					</linearGradient>
+				</defs>
+				<rect width={W} height={H} fill="url(#yt-bg)" />
+				<Dots w={W} h={H} color="#FFFFFF" seed={11} />
+				<Dots w={W} h={H} color="#FFFFFF" seed={29} />
+				<path d={`M 0,${baseY + 6} Q ${W / 2},${baseY - 40} ${W},${baseY + 6} L ${W},${H} L 0,${H} Z`} fill="url(#yt-floor)" />
+				<path d={`M 0,${baseY + 6} Q ${W / 2},${baseY - 40} ${W},${baseY + 6}`} fill="none" stroke={INK} strokeWidth={8} opacity={0.25} />
+				{deco.length
+					? spots.map(([x, y, s, r], i) => (
+							<text key={i} x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="central" opacity={0.92} transform={`rotate(${r} ${x} ${y})`} style={{fontFamily: '"Noto Color Emoji", sans-serif'}}>
+								{deco[i % deco.length]}
+							</text>
+						))
+					: null}
+				<ellipse cx={W / 2} cy={baseY + 4} rx={span / 2 + 110} ry={30} fill="#000000" opacity={0.14} />
+				{p.cast.map((c, i) => {
+					const x = W / 2 - span / 2 + (span / n) * (i + 0.5);
+					const s = (c.scale ?? 0.5) * 0.68;
+					return (
+						<g key={c.id} transform={`translate(${x},${baseY}) scale(${s * (c.flip ? -1 : 1)},${s})`}>
+							<CharView d={c.def} p={pose(c)} id={`yt-${c.id}`} />
+						</g>
+					);
+				})}
+			</svg>
+			<div style={{position: 'absolute', top: 510, width: '100%', textAlign: 'center'}}>
+				<div style={{display: 'inline-block', padding: '2px 44px 0', borderRadius: 30, background: '#FFFFFF', border: `7px solid ${INK}`, boxShadow: `0 8px 0 ${INK}`, fontSize: 72, fontWeight: font.heavy, color: INK, lineHeight: 1.12}}>
+					{p.name}
+				</div>
+				{p.tagline ? (
+					<div style={{marginTop: 8, fontSize: 30, fontWeight: font.bold, color: INK}}>
+						<span style={{background: p.accent, color: '#FFFFFF', padding: '2px 22px', borderRadius: 16}}>{p.tagline}</span>
+					</div>
+				) : null}
+			</div>
+		</AbsoluteFill>
+	);
+};

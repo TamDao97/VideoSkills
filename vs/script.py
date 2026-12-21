@@ -7,8 +7,8 @@ from . import profile as profile_mod
 from . import tts
 from .tts import syllables_per_sec
 
-FORMATS = ("ke-chuyen", "motion", "hoat-hinh")
-LAYOUTS = ("image", "video", "text", "title", "list", "stat", "quote", "points", "cartoon")
+FORMATS = ("ke-chuyen", "motion", "hoat-hinh", "khoa-hoc")
+LAYOUTS = ("image", "video", "text", "title", "list", "stat", "quote", "points", "cartoon", "explain")
 # Hoạt hình: phông nền, loại nhân vật, cảm xúc, động tác (khớp với studio/src/cartoon)
 SETS = ("lang-que", "dong-co", "rung", "nha-giau", "cuoi", "cung-dinh", "thuyen", "bung-ca", "dao", "bien", "ban-an", "van-phong", "phong-ngu", "phong-khach")
 KINDS = ("chibi", "coconut", "emoji", "food")
@@ -17,7 +17,7 @@ MOODS = {"neutral": "bình thường", "happy": "vui", "sad": "buồn", "cry": "
 ACTIONS = {"idle": "đứng", "walk": "đi", "hop": "nhảy", "bounce": "nhún", "shake": "giậm dọa", "tremble": "run",
            "wave": "vẫy tay", "roll": "lắc lư", "spin": "xoay", "dance": "nhảy múa", "nod": "gật gù", "float": "lơ lửng",
            "faint": "ngã ngửa", "fall": "rơi", "run": "chạy", "cheer": "reo hò"}
-CAMERAS = ("zoom-in", "zoom-out", "punch", "pan-left", "pan-right", "shake")
+CAMERAS = ("zoom-in", "zoom-out", "close", "punch", "pan-left", "pan-right", "shake")
 FX = ("hearts", "notes", "money", "sparkle", "stars-up", "confetti", "rain", "bubbles", "splash", "poof", "shine", "dizzy",
       "lightning", "steam")
 MEDIA_LAYOUTS = ("image", "video")
@@ -54,7 +54,7 @@ def with_channel_characters(script: dict) -> dict:
 
 
 def scene_layout(sc: dict, fmt: str) -> str:
-    return sc.get("layout") or {"ke-chuyen": "image", "hoat-hinh": "cartoon"}.get(fmt, "text")
+    return sc.get("layout") or {"ke-chuyen": "image", "hoat-hinh": "cartoon", "khoa-hoc": "explain"}.get(fmt, "text")
 
 
 def speaker_voice(script: dict, sc: dict, narrator: dict) -> dict:
@@ -163,6 +163,13 @@ def validate(script: dict) -> tuple[list[str], list[str]]:
                 name = f.get("name") if isinstance(f, dict) else f
                 if name not in FX:
                     warns.append(f"cảnh {i}: hiệu ứng '{name}' không có ({', '.join(FX)})")
+        if lay == "explain":
+            for key in ("art", "shot"):
+                if not (sc.get(key) or script.get(key)):
+                    errs.append(f"cảnh {i}: layout explain cần {key} (hình minh họa trong studio/src/explain)")
+            for key in ("cam", "cam_to"):
+                if sc.get(key) and len(sc[key]) != 3:
+                    errs.append(f"cảnh {i}: {key} phải là [x, y, zoom]")
         if lay == "list" and not sc.get("heading"):
             errs.append(f"cảnh {i}: layout list cần heading (tên mục)")
         if lay == "stat" and not str(sc.get("value", "")).strip():
@@ -233,7 +240,7 @@ def summary(project: Path) -> str:
                     ("máy quay: " + sc["camera"]) if sc.get("camera") else "") if x))
             continue
         extra = []
-        for key in ("heading", "subheading", "value", "unit", "label", "quote", "author"):
+        for key in ("heading", "subheading", "value", "unit", "label", "quote", "author", "board"):
             if sc.get(key):
                 extra.append(f"{key}={sc[key]}")
         if sc.get("points"):

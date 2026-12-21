@@ -10,7 +10,7 @@ duration:
 - 90
 voice:
   name: Ngọc Huyền
-  rate: 5
+  rate: 12
 visual:
   source: none
   style: ''
@@ -54,7 +54,7 @@ characters:
     name: Anh Phở
     voice:
       name: Phạm Tuyên
-      rate: 0
+      rate: 7
     role: lão làng, hay khoe “món quốc dân”
   bunbo:
     kind: food
@@ -62,7 +62,7 @@ characters:
     name: Chị Bún Bò
     voice:
       name: Ngọc Trân
-      rate: 5
+      rate: 12
     role: gốc Huế, cay và nóng tính
   mi:
     kind: food
@@ -70,7 +70,7 @@ characters:
     name: Bé Mì
     voice:
       name: Thanh Bình
-      rate: 20
+      rate: 27
       pitch: 25
     role: lúc nào cũng vội, bị ăn trên xe máy
   trasua:
@@ -79,7 +79,7 @@ characters:
     name: Trà Sữa
     voice:
       name: Trúc Ly
-      rate: 5
+      rate: 12
       pitch: 15
     role: mê sống ảo, check-in mọi nơi
   phin:
@@ -88,7 +88,7 @@ characters:
     name: Ông Phin
     voice:
       name: Đức Trí
-      rate: 0
+      rate: 7
     role: cà phê sữa đá, chậm rãi, hay triết lý
 brand:
   tagline: Món Việt cãi nhau, bạn đứng về phe nào?

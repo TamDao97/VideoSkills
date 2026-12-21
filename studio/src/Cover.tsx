@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {CartoonScene} from './cartoon/CartoonScene';
+import {ExplainScene} from './explain/ExplainScene';
 import {useFont} from './fonts';
 import {MotionBg} from './parts/Background';
 import {Grain, PaperBg} from './parts/Looks';
@@ -38,7 +39,8 @@ export const Cover: React.FC<ShortProps> = (p) => {
 	const size = Math.min(150, Math.floor(880 / (0.62 * longest)));
 	const hi = lines.length > 1 ? lines.length - 1 : 0;
 	const cs = p.cover?.scene != null ? p.scenes[p.cover.scene] : undefined;
-	const cartoon = cs?.layout === 'cartoon';
+	const explain = cs?.layout === 'explain';
+	const cartoon = cs?.layout === 'cartoon' || explain;
 	const look = p.theme.look ?? 'default';
 	if (look === 'paper') {
 		const ink = p.theme.text;
@@ -85,7 +87,9 @@ export const Cover: React.FC<ShortProps> = (p) => {
 	}
 	return (
 		<AbsoluteFill style={{backgroundColor: p.theme.background}}>
-			{cartoon && cs ? (
+			{explain && cs ? (
+				<ExplainScene scene={cs} theme={p.theme} atFrame={Math.round((p.cover?.at ?? (cs.end - cs.start) * 0.6) * p.fps)} />
+			) : cartoon && cs ? (
 				<CartoonScene
 					scene={{...cs, iris_in: false, iris_out: false, camera: undefined, speaker: null}}
 					theme={p.theme}

@@ -279,6 +279,21 @@ def contact_sheet(query: str, kind: str, out: Path, n: int = 12, providers=PROVI
     return cands
 
 
+BLOCK_FILE = ROOT / "assets" / "stock-chan.txt"
+
+
+def blocked() -> set:
+    """Mã ảnh/clip kho không bao giờ tự chọn (lạc đề, lặp lại…): assets/stock-chan.txt, mỗi dòng 'pixabay:12345 # lý do'."""
+    if not BLOCK_FILE.exists():
+        return set()
+    out = set()
+    for line in BLOCK_FILE.read_text(encoding="utf-8").splitlines():
+        key = line.split("#", 1)[0].strip()
+        if key:
+            out.add(key)
+    return out
+
+
 def resolve(scene: dict, idx: int, media_dir: Path, style: str, used: set, log=print) -> dict | None:
     """Trả về {"type": "image"|"video", "path": Path} hoặc None (cảnh không có hình)."""
     v = scene.get("visual") or {}

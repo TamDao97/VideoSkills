@@ -60,7 +60,7 @@ Nhân vật vẽ bằng code (không dùng ảnh AI) nên **giống hệt nhau �
 - `emote` (trên đầu): heart, anger, sweat, surprise, shock, question, idea, sparkle, zzz, music, steam, dizzy — hoặc một emoji bất kỳ.
 - `things[]`: `emoji` hoặc `text` (bảng vàng, "\n" xuống dòng), `x`, `y` (% khung), `size`, `at`, `until` (biến mất), `motion` (bob, spin, bounce, wiggle, sail, swim, fly, pulse, none), `enter` (pop/drop/none), `to_x`/`to_y` + `dur` (bay/trôi tới), `count` + `spread` (nhiều cái), `flip`, `front`. Đồ vật **không** nối mạch giữa cảnh: cảnh sau muốn giữ thì khai báo lại với `"enter": "none"`.
 - `fx[]`: hearts, notes, money, sparkle, stars-up, confetti, rain, bubbles, splash, poof, shine (hào quang), dizzy, lightning, steam — `{name, at, x, y, dur}`.
-- `camera`: zoom-in, zoom-out, punch (giật vào, dùng cho câu chốt hài), pan-left, pan-right, shake.
+- `camera`: zoom-in, zoom-out, close (cận cảnh tĩnh ×1.3 vào người đang nói — dùng cho hầu hết cảnh thoại 1–2 nhân vật), punch (giật vào, dùng cho câu chốt hài), pan-left, pan-right, shake.
 - **Mốc thời gian theo lời**: mọi `at`/`exit_at`/`until` viết `"@chữ"` = đúng lúc giọng đọc nói chữ đó (`"@lợn béo"`, `"@đẩy+0.8"` = trễ 0,8 giây). Dùng cách này thay cho số giây đoán mò. Chữ xuất hiện nhiều lần → dùng cụm 2 chữ cho đúng chỗ.
 - Âm thanh hiệu ứng **tự thêm** theo động tác (bật ra "pop", nhảy "boing", rơi "huýt", bụp khói, tõm nước, tiền "keng", pháo giấy "ta-da"…). Thêm tay: `sfx: [{name, at, gain}]` (pop, boing, whoosh, poof, ding, sparkle, splash, slide-down, slide-up, tada, thud, bonk, cash, sting). Tắt hết: `"sfx": false` ở gốc script.
 
@@ -84,6 +84,16 @@ cd studio && node node_modules/@remotion/cli/remotion-cli.js still src/index.ts 
   --props=../projects/<dự án>/props.json --public-dir=../projects/<dự án> --frame=<giây×30> --log=error
 ```
 (`vs props <dự án>` tạo lại props.json mà không render.)
+
+## Nhịp & giữ chân người xem (người dùng chốt 19/12/2026 sau bản thử Đời Công Sở tập 10)
+- **Ngắn, gọn**: 25–40 giây cho chuyện đời thường (Đời Công Sở, Nhà Có Bi, Đồ Ăn), 35–55 giây cho Thành Ngữ, Cổ Tích ≤ 60 giây/phần (dài thì chia phần). 9–12 cảnh. Lời kể gọn — mỗi cảnh kể 1 ý, không kể lại điều hình đã cho thấy.
+- **Tốc độ giọng**: đã nâng sẵn trong hồ sơ kênh (+7%) — KHÔNG tự tăng thêm trong script (người dùng thấy +20% là quá nhanh).
+- **Kể theo thứ tự** — KHÔNG mở bằng cảnh cuối rồi tua lại (người dùng thấy khó hiểu). Câu đầu vào thẳng xung đột/lời hứa/tình huống; `hook` là chữ to nêu tình huống (≤ 30 ký tự).
+- **Máy quay**: cảnh thoại 1–2 nhân vật dùng `camera: "close"`; cảnh đông người để thường; câu chốt dùng `punch`. 4 nhân vật: x 18/39/61/82, `scale` 0.85 (tránh bị cắt mép khi punch).
+- **Chữ trên màn hình (`things` dạng `text`) phải to**: cỡ chữ thật = `size` × 0.42 → chữ chính `size` 190–210, chữ phụ 130–150. Đặt `y` 14–22 (trên) hoặc 83–85 (dưới, không thấp hơn) — tránh vùng phụ đề ~76%.
+- **Câu chốt cuối**: `camera: "punch"` + `sfx` "sting" + chữ to (vd. "NĂM NÀO CŨNG THẾ 😭") xuất hiện đúng chữ chốt.
+- **Kêu gọi bình luận/tag bằng chữ trên màn hình** ở cảnh cuối (vd. "Tag đồng nghiệp\ntừng đi chuyến này 👇", size ~135, y 84) — không đọc thành lời; câu hỏi để vào `caption` + `pin_comment`.
+- Đồ vật nhiều cái: khai báo từng cái riêng (x khác nhau) thay vì `count`.
 
 ## Viết cho vui
 - Mỗi cảnh một "nhịp hài": phản ứng quá lố (ngã ngửa, mắt tim, mặt đỏ bốc khói), câu thoại ngắn kiểu đời thường, đối lập (kẻ xấu vênh váo → bị bẽ mặt).

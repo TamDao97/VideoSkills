@@ -13,3 +13,8 @@ assets/mau/*/*
 !assets/mau/*/_phan-tich/
 assets/mau/*/_phan-tich/*
 !assets/mau/*/_phan-tich/tong-hop.md
+# Nhạc nền (giấy phép Pixabay không cho phát tán file nhạc gốc — không đưa lên repo công khai)
+assets/music/**/*.mp3
+assets/music/**/*.wav
+assets/music/**/*.m4a
+assets/music/**/*.ogg

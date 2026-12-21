@@ -6,11 +6,12 @@ import {ListScene, PointsScene, StatScene} from './scenes/Info';
 import {QuoteScene, TextScene, TitleScene} from './scenes/Kinetic';
 import {MediaScene} from './scenes/MediaScene';
 import {CartoonScene} from './cartoon/CartoonScene';
+import {ExplainScene} from './explain/ExplainScene';
 import {CinemaHook, Dust, Grain, PageHeader, PaperScene} from './parts/Looks';
 import type {CharDef, Scene, ShortProps, Theme} from './types';
 import {clamp} from './util';
 
-const SceneView: React.FC<{scene: Scene; theme: Theme; hookOnTop: boolean; characters: Record<string, CharDef>}> = ({scene, theme, hookOnTop, characters}) => {
+const SceneView: React.FC<{scene: Scene; theme: Theme; hookOnTop: boolean; characters: Record<string, CharDef>; hookEnd?: number}> = ({scene, theme, hookOnTop, characters, hookEnd = 0}) => {
 	if (theme.look === 'paper' && ['image', 'video', 'text', 'title', 'quote'].includes(scene.layout)) {
 		return <PaperScene scene={scene} theme={theme} />;
 	}
@@ -18,7 +19,9 @@ const SceneView: React.FC<{scene: Scene; theme: Theme; hookOnTop: boolean; chara
 		case 'reup':
 			return null; // hình nằm ở lớp video nền
 		case 'cartoon':
-			return <CartoonScene scene={scene} theme={theme} characters={characters} />;
+			return <CartoonScene scene={scene} theme={theme} characters={characters} hookEnd={hookEnd} />;
+		case 'explain':
+			return <ExplainScene scene={scene} theme={theme} />;
 		case 'image':
 		case 'video':
 			return scene.media ? (
@@ -50,7 +53,7 @@ export const Short: React.FC<ShortProps> = (p) => {
 	const look = p.theme.look ?? 'default';
 	const hookOnTop =
 		look !== 'paper' &&
-		Boolean(p.hook?.text) && (Boolean(p.base) || Boolean(p.transparent) || first?.layout === 'cartoon' || (Boolean(first?.media) && (first.layout === 'image' || first.layout === 'video')));
+		Boolean(p.hook?.text) && (Boolean(p.base) || Boolean(p.transparent) || first?.layout === 'cartoon' || first?.layout === 'explain' || (Boolean(first?.media) && (first.layout === 'image' || first.layout === 'video')));
 	return (
 		<AbsoluteFill style={{backgroundColor: p.transparent ? 'transparent' : p.theme.background, fontFamily: font.family}}>
 			{p.base ? <OffthreadVideo src={staticFile(p.base)} muted style={{width: '100%', height: '100%'}} /> : null}
@@ -59,7 +62,7 @@ export const Short: React.FC<ShortProps> = (p) => {
 				const dur = Math.max(1, Math.round(s.end * fps) - from);
 				return (
 					<Sequence key={s.index} from={from} durationInFrames={dur} premountFor={fps}>
-						<SceneView scene={s} theme={p.theme} hookOnTop={hookOnTop} characters={p.characters ?? {}} />
+						<SceneView scene={s} theme={p.theme} hookOnTop={hookOnTop} characters={p.characters ?? {}} hookEnd={hookOnTop && p.hook ? p.hook.end : 0} />
 					</Sequence>
 				);
 			})}
