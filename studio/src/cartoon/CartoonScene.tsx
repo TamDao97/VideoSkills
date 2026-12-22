@@ -471,6 +471,27 @@ const ThingView: React.FC<{th: ThingItem; idx: number; tau: number; t: number; f
 	return <g>{out}</g>;
 };
 
+// khung (toạ độ màn hình) của bảng chữ đứng yên đang hiện — để bong bóng thoại né, không che chữ trên bảng
+type Rect = {l: number; t: number; r: number; b: number};
+const signRect = (th: ThingItem, tau: number, cam: Cam): Rect | null => {
+	if (!th.text || th.to_x != null || th.to_y != null || (th.count ?? 1) > 1) {
+		return null;
+	}
+	if (tau < (th.at ?? 0) || (th.until != null && tau > th.until)) {
+		return null;
+	}
+	const lines = th.text.split('\n');
+	const fs = (th.size ?? 120) * 0.42;
+	const w = Math.max(...lines.map((l) => l.length)) * fs * 0.62 + 70;
+	const hh = lines.length * fs * 1.2 + 44;
+	const fit = Math.min(1, 1.2 / cam.s, (SAFE.right - SAFE.left) / (w * cam.s));
+	const hw = (w * cam.s * fit) / 2;
+	const hv = (hh * cam.s * fit) / 2;
+	const cx = Math.max(SAFE.left + hw, Math.min(SAFE.right - hw, cam.fx + (px(th.x) - cam.fx) * cam.s + cam.tx));
+	const cy = Math.max(SAFE.top + hv, Math.min(SAFE.bottom - hv, cam.fy + (py(th.y) - cam.fy) * cam.s + cam.ty));
+	return {l: cx - hw, t: cy - hv - 12, r: cx + hw, b: cy + hv + 12};
+};
+
 // ─────────── Bong bóng thoại ───────────
 const Bubble: React.FC<{
 	words: {text: string; on: boolean}[];
@@ -483,7 +504,8 @@ const Bubble: React.FC<{
 	weight: number;
 	avoid?: {x: number; y: number}[];
 	minTop?: number;
-}> = ({words, name, ax, ay, pop, theme, family, weight, avoid = [], minTop = 0}) => {
+	signs?: Rect[];
+}> = ({words, name, ax, ay, pop, theme, family, weight, avoid = [], minTop = 0, signs = []}) => {
 	const text = words.map((w) => w.text).join(' ');
 	const fs = text.length > 26 ? 50 : 56;
 	const est = text.length * fs * 0.52 + 76;
@@ -498,7 +520,16 @@ const Bubble: React.FC<{
 			bottom = Math.min(bottom, o.y - 40);
 		}
 	}
-	const top = Math.max(name ? 210 : 170, minTop, bottom - height); // minTop: chừa chỗ cho chữ hook ở đầu video
+	let top = Math.max(name ? 210 : 170, minTop, bottom - height); // minTop: chừa chỗ cho chữ hook ở đầu video
+	// bong bóng đè lên bảng chữ → hạ xuống ngay dưới bảng (được lấn tối đa ~40px xuống tóc người nói, không che mặt)
+	const nameH = name ? 44 : 0;
+	const hits = signs.filter((r) => left < r.r && left + width > r.l && top - nameH < r.b && top + height > r.t);
+	if (hits.length) {
+		const below = Math.max(...hits.map((r) => r.b)) + nameH + 8;
+		if (below > top && below + height <= ay + 40) {
+			top = below;
+		}
+	}
 	const tail = Math.max(48, Math.min(width - 48, ax - left));
 	const tailH = Math.max(52, Math.min(420, ay - 18 - (top + height)));
 	return (
@@ -694,6 +725,7 @@ export const CartoonScene: React.FC<{scene: Scene; theme: Theme; characters: Rec
 					ay={p.y}
 					avoid={actors.filter((o) => o !== speaker).map((o) => toScreen(o.X, o.headY))}
 					minTop={t < hookEnd + 0.3 ? 470 : 0}
+					signs={things.map((th) => signRect(th, tau, {fx, fy, s, tx, ty})).filter((r): r is Rect => r !== null)}
 					pop={pop}
 					theme={theme}
 					family={font.family}

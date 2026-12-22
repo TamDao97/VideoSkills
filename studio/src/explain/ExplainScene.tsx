@@ -16,6 +16,19 @@ import {ThangMayArt} from './ThangMay';
 import {NuocTangArt} from './NuocTang';
 import {TauNoiArt} from './TauNoi';
 import {DaoHamArt} from './DaoHam';
+import {NoiComArt} from './NoiCom';
+import {ViSongArt} from './ViSong';
+import {BonCauArt} from './BonCau';
+import {TuLanhArt} from './TuLanh';
+import {DaNoiArt} from './DaNoi';
+import {NgonTayArt} from './NgonTay';
+import {TacKeArt} from './TacKe';
+import {MeoRoiArt} from './MeoRoi';
+import {MuoiDotArt} from './MuoiDot';
+import {CatHanhArt} from './CatHanh';
+import {GiongNoiArt} from './GiongNoi';
+import {NapCongArt} from './NapCong';
+import {BienManArt} from './BienMan';
 
 type Art = {View: React.FC<ArtProps>; hole?: {x: number; y: number; w: number; h: number}; under?: string[]};
 /** Mỗi tập đăng ký hình của mình ở đây. under = các shot vẽ dưới lòng đất (vẽ đè lên lớp đất). */
@@ -25,6 +38,19 @@ const ARTS: Record<string, Art> = {
 	'nuoc-tang': {View: NuocTangArt},
 	'tau-noi': {View: TauNoiArt},
 	'dao-ham': {View: DaoHamArt},
+	'noi-com': {View: NoiComArt},
+	'vi-song': {View: ViSongArt},
+	'bon-cau': {View: BonCauArt},
+	'tu-lanh': {View: TuLanhArt},
+	'da-noi': {View: DaNoiArt},
+	'ngon-tay': {View: NgonTayArt},
+	'tac-ke': {View: TacKeArt},
+	'meo-roi': {View: MeoRoiArt},
+	'muoi-dot': {View: MuoiDotArt},
+	'cat-hanh': {View: CatHanhArt},
+	'giong-noi': {View: GiongNoiArt},
+	'nap-cong': {View: NapCongArt},
+	'bien-man': {View: BienManArt},
 	'may-bay-set': {View: MayBayArt},
 	'phao-hoa': {View: PhaoHoaArt},
 	'chop-sam': {View: ChopSamArt},

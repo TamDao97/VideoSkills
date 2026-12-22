@@ -321,7 +321,7 @@ export const Pill: React.FC<{x: number; y: number; text: string; fs: number; fam
 	if (e < 0) {
 		return null;
 	}
-	const w = text.length * fs * 0.62 + fs * 1.3;
+	const w = text.length * fs * (text.length > 13 ? 0.66 : 0.62) + fs * 1.3;
 	return (
 		<g transform={`translate(${x},${y}) scale(${easeOutBack(clamp01(e / 0.3))})`}>
 			<rect x={-w / 2} y={-fs * 0.88} width={w} height={fs * 1.76} rx={fs * 0.5} fill={bg} stroke={INK} strokeWidth={fs * 0.15} />

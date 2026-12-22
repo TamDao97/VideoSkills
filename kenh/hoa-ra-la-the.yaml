@@ -1,5 +1,5 @@
-# Kênh khoa học "Hóa Ra Là Thế" — người dùng duyệt phong cách video mẫu tập 1 (20/12/2026: "khá ổn", muốn làm thêm kênh này). Tên kênh chưa chốt. Ý tưởng tháng đầu: hoa-ra-la-the-y-tuong.md
-name: "Hóa Ra Là Thế"
+# Kênh khoa học "Quanh Ta Có Gì Lạ" (tên cũ "Hóa Ra Là Thế" bị trùng một trang Facebook có sẵn → người dùng chốt tên mới 21/12/2026; mã kênh hoa-ra-la-the giữ nguyên) — người dùng duyệt phong cách video mẫu tập 1 (20/12/2026: "khá ổn", muốn làm thêm kênh này). Ý tưởng tháng đầu: hoa-ra-la-the-y-tuong.md
+name: "Quanh Ta Có Gì Lạ"
 formats: [khoa-hoc]
 niche: "Giải thích hiện tượng, công trình, đồ vật quen thuộc trong đời sống: vì sao… / làm thế nào mà…"
 audience: "Người Việt 16–45 tuổi, tò mò, thích kiến thức ngắn dễ hiểu"
@@ -20,15 +20,15 @@ theme:
   captions: karaoke
   caption_y: 76
   progress_bar: true
-handle: "@hoaralathe"
+handle: "@quanhtacogila"
 brand:                       # ảnh đại diện + ảnh bìa: vs anh-kenh hoa-ra-la-the
-  tagline: "Mỗi ngày hiểu thêm một điều quanh mình"
+  tagline: "Mỗi ngày hiểu thêm một điều thú vị"
   bg: ["#6CC4F5", "#1D5FA8"]
   accent: "#FFD23F"
-hashtags: ["#hoaralathe", "#khoahoc", "#visao", "#kienthuc"]
+hashtags: ["#quanhtacogila", "#khoahoc", "#visao", "#kienthuc"]
 affiliate: false
 video_name: "{topic}"
-cta: "Theo dõi Hóa Ra Là Thế để mỗi ngày hiểu thêm một điều quanh mình!"
+cta: "Theo dõi Quanh Ta Có Gì Lạ để mỗi ngày hiểu thêm một điều thú vị!"
 notes: |
   Người dùng chốt 20/12/2026: KHÔNG làm kiểu nhân vật thoại; một lời kể xuyên suốt kèm cảnh minh họa.
   CÔNG THỨC: (1) điều nghe vô lý → (2) đoán sai → (3) cắt ngang soi bên trong → (4) hệ quả bất ngờ / liên hệ con người

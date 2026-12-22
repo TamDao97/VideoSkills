@@ -209,7 +209,8 @@ export const Person: React.FC<{
 	bare?: boolean; // không đội mũ (trong nhà)
 	spike?: number; // 0..1 tóc dựng đứng
 	ears?: boolean; // đeo tai nghe
-}> = ({x, y = G - 4, s = 1, shirt = '#FF8A3D', cap = '#2563A8', helmet, mood = 'ok', handL = [-78, -120], handR = [78, -120], look = [0, 0], t, flip, phone, bare, spike = 0, ears}) => {
+	float?: boolean; // không vẽ bóng dưới chân
+}> = ({x, y = G - 4, s = 1, shirt = '#FF8A3D', cap = '#2563A8', helmet, mood = 'ok', handL = [-78, -120], handR = [78, -120], look = [0, 0], t, flip, phone, bare, spike = 0, ears, float}) => {
 	const skin = '#F5C79B';
 	const breath = 2 * Math.sin(t * 2.4 + x);
 	const shake = mood === 'scared' ? 3 * Math.sin(t * 46) : 0;
@@ -228,7 +229,7 @@ export const Person: React.FC<{
 	const hand = (h: Pt) => <circle cx={h[0]} cy={h[1]} r={15} fill={skin} stroke={INK} strokeWidth={6} />;
 	return (
 		<g transform={`translate(${x + shake},${y}) scale(${flip ? -s : s},${s})`}>
-			<ellipse cx={0} cy={2} rx={70} ry={10} fill="#000" opacity={0.18} />
+			{float ? null : <ellipse cx={0} cy={2} rx={70} ry={10} fill="#000" opacity={0.18} />}
 			{[-20, 20].map((lx) => (
 				<g key={lx}>
 					<path d={`M ${lx},-92 L ${lx},-14`} stroke={INK} strokeWidth={34} strokeLinecap="round" />

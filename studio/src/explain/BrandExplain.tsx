@@ -9,7 +9,7 @@ import {Backdrop, Bolt, G, Ground, INK, Person} from './World';
 export type ExplainBrandProps = {name: string; tagline?: string; font?: string; bg: [string, string]; accent: string};
 export const explainBrandSample: ExplainBrandProps = {name: 'Kênh mẫu', bg: ['#6CC4F5', '#1D5FA8'], accent: '#FFD23F'};
 
-/** Bóng đèn "À, hóa ra là thế!" — gốc toạ độ ở đáy đui đèn. */
+/** Bóng đèn "À, hiểu rồi!" — gốc toạ độ ở đáy đui đèn. */
 const Bulb: React.FC<{x: number; y: number; s: number; rot?: number}> = ({x, y, s, rot = 0}) => (
 	<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
 		{Array.from({length: 7}, (_, i) => {
@@ -116,7 +116,7 @@ export const ExplainBanner: React.FC<ExplainBrandProps> = (p) => {
 				</g>
 			</svg>
 			<div style={{position: 'absolute', top: 24, width: '100%', textAlign: 'center'}}>
-				<div style={{display: 'inline-block', padding: '6px 44px 10px', borderRadius: 26, background: p.accent, border: `7px solid ${INK}`, boxShadow: `0 8px 0 ${INK}`, fontSize: 80, fontWeight: font.heavy, color: INK, lineHeight: 1.15}}>{p.name}</div>
+				<div style={{display: 'inline-block', padding: '6px 44px 10px', borderRadius: 26, background: p.accent, border: `7px solid ${INK}`, boxShadow: `0 8px 0 ${INK}`, fontSize: p.name.length > 14 ? 68 : 80, fontWeight: font.heavy, color: INK, lineHeight: 1.15}}>{p.name}</div>
 				{p.tagline ? (
 					<div style={{marginTop: 18, fontSize: 31, fontWeight: font.bold}}>
 						<span style={{background: INK, color: '#FFFFFF', padding: '5px 22px 7px', borderRadius: 14}}>{p.tagline}</span>
@@ -165,7 +165,7 @@ export const ExplainYTBanner: React.FC<ExplainBrandProps> = (p) => {
 				</g>
 			</svg>
 			<div style={{position: 'absolute', left: 530, width: 960, top: 570, textAlign: 'center'}}>
-				<div style={{display: 'inline-block', padding: '8px 48px 14px', borderRadius: 34, background: p.accent, border: `9px solid ${INK}`, boxShadow: `0 10px 0 ${INK}`, fontSize: 112, fontWeight: font.heavy, color: INK, lineHeight: 1.15, whiteSpace: 'nowrap'}}>{p.name}</div>
+				<div style={{display: 'inline-block', padding: '8px 48px 14px', borderRadius: 34, background: p.accent, border: `9px solid ${INK}`, boxShadow: `0 10px 0 ${INK}`, fontSize: p.name.length > 14 ? 88 : 112, fontWeight: font.heavy, color: INK, lineHeight: 1.15, whiteSpace: 'nowrap'}}>{p.name}</div>
 				{p.tagline ? (
 					<div style={{marginTop: 26, fontSize: 44, fontWeight: font.bold}}>
 						<span style={{background: INK, color: '#FFFFFF', padding: '7px 30px 10px', borderRadius: 18, whiteSpace: 'nowrap'}}>{p.tagline}</span>
