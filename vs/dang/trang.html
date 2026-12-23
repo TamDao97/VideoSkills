@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng bài &amp; số liệu</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f3;--s:#fff;--s2:#eceeea;--t:#191919;--t2:#5d625c;--line:#dcdfd9;--ac:#1b64be;--act:#fff;
+--bar:#257de0;--good:#0aac23;--goodt:#006c10;--warn:#fbb315;--warnt:#7a5200;--bad:#dc3c3d;--badt:#b32627}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111210;--s:#191919;--s2:#262725;--t:#efefef;--t2:#a5a8a2;--line:#343633;
+--ac:#84b9f3;--act:#10203a;--bar:#338ced;--goodt:#5fd36f;--warnt:#fbc95a;--badt:#ff8d8d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--s);border-bottom:1px solid var(--line);display:flex;gap:4px 20px;align-items:center;padding:0 24px;flex-wrap:wrap}
+nav{display:flex;gap:4px}nav a{padding:15px 12px 12px;color:var(--t2);text-decoration:none;border-bottom:3px solid transparent}
+nav a.on{color:var(--t);font-weight:600;border-color:var(--ac)}
+#job{margin-left:auto;color:var(--t2);font-size:13px;max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:24px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:32px 0 10px}
+p{margin:6px 0;max-width:75ch}.mut{color:var(--t2)}.sm{font-size:13px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar.top{justify-content:space-between;margin-bottom:14px}
+button,.btn{background:var(--s);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer;text-decoration:none;color:var(--t);display:inline-block}
+button:hover,.btn:hover{border-color:var(--t2)}button.p{background:var(--ac);color:var(--act);border-color:var(--ac);font-weight:600}
+button.l{border:0;background:none;padding:4px 6px;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select{background:var(--s);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.post{display:grid;grid-template-columns:58px 64px minmax(0,1fr);gap:4px 16px;background:var(--s);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.post .tm{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.post img,.noimg{width:64px;height:96px;object-fit:cover;border-radius:6px;background:var(--s2)}
+.post b{font-size:16px}.pl{display:grid;grid-template-columns:82px 150px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.pl:first-of-type{margin-top:8px}.st{white-space:nowrap}.st::before{content:attr(data-i);display:inline-block;width:1.4em;font-weight:700}
+.posted{color:var(--goodt)}.scheduled,.uploading{color:var(--ac)}.late,.error{color:var(--badt)}.skip,.todo{color:var(--t2)}
+.err{color:var(--badt);font-size:13px;grid-column:1/-1}
+.scroll{overflow-x:auto;background:var(--s);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}th{font-size:13px;font-weight:600;color:var(--t2);text-align:left}th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}.n{text-align:right;font-variant-numeric:tabular-nums}td input.num{width:92px;text-align:right}
+.cal td{min-width:140px;font-size:13px}.cal tr.today td{background:color-mix(in srgb,var(--ac) 9%,var(--s))}.cal td:first-child{min-width:92px;font-weight:600}
+.cell{background:none;border:0;padding:2px 0;text-align:left;display:block;width:100%}.cell:hover{text-decoration:underline}
+.chart{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:16px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:5px 0}.row:hover{background:var(--s2)}
+.track{display:flex;align-items:center;gap:8px;border-left:1px solid var(--t2);min-height:22px}.fill{height:20px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button.on{background:var(--ac);color:var(--act)}
+dialog{background:var(--s);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(760px,94vw);max-height:88vh}dialog::backdrop{background:#0008}
+dialog h2{margin-top:0}pre{white-space:pre-wrap;font:inherit;background:var(--s2);border-radius:8px;padding:10px 12px;margin:4px 0;max-height:180px;overflow:auto}
+.end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}details{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+li{margin:5px 0;max-width:78ch}label{display:inline-flex;gap:5px;align-items:center}.f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.f input{flex:1 1 200px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:20}#toast.on{opacity:1}
+@media(max-width:720px){main{padding:14px}.post{grid-template-columns:52px minmax(0,1fr)}.post>.pic{display:none}.pl{grid-template-columns:76px 1fr}.pl>:last-child{grid-column:1/-1}.row{grid-template-columns:110px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><nav><a href="#hom-nay">Hôm nay</a><a href="#lich">Lịch đăng</a><a href="#so-lieu">Số liệu</a><a href="#kenh">Kênh &amp; kết nối</a></nav><div id="job" role="status"></div></header>
+<main id="m"><p>Đang đọc kho video…</p></main><dialog id="d"></dialog><div id="toast" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PN={tiktok:'TikTok',facebook:'Facebook',youtube:'YouTube'},PF=Object.keys(PN);
+const ST={posted:['Đã đăng','✓'],scheduled:['Đã hẹn giờ','◷'],uploading:['Đang tải lên','↑'],error:['Lỗi','!'],skip:['Bỏ qua','–'],late:['Quá giờ','!'],todo:['Chưa đăng','○']};
+const MN={views:'Lượt xem',retention:'% xem',likes:'Thích',comments:'Bình luận',shares:'Chia sẻ',follows:'Follow mới'};
+const nf=n=>n==null?'–':Number(n).toLocaleString('vi-VN');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dm=s=>{const d=new Date(s+'T00:00');return ['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+let D,day=null,plat='tiktok',metric='views',busy=false;
+async function api(u,b){const r=await fetch(u,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-VS':'1'},body:JSON.stringify(b)});
+ let j={};try{j=await r.json()}catch{}if(!r.ok){const m=typeof j.detail==='string'?j.detail:'Có lỗi, thử lại nhé';toast(m);throw Error(m)}return j}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)}
+const P=id=>D.posts.find(p=>p.id===id),C=n=>D.channels.find(c=>c.name===n),when=p=>new Date(p.date+'T'+p.time);
+const status=(p,k)=>p.state[k]?.status||(when(p)<new Date()?'late':'todo');
+const chip=s=>`<span class="st ${s}" data-i="${ST[s][1]}">${ST[s][0]}</span>`;
+const open_=p=>p.platforms.filter(k=>['late','todo','error'].includes(status(p,k)));
+async function load(){D=await api('/api/du-lieu');render();job(D.viec)}
+let seen=null;
+function job(v){busy=!!(v.current||v.left);$('#job').textContent=busy?`${v.current||'Đang chờ'}${v.left?` (còn ${v.left} việc)`:''}`:(v.log[0]?`${v.log[0].at} ${v.log[0].msg}`:'');$('#job').title=$('#job').textContent}
+setInterval(async()=>{if(document.hidden)return;try{const v=await(await fetch('/api/viec')).json();const key=v.current+v.left+(v.log[0]?.msg||'')+(v.log[0]?.at||'');
+ job(v);if(seen!==null&&key!==seen&&!$('#d').open&&!document.activeElement?.matches('input,select'))await load();seen=key}catch{$('#job').textContent='Mất kết nối: cửa sổ DangBai đã bị đóng?'}},4000);
+const tab=()=>location.hash.slice(1)||'hom-nay';
+function render(){$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+tab()));({'hom-nay':today,'lich':cal,'so-lieu':stats,'kenh':chans}[tab()]||today)()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---- Hôm nay ---- */
+function card(p){const c=C(p.channel);return `<article class="post" data-id="${esc(p.id)}"><div class="tm">${p.time}</div>
+<div class="pic">${p.has_cover?`<img loading="lazy" alt="" src="/file/bia?id=${encodeURIComponent(p.id)}">`:'<div class="noimg"></div>'}</div>
+<div><div class="bar" style="justify-content:space-between"><div><b>${esc(p.title)}</b><div class="mut sm">${esc(p.channel)} · ${dm(p.date)}${p.duration?` · ${Math.round(p.duration)} giây`:''}${p.has_video?'':' · <span class="late">chưa có file video</span>'}</div></div>
+<div><button class="l" data-a="xem">Xem &amp; copy</button><button class="l" data-a="doi">Đổi giờ</button></div></div>
+${p.platforms.map(k=>{const s=status(p,k),x=p.state[k],why=p.auto[k],fut=when(p)-Date.now()>9e5;let b='';
+ if(s==='posted'||s==='scheduled')b=(x.url?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.url)}">Mở bài</a>`:s==='posted'?`<button class="l" data-a="link" data-k="${k}">Thêm link</button>`:'')+`<button class="l" data-a="bo" data-k="${k}">Bỏ dấu</button>`;
+ else if(s==='skip')b=`<button class="l" data-a="bo" data-k="${k}">Bỏ dấu</button>`;
+ else if(s!=='uploading'){b=k==='tiktok'||why?`<button class="p" data-a="tay" data-k="${k}">Đăng tay</button>`:fut?`<button class="p" data-a="hen" data-k="${k}">Hẹn giờ ${p.time}</button><button data-a="ngay" data-k="${k}">Đăng ngay</button>`:`<button class="p" data-a="ngay" data-k="${k}">Đăng ngay</button>`;
+  b+=`<button data-a="xong" data-k="${k}">Đã đăng</button>`}
+ return `<div class="pl"><span>${PN[k]}</span>${chip(s)}<div class="bar">${b}</div>${x?.error&&s==='error'?`<div class="err">${esc(x.error)}</div>`:''}${why&&k!=='tiktok'&&['late','todo'].includes(s)?`<div class="mut sm" style="grid-column:1/-1">${esc(why)}</div>`:''}</div>`}).join('')}</div></article>`}
+function today(){const t=iso(new Date());day=day||t;const ps=D.posts.filter(p=>p.date===day),late=day===t?D.posts.filter(p=>p.date<t&&open_(p).length):[];
+ const all=ps.flatMap(p=>p.platforms.map(k=>status(p,k))),done=all.filter(s=>['posted','scheduled','skip'].includes(s)).length;
+ const n=auto(7).length;
+ $('#m').innerHTML=`<div class="bar top"><div><h1>${day===t?'Hôm nay':'Ngày'} ${dm(day)}</h1><p class="mut">${ps.length} video · xong ${done}/${all.length} lượt đăng</p></div>
+ <div class="bar"><button data-a="lui" aria-label="Ngày trước">←</button><input type="date" id="day" aria-label="Chọn ngày" value="${day}"><button data-a="toi" aria-label="Ngày sau">→</button>
+ <button class="p" data-a="hangloat" ${n?'':'disabled'}>Hẹn giờ 7 ngày tới${n?` (${n})`:''}</button></div></div>
+ ${n||D.channels.some(c=>c.fb_page_id||c.yt_channel_id)?'':'<p>Nối Facebook và YouTube một lần ở trang <a href="#kenh">Kênh &amp; kết nối</a> để hẹn giờ cả tuần bằng một nút. Khi chưa nối, vẫn đăng tay nhanh được ở dưới.</p>'}
+ ${ps.map(card).join('')||'<p>Không có video nào xếp vào ngày này.</p>'}
+ ${ps.length?`<div class="bar sm"><span class="mut">Đánh dấu cả ngày đã đăng:</span>${PF.map(k=>`<button data-a="cangay" data-k="${k}">${PN[k]}</button>`).join('')}</div>`:''}
+ ${late.length?`<h2>Các ngày trước chưa đánh dấu (${late.length} video)</h2><p class="mut">Nếu đã đăng rồi thì đánh dấu lại; nếu chưa thì đăng bù hoặc đổi giờ.</p>
+ <div class="bar" style="margin-bottom:10px">${PF.map(k=>{const m=late.filter(p=>['late'].includes(p.platforms.includes(k)&&status(p,k))).length;return m?`<button data-a="tatcatre" data-k="${k}">Đánh dấu ${m} video đã đăng ${PN[k]}</button>`:''}).join('')}</div>${late.reverse().map(card).join('')}`:''}`}
+function auto(days){const end=iso(new Date(Date.now()+days*864e5)),min=Date.now()+9e5;return D.posts.filter(p=>p.date<=end&&when(p)>min).flatMap(p=>p.platforms.filter(k=>k!=='tiktok'&&!p.auto[k]&&!p.state[k]).map(k=>[p,k]))}
+
+/* ---- hộp thoại ---- */
+function dlg(h){const d=$('#d');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0}
+const cp=(t,l)=>t?`<div class="bar" style="justify-content:space-between;margin-top:12px"><b>${l}</b><button data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre>`:'';
+function texts(p,ks){return ks.map(k=>(k==='youtube'?cp(p.text.youtube_title,'Tiêu đề YouTube'):'')+cp(p.text[k],'Mô tả '+PN[k])).join('')+cp(p.text.pin,'Bình luận ghim (đăng xong tự bình luận rồi ghim)')}
+const close_='<button data-a="dong">Đóng</button>';
+function view(p){dlg(`<h2>${esc(p.title)}</h2><p class="mut">${esc(p.channel)} · ${dm(p.date)} ${p.time}</p>${p.has_video?`<video controls preload="metadata" style="max-height:340px;border-radius:8px" src="/file/video?id=${encodeURIComponent(p.id)}"></video>`:''}${texts(p,PF)}<div class="end"><button data-a="file" data-i="${esc(p.id)}">Mở thư mục</button>${close_}</div>`)}
+function manual(p,k){dlg(`<h2>Đăng ${PN[k]}: ${esc(p.title)}</h2><p class="mut">${esc(p.channel)} · giờ đăng ${dm(p.date)} ${p.time}</p>
+<ol><li><button data-a="mo" data-k="${k}" data-c="${esc(p.channel)}">Mở ${PN[k]} của kênh này</button> <span class="mut sm">Mỗi kênh có cửa sổ trình duyệt riêng, chỉ cần đăng nhập lần đầu.</span></li>
+<li><button data-a="file" data-i="${esc(p.id)}">Chỉ ra file video</button> <span class="mut sm">Kéo file đang được chọn vào trang tải lên. Ảnh bìa nằm cùng thư mục.</span></li>
+<li>Copy mô tả bên dưới, chọn hẹn giờ ${p.time} nếu muốn.${C(p.channel).nhan_ai?' <b>Nhớ bật nhãn nội dung AI.</b>':''}</li></ol>${texts(p,[k])}
+<label style="display:flex;margin-top:12px">Link bài (không bắt buộc) <input id="lk" style="flex:1" placeholder="https://"></label>
+<div class="end">${close_}${when(p)>new Date()?`<button data-a="xong2" data-s="scheduled" data-k="${k}" data-i="${esc(p.id)}">Đã hẹn giờ trên app</button>`:''}<button class="p" data-a="xong2" data-s="posted" data-k="${k}" data-i="${esc(p.id)}">Đã đăng xong</button></div>`)}
+function confirmPub(items,ngay,title){dlg(`<h2>${title}</h2><p>${ngay?'Bài sẽ hiện công khai ngay sau khi tải lên xong.':'Video được tải lên ngay bây giờ và nền tảng tự đăng đúng giờ, lúc đó máy bạn tắt cũng được. Giữ máy mở tới khi tải xong.'}</p>
+<p><b>Bỏ tick video nào bạn đã tự đăng hoặc tự hẹn giờ</b>, nếu không sẽ bị trùng.</p>
+<div class="scroll"><table>${items.map(([p,k],i)=>`<tr><td><label><input type="checkbox" checked data-n="${i}"> ${PN[k]}</label></td><td>${esc(p.channel)}</td><td>${esc(p.title)}</td><td class="n">${ngay?'ngay':dm(p.date)+' '+p.time}</td></tr>`).join('')}</table></div>
+<div class="end">${close_}<button class="p" id="go">${ngay?'Đăng công khai ngay':'Hẹn giờ các video đã tick'}</button></div>`);
+ $('#go').onclick=async e=>{const it=$$('#d [data-n]').filter(x=>x.checked).map(x=>items[x.dataset.n]).map(([p,k])=>({id:p.id,platform:k}));if(!it.length)return toast('Chưa tick video nào');e.target.disabled=true;
+  try{const r=await api('/api/dang',{items:it,ngay});$('#d').close();toast(`Đang xử lý ${r.queued} lượt đăng.`+(r.errors.length?` Không nhận ${r.errors.length}: ${r.errors[0]}`:''));await load()}catch{e.target.disabled=false}}}
+const mark=async(ids,k,s,url)=>{await api('/api/trang-thai',{ids,platform:k,status:s,...(url!==undefined?{url}:{})});await load()};
+const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=iso(d);render()};
+
+/* ---- Lịch ---- */
+function cal(){const t=iso(new Date()),from=iso(new Date(Date.now()-7*864e5)),dates=[...new Set(D.posts.map(p=>p.date))].filter(d=>d>=from).sort();
+ const last=c=>D.posts.filter(p=>p.channel===c&&p.date>=t).length;
+ $('#m').innerHTML=`<div class="bar top"><h1>Lịch đăng</h1><span class="mut sm">Bấm vào video để xem, copy hoặc đăng</span></div><div class="scroll"><table class="cal"><tr><th>Ngày</th>${D.channels.map(c=>`<th>${esc(c.name)}<br><span style="font-weight:400">còn ${last(c.name)} video</span></th>`).join('')}</tr>
+ ${dates.map(d=>`<tr class="${d===t?'today':''}"><td>${dm(d)}</td>${D.channels.map(c=>`<td>${D.posts.filter(p=>p.date===d&&p.channel===c.name).map(p=>`<button class="cell" data-a="ngay-lich" data-d="${d}"><b>${p.time}</b> ${esc(p.title)}<br>${p.platforms.map(k=>{const s=status(p,k);return `<span class="${s}" title="${PN[k]}: ${ST[s][0]}">${ST[s][1]} ${PN[k]}</span>`}).join(' ')}</button>`).join('')||'<span class="mut">trống</span>'}</td>`).join('')}</tr>`).join('')}</table></div>
+ <p class="mut sm">✓ đã đăng · ◷ đã hẹn giờ · ○ chưa đăng · ! quá giờ hoặc lỗi · – bỏ qua</p>`}
+
+/* ---- Số liệu ---- */
+async function stats(){const pl=plat,r=await api('/api/danh-gia/'+pl);if(tab()!=='so-lieu'||pl!==plat)return;
+ const M={views:['Trung vị lượt xem',nf],retention:['% xem trung bình',v=>nf(v)+'%'],follow_rate:['Follow mới / 1.000 lượt xem',nf]};
+ const rows=[...r.channels].sort((a,b)=>(b[metric]??-1)-(a[metric]??-1)),max=Math.max(...rows.map(x=>x[metric]||0),1e-9),has=rows.some(x=>x[metric]!=null);
+ const ready=r.channels.filter(c=>c.n>=r.need&&c.views!=null&&c.retention!=null&&c.follow_rate!=null);
+ const top=k=>[...ready].sort((a,b)=>b[k]-a[k])[0]?.channel;let say;
+ if(ready.length<2)say=`Chưa đủ dữ liệu để kết luận: cần ít nhất 2 kênh có đủ ${r.need} video với lượt xem, % xem và follow mới.`;
+ else{const a=top('views'),b=top('retention'),c=top('follow_rate');say=a===b&&b===c?`${a} đứng đầu cả 3 chỉ số. Theo kế hoạch của bạn: tăng kênh này lên 2–3 video mỗi ngày.`:`Chưa có kênh đứng đầu cả 3 chỉ số. Lượt xem: ${a}; % xem: ${b}; follow: ${c}.`}
+ const need=D.can_nhap.filter(x=>x.platform===pl);
+ $('#m').innerHTML=`<div class="bar top"><h1>Số liệu</h1><div class="bar"><span class="mut sm">${D.lan_lay_cuoi?'Lấy tự động lần cuối: '+new Date(D.lan_lay_cuoi).toLocaleString('vi-VN'):''}</span><button data-a="capnhat">Lấy số liệu Facebook, YouTube</button></div></div>
+ <div class="bar"><div class="seg">${PF.map(k=>`<button data-a="plat" data-k="${k}" class="${k===pl?'on':''}" aria-pressed="${k===pl}">${PN[k]}</button>`).join('')}</div>
+ <div class="seg">${Object.entries(M).map(([k,v])=>`<button data-a="metric" data-k="${k}" class="${k===metric?'on':''}" aria-pressed="${k===metric}">${v[0]}</button>`).join('')}</div></div>
+ <h2>${M[metric][0]} theo kênh, ${PN[pl]}</h2><p class="mut sm">Tính trên tối đa ${r.need} video gần nhất của mỗi kênh, lấy số đo đầu tiên từ 48 giờ sau khi đăng.</p>
+ ${has?`<div class="chart">${rows.map(x=>`<div class="row" title="${esc(x.channel)}: ${x[metric]==null?'chưa có số liệu':M[metric][1](x[metric])} (${x.n} video)"><span>${esc(x.channel)}</span><div class="track">${x[metric]!=null?`<div class="fill" style="width:${(x[metric]/max*78).toFixed(1)}%"></div><span>${M[metric][1](x[metric])}</span>`:'<span class="mut sm">chưa có</span>'}</div></div>`).join('')}</div>`:'<p>Chưa có số liệu nào đủ 48 giờ cho chỉ số này.</p>'}
+ <p><b>${esc(say)}</b></p>
+ <h2>Bảng so sánh kênh</h2><div class="scroll"><table><tr><th>Kênh</th><th class="n">Số video tính</th>${Object.values(M).map(v=>`<th class="n">${v[0]}</th>`).join('')}</tr>${r.channels.map(c=>`<tr><td>${esc(c.channel)}</td><td class="n">${c.n}/${r.need}</td>${Object.entries(M).map(([k,v])=>`<td class="n">${c[k]==null?'–':v[1](c[k])}</td>`).join('')}</tr>`).join('')}</table></div>
+ <h2>Cần nhập số liệu ${PN[pl]} (${need.length} video quá 48 giờ)</h2>
+ ${pl==='tiktok'?'<p class="mut sm">TikTok không cho công cụ cá nhân lấy số liệu, nên phần này nhập tay. Mở trang phân tích của kênh, gõ số vào bảng rồi bấm Lưu; ô nào không có thì để trống.</p>':'<p class="mut sm">Kênh đã nối sẽ tự có số liệu. Chỉ cần nhập tay kênh chưa nối.</p>'}
+ ${need.length?`<div class="scroll"><table id="nhap"><tr><th>Video</th>${Object.values(MN).map(v=>`<th class="n">${v}</th>`).join('')}</tr>${[...need].reverse().slice(0,60).sort((a,b)=>P(a.id).channel.localeCompare(P(b.id).channel,'vi')).map((x,i,a)=>{const p=P(x.id);return (i&&P(a[i-1].id).channel===p.channel?'':`<tr><td colspan="7"><b>${esc(p.channel)}</b> <button class="l" data-a="mo" data-k="${pl}_so_lieu" data-c="${esc(p.channel)}">Mở trang phân tích</button></td></tr>`)+`<tr data-id="${esc(p.id)}"><td>${esc(p.title)}<div class="mut sm">${dm(p.date)}</div></td>${Object.keys(MN).map(m=>`<td class="n"><input class="num" inputmode="decimal" data-m="${m}" aria-label="${MN[m]} – ${esc(p.title)}"></td>`).join('')}</tr>`}).join('')}</table></div><div class="end"><button class="p" data-a="luuso">Lưu số liệu đã nhập</button></div>`:'<p>Không còn video nào thiếu.</p>'}
+ <h2>Từng video, ${PN[pl]}</h2>${r.videos.length?`<div class="scroll"><table><tr><th>Video</th><th>Đo ngày</th>${Object.values(MN).map(v=>`<th class="n">${v}</th>`).join('')}</tr>${[...r.videos].sort((a,b)=>(b.latest.views||0)-(a.latest.views||0)).map(v=>`<tr><td>${v.url?`<a target="_blank" rel="noopener" style="color:var(--ac)" href="${esc(v.url)}">${esc(v.title)}</a>`:esc(v.title)}<div class="mut sm">${esc(v.channel)} · ${dm(v.date)}</div></td><td>${dm(v.latest.taken)}</td>${Object.keys(MN).map(m=>`<td class="n">${v.latest[m]==null?'–':nf(v.latest[m])+(m==='retention'?'%':'')}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>Chưa có số liệu video nào.</p>'}`}
+function parseNum(s){s=s.trim().toLowerCase().replace('%','').replace(/\s/g,'');if(!s)return null;const k=s.match(/^([\d.,]+)(k|n|m|tr)$/);if(k)return Math.round(parseFloat(k[1].replace(',','.'))*(k[2]==='k'||k[2]==='n'?1e3:1e6));
+ if(/^\d{1,3}([.,]\d{3})+$/.test(s))return +s.replace(/[.,]/g,'');s=s.replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:NaN}
+
+/* ---- Kênh ---- */
+function chans(){const k=D.ket_noi,opt=(l,v)=>`<option value="">Chưa nối</option>`+l.map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('#m').innerHTML=`<h1>Kênh &amp; kết nối</h1><p class="mut">Thêm kênh mới: tạo thư mục <b>xuat-ban\\Tên kênh\\2026-12-25 - Tên video\\</b> chứa file .mp4 và mô tả, kênh tự hiện ở đây.</p>
+ <div class="scroll"><table><tr><th>Kênh</th><th>Đăng lên</th><th>Giờ mặc định</th><th>Page Facebook</th><th>Kênh YouTube</th><th>Khai báo</th></tr>
+ ${D.channels.map(c=>`<tr data-c="${esc(c.name)}"><td><b>${esc(c.name)}</b></td><td>${PF.map(p=>`<label style="display:flex"><input type="checkbox" data-p="${p}" ${c.platforms.includes(p)?'checked':''}>${PN[p]}</label>`).join('')}</td>
+ <td><input type="time" data-f="gio_toi" aria-label="Giờ đăng mặc định" value="${c.gio_toi}"></td>
+ <td><select data-f="fb_page_id" aria-label="Page Facebook">${opt(k.fb_pages,c.fb_page_id)}</select></td>
+ <td>${c.yt_channel_id?`${esc(c.yt_channel_name)}<br>`:''}${k.yt_client?`<a class="btn" href="/noi-youtube?kenh=${encodeURIComponent(c.name)}">${c.yt_channel_id?'Nối lại':'Nối YouTube'}</a>`:'<span class="mut sm">Làm bước YouTube bên dưới trước</span>'}</td>
+ <td><label class="sm">Dành cho trẻ em <select data-f="tre_em"><option value="">Chưa chọn</option><option value="0" ${c.tre_em===false?'selected':''}>Không</option><option value="1" ${c.tre_em===true?'selected':''}>Có</option></select></label><br><label class="sm" style="margin-top:6px"><input type="checkbox" data-f="nhan_ai" ${c.nhan_ai?'checked':''}>Gắn nhãn nội dung AI</label></td></tr>`).join('')}</table></div>
+ <p class="mut sm">“Dành cho trẻ em” là khai báo bắt buộc của YouTube, bạn cần tự chọn cho từng kênh.</p>
+ <h2>Nối nền tảng (làm một lần)</h2>
+ <details><summary>Facebook: ${k.fb_pages.length?`đã nối ${k.fb_pages.length} Page`:'chưa nối'}</summary><ol>
+ <li>Vào <a target="_blank" rel="noopener" style="color:var(--ac)" href="https://developers.facebook.com/apps">developers.facebook.com/apps</a>, tạo một app loại Business.</li>
+ <li>Chuyển app sang chế độ <b>Live</b>. Nếu để Development, bài đăng qua app chỉ mình bạn thấy.</li>
+ <li>Mở <a target="_blank" rel="noopener" style="color:var(--ac)" href="https://developers.facebook.com/tools/explorer">Graph API Explorer</a>, chọn app vừa tạo, thêm 5 quyền: pages_show_list, pages_read_engagement, pages_manage_posts, pages_manage_engagement, read_insights. Bấm Generate Access Token và chọn đủ các Page.</li>
+ <li>Copy App ID và App secret (Settings → Basic) cùng token vừa tạo vào đây.</li></ol>
+ <form class="f" data-form="facebook"><input name="app_id" required placeholder="App ID"><input name="secret" required type="password" autocomplete="off" placeholder="App secret"><input name="token" required type="password" autocomplete="off" placeholder="Access token"><button class="p">Nối Facebook</button></form></details>
+ <details><summary>YouTube: ${k.yt_client?`đã có Client ID, nối ${k.yt_channels.length} kênh`:'chưa nối'}</summary><ol>
+ <li>Vào <a target="_blank" rel="noopener" style="color:var(--ac)" href="https://console.cloud.google.com">console.cloud.google.com</a>, tạo project, bật <b>YouTube Data API v3</b> và <b>YouTube Analytics API</b>.</li>
+ <li>Ở màn hình OAuth, chọn External rồi bấm <b>Publish app</b> (In production). Nếu để Testing thì cứ 7 ngày phải nối lại.</li>
+ <li>Tạo Credentials → OAuth client ID → loại <b>Desktop app</b>, copy Client ID và Client secret vào đây.</li>
+ <li>Quay lên bảng trên, bấm Nối YouTube từng kênh. Google sẽ cảnh báo app chưa xác minh; đây là app của chính bạn nên chọn Advanced để đi tiếp.</li></ol>
+ <form class="f" data-form="youtube"><input name="client_id" required placeholder="Client ID"><input name="secret" required type="password" autocomplete="off" placeholder="Client secret"><button class="p">Lưu</button></form></details>
+ <details><summary>TikTok: đăng tay có hỗ trợ</summary><p>TikTok không duyệt công cụ dùng để đăng lên tài khoản của chính mình, và video đăng qua app chưa duyệt bị khóa riêng tư. Vì vậy mỗi kênh có một cửa sổ trình duyệt riêng đã đăng nhập sẵn: bấm Đăng tay, kéo file, dán mô tả, hẹn giờ ngay trong TikTok Studio.</p></details>
+ <p class="mut sm">Khóa kết nối chỉ lưu trên máy này, ngoài thư mục dự án, nên không lọt vào git hay file zip chia sẻ.</p>
+ <h2>Bảng Excel cũ</h2><p>Nhập lại dấu ✓, giờ đăng và số liệu từ bảng Lộ trình. Chỉ điền chỗ còn trống, không đè lên dữ liệu trong tool.</p><button data-a="excel">Nhập từ Excel</button>
+ ${D.viec.log.length?`<h2>Nhật ký</h2><div class="scroll"><table>${D.viec.log.map(l=>`<tr><td>${l.at}</td><td class="${l.ok?'':'error'}">${esc(l.msg)}</td></tr>`).join('')}</table></div>`:''}`}
+
+/* ---- thao tác ---- */
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-copy]');if(c){await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Đã copy';return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,p=P(b.dataset.i||b.closest('.post')?.dataset.id);
+ try{switch(a){
+ case'dong':$('#d').close();break;case'lui':shift(-1);break;case'toi':shift(1);break;
+ case'xem':view(p);break;case'tay':manual(p,k);break;
+ case'hen':confirmPub([[p,k]],false,'Hẹn giờ đăng');break;case'ngay':confirmPub([[p,k]],true,'Đăng ngay');break;
+ case'hangloat':confirmPub(auto(7),false,'Hẹn giờ 7 ngày tới');break;
+ case'xong':await mark([p.id],k,'posted');break;case'bo':if(p.state[k].remote_id&&p.state[k].status==='scheduled')toast('Chỉ bỏ dấu trong tool. Lịch hẹn trên nền tảng vẫn còn, cần hủy ở đó.');await mark([p.id],k,'');break;
+ case'link':dlg(`<h2>Thêm link bài ${PN[k]}</h2><p>${esc(p.title)}</p><input id="lk" style="width:100%" placeholder="https://"><div class="end">${close_}<button class="p" data-a="xong2" data-s="posted" data-k="${k}" data-i="${esc(p.id)}">Lưu</button></div>`);break;
+ case'xong2':await mark([p.id],k,b.dataset.s,$('#lk').value);$('#d').close();break;
+ case'cangay':{const ids=D.posts.filter(x=>x.date===day&&when(x)<new Date()&&x.platforms.includes(k)&&['late'].includes(status(x,k))).map(x=>x.id);if(!ids.length)toast('Không có video nào đã tới giờ mà chưa đánh dấu');else{await mark(ids,k,'posted');toast(`Đã đánh dấu ${ids.length} video`)}break}
+ case'tatcatre':{const t=iso(new Date()),ids=D.posts.filter(x=>x.date<t&&x.platforms.includes(k)&&status(x,k)==='late').map(x=>x.id);await mark(ids,k,'posted');toast(`Đã đánh dấu ${ids.length} video`);break}
+ case'doi':dlg(`<h2>Đổi giờ đăng</h2><p>${esc(p.title)}</p><div class="bar"><input type="date" id="nd" value="${p.date}"><input type="time" id="nt" value="${p.time}"></div><div class="end">${close_}<button class="p" data-a="luugio" data-i="${esc(p.id)}">Lưu</button></div>`);break;
+ case'luugio':await api('/api/lich',{id:p.id,date:$('#nd').value,time:$('#nt').value});$('#d').close();await load();break;
+ case'file':await api('/api/mo',{what:'file',id:p.id});break;case'mo':await api('/api/mo',{what:k,channel:b.dataset.c});break;
+ case'ngay-lich':day=b.dataset.d;location.hash='hom-nay';break;
+ case'plat':plat=k;render();break;case'metric':metric=k;render();break;
+ case'capnhat':await api('/api/cap-nhat',{});toast('Đang lấy số liệu, xong sẽ tự hiện');break;
+ case'excel':{const r=await api('/api/nhap-excel',{});toast(`Đã nhập ${r.da_dang} dấu đã đăng, ${r.gio} giờ đăng, ${r.so_lieu} số liệu`);await load();break}
+ case'luuso':{const rows=[];for(const tr of $$('#nhap tr[data-id]')){const m={};for(const i of $$('input',tr)){const v=parseNum(i.value);if(Number.isNaN(v)){i.focus();return toast('Số không hợp lệ: '+i.value)}if(v!==null)m[i.dataset.m]=i.dataset.m==='retention'?v:Math.round(v)}
+   if(Object.keys(m).length){if(m.views==null){$('input',tr).focus();return toast('Mỗi dòng cần có lượt xem')}rows.push({id:tr.dataset.id,platform:plat,m})}}
+   if(!rows.length)return toast('Chưa nhập số nào');await api('/api/so-lieu',{rows});toast(`Đã lưu ${rows.length} video`);await load();break}
+ }}catch(x){console.error(x)}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='day'&&t.value){day=t.value;render();return}
+ const tr=t.closest('tr[data-c]');if(!tr)return;let ch;
+ if(t.dataset.p)ch={platforms:$$('[data-p]',tr).filter(x=>x.checked).map(x=>x.dataset.p)};
+ else if(t.dataset.f==='tre_em')ch={tre_em:t.value===''?null:t.value==='1'};else if(t.type==='checkbox')ch={[t.dataset.f]:t.checked};else if(t.dataset.f)ch={[t.dataset.f]:t.value};
+ try{await api('/api/kenh',{name:tr.dataset.c,change:ch});toast('Đã lưu')}catch{}D=await api('/api/du-lieu')});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k=f.dataset.form,b=$('button',f);b.disabled=true;try{const r=await api('/api/'+k,Object.fromEntries(new FormData(f)));toast(k==='facebook'?`Đã nối ${r.pages} Page. Kiểm tra lại cột Page Facebook của từng kênh.`:'Đã lưu. Giờ bấm Nối YouTube ở từng kênh.');await load()}catch{b.disabled=false}});
+load().catch(()=>{$('#m').innerHTML='<p>Không đọc được kho video. Tắt cửa sổ DangBai rồi mở lại.</p>'});
+</script></body></html>

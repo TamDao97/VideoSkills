@@ -4,6 +4,7 @@ node_modules/
 models/
 projects/
 xuat-ban/
+du-lieu/
 config.local.yaml
 studio/out/
 *.part

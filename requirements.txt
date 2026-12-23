@@ -16,3 +16,6 @@ faster-whisper>=1.1.0
 onnxruntime
 rapidocr>=3.0
 librosa
+# trang quản lý đăng bài (vs dang)
+fastapi
+uvicorn
