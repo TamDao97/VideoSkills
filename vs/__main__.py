@@ -20,7 +20,6 @@
   reup review <dự án>                 in bản dịch (vi.json + meta.json) để duyệt
   reup build <dự án> [...]            lồng tiếng + tách nhạc nền + làm mờ phụ đề gốc + render → xuat-ban/
   anh-kenh <kênh> [...]         vẽ ảnh đại diện + ảnh bìa Page + ảnh dàn nhân vật (kênh hoạt hình) → xuat-ban/<Tên kênh>/00 - Ảnh kênh/
-  dang [--khong-mo]             mở trang quản lý đăng bài + số liệu tất cả kênh (hoặc bấm đúp DangBai.bat)
   open [đường dẫn]              mở thư mục trong Explorer (mặc định: xuat-ban)
 """
 import argparse
@@ -285,12 +284,6 @@ def cmd_open(a):
     subprocess.Popen(["explorer", str(target.resolve())])
 
 
-def cmd_dang(a):
-    from .dang import web
-
-    web.serve(open_browser=not a.khong_mo)
-
-
 def main():
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -348,9 +341,6 @@ def main():
     p = sub.add_parser("anh-kenh")
     p.add_argument("channels", nargs="+")
     p.set_defaults(fn=cmd_anh_kenh)
-    p = sub.add_parser("dang")
-    p.add_argument("--khong-mo", action="store_true", help="không tự mở trình duyệt")
-    p.set_defaults(fn=cmd_dang)
     p = sub.add_parser("open")
     p.add_argument("path", nargs="?")
     p.set_defaults(fn=cmd_open)

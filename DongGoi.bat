@@ -9,7 +9,7 @@ if exist "%OUT%" del "%OUT%"
 pushd ..
 "%SystemRoot%\System32\tar.exe" -a -c -f "%OUT%" ^
   --exclude "%NAME%/.venv" --exclude "%NAME%/studio/node_modules" --exclude "%NAME%/studio/out" ^
-  --exclude "%NAME%/models" --exclude "%NAME%/projects" --exclude "%NAME%/xuat-ban" --exclude "%NAME%/du-lieu" ^
+  --exclude "%NAME%/models" --exclude "%NAME%/projects" --exclude "%NAME%/xuat-ban" ^
   --exclude "%NAME%/config.local.yaml" --exclude "%NAME%/.git" --exclude "%NAME%/.claude/settings.local.json" ^
   --exclude "__pycache__" --exclude "*.part" --exclude "cookies*.txt" ^
   "%NAME%"
